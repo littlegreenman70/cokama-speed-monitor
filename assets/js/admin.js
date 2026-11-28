@@ -48,6 +48,58 @@
 		}
 	}
 
+	/*
+	 * Live progress while one test is in flight. Google only answers once the
+	 * whole test is done (15-60 seconds), so there are no real sub-steps to
+	 * report. Instead the bar creeps forward inside the current test's share
+	 * (easing towards 90% of it, never reaching it) and an elapsed-seconds
+	 * counter ticks, so the screen visibly moves. The aria-live message is only
+	 * changed at test boundaries so screen readers are not flooded.
+	 */
+	var ticker = null;
+
+	function elapsedEl() {
+		var root = document.getElementById('iwiesp-progress');
+		if (!root) {
+			return null;
+		}
+		var el = root.querySelector('.iwiesp-elapsed');
+		if (!el) {
+			el = document.createElement('p');
+			el.className = 'iwiesp-elapsed';
+			el.setAttribute('aria-hidden', 'true');
+			root.appendChild(el);
+		}
+		return el;
+	}
+
+	function stopTicker() {
+		if (ticker) {
+			window.clearInterval(ticker);
+			ticker = null;
+		}
+	}
+
+	function startTicker(index, total, message) {
+		stopTicker();
+		var started = Date.now();
+		var slot = 100 / total;
+		var base = index * slot;
+		var el = elapsedEl();
+		function tick() {
+			var secs = (Date.now() - started) / 1000;
+			var pct = base + slot * 0.9 * (1 - Math.exp(-secs / 25));
+			setProgress(Math.floor(pct), message);
+			if (el) {
+				var whole = Math.floor(secs);
+				var clock = Math.floor(whole / 60) + ':' + ('0' + (whole % 60)).slice(-2);
+				el.textContent = format(cfg.strings.elapsed || 'Waiting for Google… %s', [clock]);
+			}
+		}
+		tick();
+		ticker = window.setInterval(tick, 500);
+	}
+
 	function addError(text) {
 		var box = document.querySelector('[data-iwiesp-errors]');
 		if (!box) {
@@ -93,6 +145,7 @@
 		var progress = document.getElementById('iwiesp-progress');
 		if (progress) {
 			progress.classList.remove('is-idle');
+			progress.classList.add('is-running');
 			progress.hidden = false;
 		}
 		var box = document.querySelector('[data-iwiesp-errors]');
@@ -102,6 +155,14 @@
 
 		function next() {
 			if (index >= total) {
+				stopTicker();
+				if (progress) {
+					progress.classList.remove('is-running');
+				}
+				var el = elapsedEl();
+				if (el) {
+					el.textContent = '';
+				}
 				setProgress(
 					100,
 					failed
@@ -119,7 +180,7 @@
 			}
 			var test = tests[index];
 			var device = test.strategy === 'desktop' ? cfg.strings.desktop : cfg.strings.mobile;
-			setProgress(Math.round((index / total) * 100), format(cfg.strings.testing, [index + 1, total, pathOf(test.url), device]));
+			startTicker(index, total, format(cfg.strings.testing, [index + 1, total, pathOf(test.url), device]));
 			runOne(test).then(function (res) {
 				if (!res || !res.success) {
 					failed++;

@@ -82,10 +82,14 @@ final class Client {
 		}
 
 		$google = '';
-		if ( is_array( $json ) && isset( $json['error']['message'] ) ) {
-			$google = self::redact( sanitize_text_field( (string) $json['error']['message'] ), $api_key );
+		$reason = '';
+		if ( is_array( $json ) && isset( $json['error'] ) && is_array( $json['error'] ) ) {
+			if ( isset( $json['error']['message'] ) ) {
+				$google = self::redact( sanitize_text_field( (string) $json['error']['message'] ), $api_key );
+			}
+			$reason = self::error_reason( $json['error'] );
 		}
-		return self::failure( self::explain( $code, $google, '' !== $api_key ), $code, 429 === $code || $code >= 500 );
+		return self::failure( self::explain( $code, $google, '' !== $api_key, $reason ), $code, 429 === $code || $code >= 500 );
 	}
 
 	/**
@@ -94,19 +98,38 @@ final class Client {
 	 * @param int    $code    HTTP status.
 	 * @param string $google  Google's message (already redacted).
 	 * @param bool   $has_key Whether a key was used.
+	 * @param string $reason  Google's machine-readable reason, e.g. SERVICE_DISABLED.
 	 * @return string
 	 */
-	public static function explain( $code, $google, $has_key ) {
+	public static function explain( $code, $google, $has_key, $reason = '' ) {
 		if ( 429 === $code ) {
 			return $has_key
 				? __( 'Google\'s daily limit for your API key was reached. Tests will continue tomorrow.', 'iworksie-speed-monitor' )
-				: __( 'Google is limiting tests without an API key. Add your own free API key in Settings for reliable testing.', 'iworksie-speed-monitor' );
+				: __( 'Google is limiting tests without an API key. Speed Monitor needs your own key: go to Settings, where the steps to get one are listed.', 'iworksie-speed-monitor' );
+		}
+		switch ( $reason ) {
+			case 'SERVICE_DISABLED':
+			case 'accessNotConfigured':
+				return __( 'The PageSpeed Insights API is not turned on in the Google Cloud project your key belongs to. In the Google Cloud console, open that project, go to APIs & Services > Library, search for PageSpeed Insights API and click Enable.', 'iworksie-speed-monitor' );
+			case 'API_KEY_SERVICE_BLOCKED':
+				return __( 'Your API key is restricted to other APIs. In the Google Cloud console, open APIs & Services > Credentials, click the key, and add PageSpeed Insights API under API restrictions.', 'iworksie-speed-monitor' );
+			case 'API_KEY_HTTP_REFERRER_BLOCKED':
+				return __( 'Your API key has a website (HTTP referrer) restriction. Tests are sent from your server, not a browser, so Google refuses them. In APIs & Services > Credentials, remove the website restriction from the key.', 'iworksie-speed-monitor' );
+			case 'API_KEY_IP_ADDRESS_BLOCKED':
+				return __( 'Your API key has an IP address restriction that does not include this server. In APIs & Services > Credentials, add this server\'s outgoing IP address to the key or remove the IP restriction.', 'iworksie-speed-monitor' );
+			case 'API_KEY_INVALID':
+				return __( 'Google says the API key is not valid. Copy it again from APIs & Services > Credentials (Show key) and paste it in Settings.', 'iworksie-speed-monitor' );
 		}
 		if ( 400 === $code && false !== stripos( $google, 'API key' ) ) {
 			return __( 'Google rejected the API key. Check it in Settings and make sure the PageSpeed Insights API is enabled for it.', 'iworksie-speed-monitor' );
 		}
 		if ( 403 === $code ) {
-			return __( 'Google refused the request. Make sure the PageSpeed Insights API is enabled for your API key and the key is not restricted to other sites or IP addresses.', 'iworksie-speed-monitor' );
+			$text = __( 'Google refused the request.', 'iworksie-speed-monitor' );
+			if ( '' !== $google ) {
+				/* translators: %s: Google's own error message */
+				$text .= ' ' . sprintf( __( 'Google said: %s', 'iworksie-speed-monitor' ), $google );
+			}
+			return $text;
 		}
 		if ( 400 === $code || 500 === $code ) {
 			if ( false !== stripos( $google, 'FAILED_DOCUMENT_REQUEST' ) || false !== stripos( $google, 'ERRORED_DOCUMENT_REQUEST' ) || false !== stripos( $google, 'DNS' ) ) {
@@ -119,6 +142,29 @@ final class Client {
 		}
 		/* translators: %d: HTTP status code */
 		return sprintf( __( 'Google PageSpeed Insights returned an unexpected response (HTTP %d). Try again later.', 'iworksie-speed-monitor' ), $code );
+	}
+
+	/**
+	 * Find Google's machine-readable reason in an error body.
+	 *
+	 * Google puts it in error.details[].reason (newer APIs) and/or
+	 * error.errors[].reason (older format), so look in both.
+	 *
+	 * @param array<mixed> $error The "error" object of the response.
+	 * @return string Reason, or empty.
+	 */
+	public static function error_reason( array $error ) {
+		foreach ( array( 'details', 'errors' ) as $list ) {
+			if ( empty( $error[ $list ] ) || ! is_array( $error[ $list ] ) ) {
+				continue;
+			}
+			foreach ( $error[ $list ] as $item ) {
+				if ( is_array( $item ) && isset( $item['reason'] ) && is_string( $item['reason'] ) && '' !== $item['reason'] ) {
+					return preg_replace( '/[^A-Za-z_]/', '', $item['reason'] );
+				}
+			}
+		}
+		return '';
 	}
 
 	/**

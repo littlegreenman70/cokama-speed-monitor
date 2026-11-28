@@ -177,6 +177,8 @@ final class Plugin {
 				'strings' => array(
 					/* translators: 1: current test number, 2: total tests, 3: page path, 4: device */
 					'testing'            => __( 'Testing %1$d of %2$d: %3$s (%4$s). Each test takes 15–60 seconds…', 'iworksie-speed-monitor' ),
+					/* translators: %s: time since the current test started, as minutes:seconds, e.g. 0:12 */
+					'elapsed'            => __( 'Waiting for Google… %s', 'iworksie-speed-monitor' ),
 					'mobile'             => __( 'mobile', 'iworksie-speed-monitor' ),
 					'desktop'            => __( 'desktop', 'iworksie-speed-monitor' ),
 					/* translators: %d: number of failed tests */

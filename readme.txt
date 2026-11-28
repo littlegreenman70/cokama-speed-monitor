@@ -28,7 +28,7 @@ iWorks.ie Speed Monitor tests your most important pages on a schedule and keeps 
 * Top 3 fixes per page in plain English: why it matters, how to fix it, and whether it is usually a theme/plugin, hosting or content job
 * CSV export of your full history
 * History survives plugin updates; old tests are removed after the period you choose (default one year)
-* Works without an API key; add your own free Google API key for reliable testing
+* Uses your own Google API key (step-by-step instructions are built into the Settings tab)
 
 Everything is free. No upsells, no locked features, no account.
 
@@ -49,13 +49,13 @@ The plugin does not send any data to iWorks or any other party, and does not tra
 1. Upload the `iworksie-speed-monitor` folder to `/wp-content/plugins/`, or install the zip via Plugins → Add New.
 2. Activate the plugin.
 3. Open **iWorks Tools → Speed Monitor** and click **Test now**.
-4. In the **Settings** tab, choose your pages, turn on scheduled tests and alerts, and (recommended) add a free Google API key.
+4. In the **Settings** tab, choose your pages, turn on scheduled tests and alerts, and add your Google API key (the Settings tab walks you through getting one).
 
 == Frequently Asked Questions ==
 
 = Do I need a Google API key? =
 
-No, but it is recommended. Google limits tests without a key, and on shared hosting those limits are often already used up by other sites on the same server. A key is free and takes a couple of minutes to create: see [Google's instructions](https://developers.google.com/speed/docs/insights/v5/get-started). You can also define `IWIESP_PSI_API_KEY` in `wp-config.php`.
+Yes. Google says the API can be used without a key, but in practice keyless tests are usually refused, so nothing gets measured. The Settings tab has step-by-step instructions: in the Google Cloud console, enable the PageSpeed Insights API (APIs & Services > Library), create an API key (APIs & Services > Credentials > Create credentials > API key) and paste it into Speed Monitor. Do not give the key a website (HTTP referrer) restriction: tests are sent from your server, not a browser. You can also define `IWIESP_PSI_API_KEY` in `wp-config.php`.
 
 = Why are there two sets of numbers? =
 

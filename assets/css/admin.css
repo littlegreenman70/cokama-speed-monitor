@@ -333,3 +333,58 @@
 	white-space: normal;
 	min-width: 320px;
 }
+
+/* API key instructions */
+.iwiesp-key-steps {
+	max-width: 760px;
+	margin: 0 0 8px;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #2271b1;
+}
+
+.iwiesp-key-steps summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.iwiesp-key-steps ol {
+	margin: 12px 0 8px 1.5em;
+}
+
+.iwiesp-key-steps li {
+	margin-bottom: 8px;
+	line-height: 1.6;
+}
+
+/* Manual test progress: moving stripes while a test is in flight. */
+.iwiesp-elapsed {
+	margin: 4px 0 0;
+	color: var(--iwt-muted, #646970);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+#iwiesp-progress.is-running .iwt-progress__bar {
+	background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.25) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0.25) 75%, transparent 75%, transparent);
+	background-size: 20px 20px;
+	animation: iwiesp-stripes 1s linear infinite;
+	transition: width 0.5s linear;
+}
+
+@keyframes iwiesp-stripes {
+	from {
+		background-position: 0 0;
+	}
+
+	to {
+		background-position: 20px 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#iwiesp-progress.is-running .iwt-progress__bar {
+		animation: none;
+	}
+}

@@ -163,9 +163,10 @@ final class Screens {
 		$disclosure = __( 'Tests run on Google\'s servers using PageSpeed Insights. Only the page address is sent to Google; nothing else leaves your site.', 'iworksie-speed-monitor' );
 
 		if ( ! $has_key ) {
-			echo '<div class="notice notice-info inline iwiesp-key-notice"><p>';
-			echo esc_html__( 'Tip: add your own free Google API key for reliable testing. Without one, Google often limits requests from shared hosting.', 'iworksie-speed-monitor' ) . ' ';
-			echo '<a href="' . esc_url( Plugin::page_url( 'settings' ) ) . '">' . esc_html__( 'Add API key', 'iworksie-speed-monitor' ) . '</a>';
+			echo '<div class="notice notice-warning inline iwiesp-key-notice"><p>';
+			echo '<strong>' . esc_html__( 'Add a Google API key before you test.', 'iworksie-speed-monitor' ) . '</strong> ';
+			echo esc_html__( 'Without one, Google usually refuses the tests and they fail.', 'iworksie-speed-monitor' ) . ' ';
+			echo '<a href="' . esc_url( Plugin::page_url( 'settings' ) . '#iwiesp-api-key' ) . '">' . esc_html__( 'Add API key (step-by-step)', 'iworksie-speed-monitor' ) . '</a>';
 			echo '</p></div>';
 		}
 
@@ -624,6 +625,62 @@ final class Screens {
 	}
 
 	/**
+	 * Print an external link that opens in a new tab.
+	 *
+	 * @param string $url  Address.
+	 * @param string $text Link text (already translated).
+	 * @return string
+	 */
+	private static function new_tab_link( $url, $text ) {
+		return '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $text )
+			. '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'iworksie-speed-monitor' ) . '</span></a>';
+	}
+
+	/**
+	 * Step-by-step instructions for getting a PageSpeed Insights API key.
+	 *
+	 * Menu and button names match the Google Cloud console and Google's
+	 * "Manage API keys" documentation.
+	 *
+	 * @param bool $open Show the steps expanded (no key saved yet).
+	 * @return void
+	 */
+	private static function render_key_steps( $open ) {
+		echo '<details class="iwiesp-key-steps"' . ( $open ? ' open' : '' ) . '>';
+		echo '<summary>' . esc_html__( 'How to get a Google API key, step by step', 'iworksie-speed-monitor' ) . '</summary>';
+		echo '<ol>';
+
+		echo wp_kses_post(
+			'<li>' . sprintf(
+			/* translators: %s: link to the Google Cloud console */
+				esc_html__( 'Open the %s and sign in with your Google account.', 'iworksie-speed-monitor' ),
+				self::new_tab_link( 'https://console.cloud.google.com/', __( 'Google Cloud console', 'iworksie-speed-monitor' ) )
+			) . '</li>'
+		);
+
+		echo '<li>' . esc_html__( 'Choose a project in the project picker at the top of the page, or create a new one from the same picker.', 'iworksie-speed-monitor' ) . '</li>';
+
+		echo '<li>' . esc_html__( 'Turn on the API: go to APIs & Services, then Library. Search for "PageSpeed Insights API", open it and click Enable.', 'iworksie-speed-monitor' ) . '</li>';
+
+		echo wp_kses_post(
+			'<li>' . sprintf(
+			/* translators: %s: link to the Credentials page */
+				esc_html__( 'Create the key: go to APIs & Services, then %s. Click Create credentials and choose API key. Google shows the new key; copy it. (You can see it again later with Show key on the same page.)', 'iworksie-speed-monitor' ),
+				self::new_tab_link( 'https://console.cloud.google.com/apis/credentials', __( 'Credentials', 'iworksie-speed-monitor' ) )
+			) . '</li>'
+		);
+
+		echo '<li>' . esc_html__( 'Recommended: limit the key to this one API. On the Credentials page, click the key\'s name. In the API restrictions section choose Restrict key, select PageSpeed Insights API and save.', 'iworksie-speed-monitor' ) . '</li>';
+
+		echo '<li>' . esc_html__( 'Do not add a website (HTTP referrer) restriction to the key. Speed Monitor calls Google from your web server, not from a browser, so no website address is sent and Google will refuse the request. Only add an IP address restriction if you know your server\'s outgoing IP address.', 'iworksie-speed-monitor' ) . '</li>';
+
+		echo '<li>' . esc_html__( 'Paste the key into the API key box below, click Save settings, then click Test now on the Overview tab. If a test still fails, the message under that page shows the reason Google gave.', 'iworksie-speed-monitor' ) . '</li>';
+
+		echo '</ol>';
+		echo '</details>';
+	}
+
+	/**
 	 * Settings tab.
 	 *
 	 * @return void
@@ -694,8 +751,9 @@ final class Screens {
 		echo '</td></tr>';
 		echo '</tbody></table>';
 
-		echo '<h2>' . esc_html__( 'Google API key', 'iworksie-speed-monitor' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Optional but recommended. Tests work without a key, but Google often limits keyless requests, especially from shared hosting. A key is free and allows thousands of tests a day.', 'iworksie-speed-monitor' ) . '</p>';
+		echo '<h2 id="iwiesp-api-key">' . esc_html__( 'Google API key (required)', 'iworksie-speed-monitor' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Speed Monitor needs your own Google API key. Without one, Google usually refuses the tests, so in practice nothing gets measured. The steps below show how to create one.', 'iworksie-speed-monitor' ) . '</p>';
+		self::render_key_steps( '' === $key );
 		echo '<table class="form-table" role="presentation"><tbody>';
 		echo '<tr><th scope="row"><label for="iwiesp-key">' . esc_html__( 'API key', 'iworksie-speed-monitor' ) . '</label></th><td>';
 		if ( $from_const ) {
@@ -713,9 +771,7 @@ final class Screens {
 			}
 			echo '<p class="description" id="iwiesp-key-help">';
 			echo esc_html( '' !== $key ? __( 'A key is saved. Leave blank to keep it.', 'iworksie-speed-monitor' ) . ' ' : '' );
-			echo esc_html__( 'Get one in two minutes:', 'iworksie-speed-monitor' ) . ' ';
-			echo '<a href="https://developers.google.com/speed/docs/insights/v5/get-started" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Google\'s instructions', 'iworksie-speed-monitor' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'iworksie-speed-monitor' ) . '</span></a>. ';
-			echo esc_html__( 'You can also define IWIESP_PSI_API_KEY in wp-config.php.', 'iworksie-speed-monitor' );
+			echo esc_html__( 'Paste your key, then click Save settings. Developers can define IWIESP_PSI_API_KEY in wp-config.php instead.', 'iworksie-speed-monitor' );
 			echo '</p>';
 		}
 		echo '</td></tr>';
