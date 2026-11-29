@@ -31,3 +31,7 @@ Before wordpress.org submission:
 ## 2026-11-29 version 1.2.19
 - [x] Accept and canonicalise this site's www / non-www twin in monitored page settings.
 - [x] Bumped Version header, constant, Stable tag, pot and changelog to 1.2.19
+
+## 1.2.19 footer
+
+- Pass site_page_url + service_line into shared core footer.

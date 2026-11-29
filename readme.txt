@@ -30,7 +30,7 @@ iWorks.ie Speed Monitor tests your most important pages on a schedule and keeps 
 * History survives plugin updates; old tests are removed after the period you choose (default one year)
 * Uses your own Google API key (step-by-step instructions are built into the Settings tab)
 
-Everything is free. No upsells, no locked features, no account.
+Everything is free. Nothing locked, no Pro version, no locked features, no account.
 
 Need a custom plugin, or help making your site faster? iWorks builds them: https://www.iworks.ie
 
@@ -99,6 +99,7 @@ Everything it created: the history table, its settings, your saved API key, and 
 == Changelog ==
 
 = 1.2.19 =
+* Footer links to the free plugin pages on iworks.ie.
 
 * Settings accept this site's www / non-www twin and scheme-less addresses, then save them on the Site Address host.
 * Google API key is required, with step-by-step instructions on Settings.
@@ -107,3 +108,5 @@ Everything it created: the history table, its settings, your saved API key, and 
 * Settings note how much of the PageSpeed Insights API is used.
 * Use singular/plural forms for the finished-with-failures message.
 * First release.
+
+More free plugins and help from iWorks: https://iworks.ie/wp-tools/

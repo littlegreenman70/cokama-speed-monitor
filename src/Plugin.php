@@ -84,6 +84,8 @@ final class Plugin {
 				'description' => __( 'Scheduled speed tests with history, drop alerts and plain-English fixes, using Google PageSpeed Insights.', 'iworksie-speed-monitor' ),
 				'icon'        => 'dashicons-performance',
 				'tagline'     => __( 'Tracks your speed over time. Real-visitor and lab numbers are always labelled.', 'iworksie-speed-monitor' ),
+				'site_page_url' => 'https://iworks.ie/wp-tools/speed-monitor/',
+				'service_line'  => __( 'Want a faster site without the work? iWorks can make these fixes and keep it fast →', 'iworksie-speed-monitor' ),
 			)
 		);
 
