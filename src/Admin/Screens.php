@@ -677,6 +677,7 @@ final class Screens {
 		echo '<li>' . esc_html__( 'Paste the key into the API key box below, click Save settings, then click Test now on the Overview tab. If a test still fails, the message under that page shows the reason Google gave.', 'iworksie-speed-monitor' ) . '</li>';
 
 		echo '</ol>';
+		echo '<p class="description"><strong>' . esc_html__( 'Is it free?', 'iworksie-speed-monitor' ) . '</strong> ' . esc_html__( 'Google\'s PageSpeed Insights documentation lists no price for this API. Speed Monitor uses very little of it: a scheduled run tests at most 10 pages on mobile and desktop (20 tests), no more than once a day, plus any tests you start yourself.', 'iworksie-speed-monitor' ) . '</p>';
 		echo '</details>';
 	}
 

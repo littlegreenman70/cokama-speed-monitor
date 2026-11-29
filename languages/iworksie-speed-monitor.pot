@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T18:12:42+00:00\n"
+"POT-Creation-Date: 2026-11-29T10:29:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: iworksie-speed-monitor\n"
@@ -365,7 +365,7 @@ msgid "Failed"
 msgstr ""
 
 #: src/Admin/Screens.php:581
-#: src/Admin/Screens.php:719
+#: src/Admin/Screens.php:720
 msgid "Schedule"
 msgstr ""
 
@@ -438,133 +438,141 @@ msgstr ""
 msgid "Paste the key into the API key box below, click Save settings, then click Test now on the Overview tab. If a test still fails, the message under that page shows the reason Google gave."
 msgstr ""
 
-#: src/Admin/Screens.php:697
+#: src/Admin/Screens.php:680
+msgid "Is it free?"
+msgstr ""
+
+#: src/Admin/Screens.php:680
+msgid "Google's PageSpeed Insights documentation lists no price for this API. Speed Monitor uses very little of it: a scheduled run tests at most 10 pages on mobile and desktop (20 tests), no more than once a day, plus any tests you start yourself."
+msgstr ""
+
+#: src/Admin/Screens.php:698
 msgid "Pages to monitor"
 msgstr ""
 
-#: src/Admin/Screens.php:700
+#: src/Admin/Screens.php:701
 msgid "Pages"
 msgstr ""
 
 #. translators: %d: max number of pages
-#: src/Admin/Screens.php:705
+#: src/Admin/Screens.php:706
 msgid "One address per line, up to %d. Only pages on this site. You can also write a path such as /contact/. Pick your most important pages: home, a popular post, a product or contact page."
 msgstr ""
 
-#: src/Admin/Screens.php:711
+#: src/Admin/Screens.php:712
 msgid "Devices"
 msgstr ""
 
-#: src/Admin/Screens.php:715
+#: src/Admin/Screens.php:716
 msgid "Google ranks pages on their mobile speed, so keep Mobile on."
 msgstr ""
 
-#: src/Admin/Screens.php:721
+#: src/Admin/Screens.php:722
 msgid "Scheduled tests"
 msgstr ""
 
-#: src/Admin/Screens.php:722
+#: src/Admin/Screens.php:723
 msgid "Test my pages automatically"
 msgstr ""
 
-#: src/Admin/Screens.php:723
+#: src/Admin/Screens.php:724
 msgid "Runs one test at a time in the background (one page every 30 seconds or so), starting around 3am site time. Uses WordPress cron, which needs some site traffic or a real server cron job to run on time."
 msgstr ""
 
-#: src/Admin/Screens.php:725
+#: src/Admin/Screens.php:726
 msgid "How often"
 msgstr ""
 
-#: src/Admin/Screens.php:727
+#: src/Admin/Screens.php:728
 msgid "Daily"
 msgstr ""
 
-#: src/Admin/Screens.php:728
+#: src/Admin/Screens.php:729
 msgid "Weekly"
 msgstr ""
 
-#: src/Admin/Screens.php:730
+#: src/Admin/Screens.php:731
 msgid "Keep history for"
 msgstr ""
 
-#: src/Admin/Screens.php:731
+#: src/Admin/Screens.php:732
 msgid "days"
 msgstr ""
 
-#: src/Admin/Screens.php:735
+#: src/Admin/Screens.php:736
 msgid "Alerts"
 msgstr ""
 
-#: src/Admin/Screens.php:737
+#: src/Admin/Screens.php:738
 msgid "Email alerts"
 msgstr ""
 
-#: src/Admin/Screens.php:738
+#: src/Admin/Screens.php:739
 msgid "Email me when a scheduled test shows a speed drop"
 msgstr ""
 
-#: src/Admin/Screens.php:739
+#: src/Admin/Screens.php:740
 msgid "One email per run at most, listing every page that dropped."
 msgstr ""
 
-#: src/Admin/Screens.php:741
+#: src/Admin/Screens.php:742
 msgid "Send alerts to"
 msgstr ""
 
-#: src/Admin/Screens.php:744
+#: src/Admin/Screens.php:745
 msgid "Alert when the score drops by"
 msgstr ""
 
-#: src/Admin/Screens.php:745
+#: src/Admin/Screens.php:746
 msgid "points or more since the previous test"
 msgstr ""
 
-#: src/Admin/Screens.php:746
+#: src/Admin/Screens.php:747
 msgid "Lab scores naturally move a few points between runs, so 10 is a sensible minimum."
 msgstr ""
 
-#: src/Admin/Screens.php:748
+#: src/Admin/Screens.php:749
 msgid "Or falls below"
 msgstr ""
 
-#: src/Admin/Screens.php:750
+#: src/Admin/Screens.php:751
 msgid "You are told once when a page crosses below this score, not on every run. Set 0 to turn this off."
 msgstr ""
 
-#: src/Admin/Screens.php:754
+#: src/Admin/Screens.php:755
 msgid "Google API key (required)"
 msgstr ""
 
-#: src/Admin/Screens.php:755
+#: src/Admin/Screens.php:756
 msgid "Speed Monitor needs your own Google API key. Without one, Google usually refuses the tests, so in practice nothing gets measured. The steps below show how to create one."
 msgstr ""
 
-#: src/Admin/Screens.php:758
+#: src/Admin/Screens.php:759
 msgid "API key"
 msgstr ""
 
 #. translators: %s: masked key
-#: src/Admin/Screens.php:763
+#: src/Admin/Screens.php:764
 msgid "Set in wp-config.php (IWIESP_PSI_API_KEY): %s"
 msgstr ""
 
-#: src/Admin/Screens.php:770
+#: src/Admin/Screens.php:771
 msgid "Remove the saved key"
 msgstr ""
 
-#: src/Admin/Screens.php:773
+#: src/Admin/Screens.php:774
 msgid "A key is saved. Leave blank to keep it."
 msgstr ""
 
-#: src/Admin/Screens.php:774
+#: src/Admin/Screens.php:775
 msgid "Paste your key, then click Save settings. Developers can define IWIESP_PSI_API_KEY in wp-config.php instead."
 msgstr ""
 
-#: src/Admin/Screens.php:780
+#: src/Admin/Screens.php:781
 msgid "Privacy: tests call Google PageSpeed Insights directly from your server. Only the page address (and your API key, if set) is sent to Google. No data goes to iWorks or anyone else."
 msgstr ""
 
-#: src/Admin/Screens.php:782
+#: src/Admin/Screens.php:783
 msgid "Save settings"
 msgstr ""
 
