@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       iWorks.ie Speed Monitor
- * Plugin URI:        https://www.iworks.ie
+ * Plugin URI:        https://iworks.ie/wp-tools/speed-monitor/
  * Description:       Track your site's speed over time using Google PageSpeed Insights: scheduled tests, history, drop alerts, and plain-English fixes. Real-visitor and lab numbers are clearly labelled.
  * Version:           1.2.19
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks.ie
- * Author URI:        https://www.iworks.ie
+ * Author URI:        https://iworks.ie/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       iworksie-speed-monitor
