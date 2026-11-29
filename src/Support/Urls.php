@@ -42,6 +42,9 @@ final class Urls {
 		}
 		if ( 0 === strpos( $raw, '/' ) && 0 !== strpos( $raw, '//' ) ) {
 			$raw = untrailingslashit( home_url() ) . $raw;
+		} elseif ( ! preg_match( '#^[a-z][a-z0-9+.-]*:#i', $raw ) ) {
+			$scheme = wp_parse_url( home_url( '/' ), PHP_URL_SCHEME );
+			$raw    = ( is_string( $scheme ) && '' !== $scheme ? $scheme : 'https' ) . '://' . ltrim( $raw, '/' );
 		}
 		$parts = wp_parse_url( $raw );
 		if ( ! is_array( $parts ) || empty( $parts['scheme'] ) || empty( $parts['host'] ) ) {
@@ -54,13 +57,24 @@ final class Urls {
 		if ( isset( $parts['user'] ) || isset( $parts['pass'] ) ) {
 			return '';
 		}
-		$host = strtolower( (string) $parts['host'] );
-		if ( ! in_array( $host, $hosts, true ) ) {
+		$home = wp_parse_url( home_url( '/' ) );
+		if ( ! is_array( $home ) || empty( $home['host'] ) ) {
 			return '';
 		}
-		$url = $scheme . '://' . $host;
-		if ( isset( $parts['port'] ) ) {
-			$url .= ':' . (int) $parts['port'];
+		$host      = strtolower( (string) $parts['host'] );
+		$home_host = strtolower( (string) $home['host'] );
+		if ( ! in_array( $host, $hosts, true ) && ! self::hosts_are_twins( $host, $home_host ) ) {
+			return '';
+		}
+		$home_port = isset( $home['port'] ) ? (int) $home['port'] : 0;
+		$port      = isset( $parts['port'] ) ? (int) $parts['port'] : 0;
+		if ( $port !== $home_port ) {
+			return '';
+		}
+		$home_scheme = isset( $home['scheme'] ) ? strtolower( (string) $home['scheme'] ) : $scheme;
+		$url         = $home_scheme . '://' . $home_host;
+		if ( $home_port > 0 ) {
+			$url .= ':' . $home_port;
 		}
 		$url .= isset( $parts['path'] ) && '' !== $parts['path'] ? $parts['path'] : '/';
 		if ( isset( $parts['query'] ) && '' !== $parts['query'] ) {
@@ -123,5 +137,19 @@ final class Urls {
 			$label .= '?' . $query;
 		}
 		return $label;
+	}
+
+	/**
+	 * Whether two hosts are the same or www / non-www twins.
+	 *
+	 * @param string $a Host a.
+	 * @param string $b Host b.
+	 * @return bool
+	 */
+	private static function hosts_are_twins( $a, $b ) {
+		if ( $a === $b ) {
+			return true;
+		}
+		return ( 'www.' . $a ) === $b || ( 'www.' . $b ) === $a;
 	}
 }

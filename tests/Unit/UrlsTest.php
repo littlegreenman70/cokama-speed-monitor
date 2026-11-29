@@ -18,6 +18,7 @@ final class UrlsTest extends UnitTestCase {
 		$hosts = array( 'example.org' );
 		$this->assertSame( 'https://example.org/', Urls::normalize( 'https://example.org', $hosts ) );
 		$this->assertSame( 'https://example.org/contact/', Urls::normalize( '/contact/', $hosts ) );
+		$this->assertSame( 'https://example.org/contact/', Urls::normalize( 'www.example.org/contact/', $hosts ) );
 		$this->assertSame( 'https://example.org/shop/?p=2', Urls::normalize( 'https://EXAMPLE.org/shop/?p=2#top', $hosts ) );
 	}
 

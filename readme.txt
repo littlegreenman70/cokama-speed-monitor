@@ -4,7 +4,7 @@ Tags: pagespeed, core web vitals, performance, speed test, monitoring
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.18
+Stable tag: 1.2.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,8 +98,9 @@ Everything it created: the history table, its settings, your saved API key, and 
 
 == Changelog ==
 
-= 1.2.18 =
+= 1.2.19 =
 
+* Settings accept this site's www / non-www twin and scheme-less addresses, then save them on the Site Address host.
 * Google API key is required, with step-by-step instructions on Settings.
 * Failed tests show Google's real refusal reason.
 * Test progress bar moves while waiting, with an elapsed timer.

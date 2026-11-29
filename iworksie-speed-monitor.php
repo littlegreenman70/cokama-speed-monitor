@@ -3,7 +3,7 @@
  * Plugin Name:       iWorks.ie Speed Monitor
  * Plugin URI:        https://www.iworks.ie
  * Description:       Track your site's speed over time using Google PageSpeed Insights: scheduled tests, history, drop alerts, and plain-English fixes. Real-visitor and lab numbers are clearly labelled.
- * Version:           1.2.18
+ * Version:           1.2.19
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks.ie
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IWIESP_VERSION', '1.2.18' );
+define( 'IWIESP_VERSION', '1.2.19' );
 define( 'IWIESP_FILE', __FILE__ );
 define( 'IWIESP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'IWIESP_URL', plugin_dir_url( __FILE__ ) );

@@ -24,3 +24,7 @@
 - Version set to 1.2.18 across header, constant, Stable tag, pot and changelog (Cormac's chosen submission version).
 - Main plugin file and uninstall.php keep the ABSPATH direct-access guard. PSR-4 class files under src/ do not: exiting when ABSPATH is undefined breaks Composer autoload and Brain Monkey unit tests before WordPress loads. CatcherBase.php (SMTP) keeps its existing guard because it is a non-class bootstrap-style file.
 - Lint (WPCS + PHPCompatibilityWP 7.4) and PHPStan clean. Security sweep found no new issues beyond previously documented base64/unserialize/innerHTML uses.
+
+### 2026-11-29 www twin handling / 1.2.19
+- Settings accept the site's www / non-www twin and scheme-less addresses, then save them back on the Site Address host so the list stays canonical.
+- Version set to 1.2.19 across header, constant, Stable tag, pot and changelog for this release pass.

@@ -703,7 +703,7 @@ final class Screens {
 		echo '<p class="description" id="iwiesp-urls-help">' . esc_html(
 			sprintf(
 				/* translators: %d: max number of pages */
-				__( 'One address per line, up to %d. Only pages on this site. You can also write a path such as /contact/. Pick your most important pages: home, a popular post, a product or contact page.', 'iworksie-speed-monitor' ),
+				__( 'One address per line, up to %d. Only pages on this site. You can also write a path such as /contact/, or this site\'s www / non-www twin. Saved addresses always use your Site Address host. Pick your most important pages: home, a popular post, a product or contact page.', 'iworksie-speed-monitor' ),
 				Settings::MAX_URLS
 			)
 		) . '</p>';

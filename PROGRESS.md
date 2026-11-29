@@ -27,3 +27,7 @@ Before wordpress.org submission:
 
 ## 2026-11-29 version 1.2.18
 - [x] Bumped Version header, constant, Stable tag, pot, changelog to 1.2.18
+
+## 2026-11-29 version 1.2.19
+- [x] Accept and canonicalise this site's www / non-www twin in monitored page settings.
+- [x] Bumped Version header, constant, Stable tag, pot and changelog to 1.2.19
