@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', '/tmp/wordpress/' );
 }
 if ( ! defined( 'IWIESP_VERSION' ) ) {
-	define( 'IWIESP_VERSION', '1.0.0' );
+	define( 'IWIESP_VERSION', '1.2.18' );
 }
 if ( ! defined( 'IWIESP_FILE' ) ) {
 	define( 'IWIESP_FILE', '/tmp/iworksie-speed-monitor/iworksie-speed-monitor.php' );

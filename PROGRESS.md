@@ -25,3 +25,5 @@ Before wordpress.org submission:
 - Plural forms for finished-with-failures JS string via `wp.i18n._n` / singular+plural localize; `wp-i18n` dependency + `wp_set_script_translations`.
 - Lint/analyse/unit/integration/build/Plugin Check re-run; zip refreshed in ~/Downloads.
 
+## 2026-11-29 version 1.2.18
+- [x] Bumped Version header, constant, Stable tag, pot, changelog to 1.2.18

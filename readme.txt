@@ -4,7 +4,7 @@ Tags: pagespeed, core web vitals, performance, speed test, monitoring
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.2.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,11 @@ Everything it created: the history table, its settings, your saved API key, and 
 
 == Changelog ==
 
-= 1.0.0 =
+= 1.2.18 =
+
+* Google API key is required, with step-by-step instructions on Settings.
+* Failed tests show Google's real refusal reason.
+* Test progress bar moves while waiting, with an elapsed timer.
+* Settings note how much of the PageSpeed Insights API is used.
 * Use singular/plural forms for the finished-with-failures message.
 * First release.
