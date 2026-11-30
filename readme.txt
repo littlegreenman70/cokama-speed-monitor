@@ -91,10 +91,10 @@ Everything it created: the history table, its settings, your saved API key, and 
 
 == Screenshots ==
 
-1. Overview: score, trend, real-visitor and lab numbers for each page and device.
-2. Top fixes in plain English.
-3. History table with CSV export.
-4. Settings: pages, schedule, alerts and API key.
+1. Overview of each page and device (empty until a PageSpeed test has run).
+2. History table with CSV export.
+3. Settings: pages, schedule, alerts and API key.
+4. Settings continued, including the API key field.
 
 == Changelog ==
 
