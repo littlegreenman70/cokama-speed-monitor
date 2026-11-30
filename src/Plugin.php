@@ -73,17 +73,17 @@ final class Plugin {
 
 		$this->core = Core::boot(
 			array(
-				'plugin_file' => IWIESP_FILE,
-				'slug'        => self::SLUG,
-				'prefix'      => 'iwiesp',
-				'name'        => __( 'Speed Monitor', 'iworksie-speed-monitor' ),
-				'version'     => IWIESP_VERSION,
-				'text_domain' => 'iworksie-speed-monitor',
-				'capability'  => self::CAPABILITY,
-				'wporg_url'   => 'https://wordpress.org/plugins/iworksie-speed-monitor/',
-				'description' => __( 'Scheduled speed tests with history, drop alerts and plain-English fixes, using Google PageSpeed Insights.', 'iworksie-speed-monitor' ),
-				'icon'        => 'dashicons-performance',
-				'tagline'     => __( 'Tracks your speed over time. Real-visitor and lab numbers are always labelled.', 'iworksie-speed-monitor' ),
+				'plugin_file'   => IWIESP_FILE,
+				'slug'          => self::SLUG,
+				'prefix'        => 'iwiesp',
+				'name'          => __( 'Speed Monitor', 'iworksie-speed-monitor' ),
+				'version'       => IWIESP_VERSION,
+				'text_domain'   => 'iworksie-speed-monitor',
+				'capability'    => self::CAPABILITY,
+				'wporg_url'     => 'https://wordpress.org/plugins/iworksie-speed-monitor/',
+				'description'   => __( 'Scheduled speed tests with history, drop alerts and plain-English fixes, using Google PageSpeed Insights.', 'iworksie-speed-monitor' ),
+				'icon'          => 'dashicons-performance',
+				'tagline'       => __( 'Tracks your speed over time. Real-visitor and lab numbers are always labelled.', 'iworksie-speed-monitor' ),
 				'site_page_url' => 'https://iworks.ie/wp-tools/speed-monitor/',
 				'service_line'  => __( 'Want a faster site without the work? iWorks can make these fixes and keep it fast →', 'iworksie-speed-monitor' ),
 			)
