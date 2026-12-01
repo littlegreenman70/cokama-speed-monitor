@@ -2,25 +2,25 @@
 /**
  * Form handlers and AJAX endpoints.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Admin;
+namespace Cokama\SpeedMonitor\Admin;
 
-use IWorksIE\SpeedMonitor\Plugin;
-use IWorksIE\SpeedMonitor\Runner;
-use IWorksIE\SpeedMonitor\Scheduler;
-use IWorksIE\SpeedMonitor\Settings;
-use IWorksIE\SpeedMonitor\Storage\Results;
-use IWorksIE\SpeedMonitor\Support\Csv;
-use IWorksIE\SpeedMonitor\Support\Metrics;
+use Cokama\SpeedMonitor\Plugin;
+use Cokama\SpeedMonitor\Runner;
+use Cokama\SpeedMonitor\Scheduler;
+use Cokama\SpeedMonitor\Settings;
+use Cokama\SpeedMonitor\Storage\Results;
+use Cokama\SpeedMonitor\Support\Csv;
+use Cokama\SpeedMonitor\Support\Metrics;
 
 /**
  * Every action checks a nonce and the capability.
  */
 final class Actions {
 
-	const NOTICE_TRANSIENT = 'iwiesp_notice_';
+	const NOTICE_TRANSIENT = 'cokama_sm_notice_';
 
 	/**
 	 * Register hooks.
@@ -28,10 +28,10 @@ final class Actions {
 	 * @return void
 	 */
 	public function hooks() {
-		add_action( 'admin_post_iwiesp_save_settings', array( $this, 'save_settings' ) );
-		add_action( 'admin_post_iwiesp_export_csv', array( $this, 'export_csv' ) );
-		add_action( 'admin_post_iwiesp_clear_history', array( $this, 'clear_history' ) );
-		add_action( 'wp_ajax_iwiesp_run_test', array( $this, 'run_test' ) );
+		add_action( 'admin_post_cokama_sm_save_settings', array( $this, 'save_settings' ) );
+		add_action( 'admin_post_cokama_sm_export_csv', array( $this, 'export_csv' ) );
+		add_action( 'admin_post_cokama_sm_clear_history', array( $this, 'clear_history' ) );
+		add_action( 'wp_ajax_cokama_sm_run_test', array( $this, 'run_test' ) );
 	}
 
 	/**
@@ -41,7 +41,7 @@ final class Actions {
 	 */
 	private function require_cap() {
 		if ( ! current_user_can( Plugin::CAPABILITY ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'iworksie-speed-monitor' ), 403 );
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'cokama-speed-monitor' ), 403 );
 		}
 	}
 
@@ -52,10 +52,10 @@ final class Actions {
 	 */
 	public function save_settings() {
 		$this->require_cap();
-		check_admin_referer( 'iwiesp_save_settings' );
+		check_admin_referer( 'cokama_sm_save_settings' );
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitised field by field in Settings::sanitize().
-		$input = isset( $_POST['iwiesp'] ) && is_array( $_POST['iwiesp'] ) ? wp_unslash( $_POST['iwiesp'] ) : array();
+		$input = isset( $_POST['cokama_sm'] ) && is_array( $_POST['cokama_sm'] ) ? wp_unslash( $_POST['cokama_sm'] ) : array();
 		$clean = Settings::sanitize( (array) $input );
 		Settings::save( $clean['settings'] );
 
@@ -68,7 +68,7 @@ final class Actions {
 			} elseif ( isset( $input['api_key'] ) && '' !== trim( (string) $input['api_key'] ) ) {
 				$key = Settings::sanitize_api_key( (string) $input['api_key'] );
 				if ( '' === $key ) {
-					$messages[] = __( 'That API key does not look right, so it was not saved. Google API keys are about 39 letters, numbers, dashes and underscores.', 'iworksie-speed-monitor' );
+					$messages[] = __( 'That API key does not look right, so it was not saved. Google API keys are about 39 letters, numbers, dashes and underscores.', 'cokama-speed-monitor' );
 					$type       = 'warning';
 				} else {
 					Settings::save_api_key( $key );
@@ -78,12 +78,12 @@ final class Actions {
 
 		Scheduler::sync();
 
-		array_unshift( $messages, __( 'Settings saved.', 'iworksie-speed-monitor' ) );
+		array_unshift( $messages, __( 'Settings saved.', 'cokama-speed-monitor' ) );
 		if ( ! empty( $clean['rejected'] ) ) {
 			$type       = 'warning';
 			$messages[] = sprintf(
 				/* translators: 1: max number of pages, 2: list of rejected addresses */
-				__( 'Some addresses were not added. Only pages on this site can be monitored (up to %1$d): %2$s', 'iworksie-speed-monitor' ),
+				__( 'Some addresses were not added. Only pages on this site can be monitored (up to %1$d): %2$s', 'cokama-speed-monitor' ),
 				Settings::MAX_URLS,
 				implode( ', ', array_slice( $clean['rejected'], 0, 5 ) )
 			);
@@ -101,7 +101,7 @@ final class Actions {
 	 */
 	public function export_csv() {
 		$this->require_cap();
-		check_admin_referer( 'iwiesp_export_csv' );
+		check_admin_referer( 'cokama_sm_export_csv' );
 
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
@@ -127,9 +127,9 @@ final class Actions {
 	 */
 	public function clear_history() {
 		$this->require_cap();
-		check_admin_referer( 'iwiesp_clear_history' );
+		check_admin_referer( 'cokama_sm_clear_history' );
 		Results::delete_all();
-		self::flash( 'success', __( 'Test history deleted.', 'iworksie-speed-monitor' ) );
+		self::flash( 'success', __( 'Test history deleted.', 'cokama-speed-monitor' ) );
 		wp_safe_redirect( Plugin::page_url( 'history' ) );
 		exit;
 	}
@@ -140,9 +140,9 @@ final class Actions {
 	 * @return void
 	 */
 	public function run_test() {
-		check_ajax_referer( 'iwiesp_test', 'nonce' );
+		check_ajax_referer( 'cokama_sm_test', 'nonce' );
 		if ( ! current_user_can( Plugin::CAPABILITY ) ) {
-			wp_send_json_error( array( 'message' => __( 'Sorry, you are not allowed to do that.', 'iworksie-speed-monitor' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Sorry, you are not allowed to do that.', 'cokama-speed-monitor' ) ), 403 );
 		}
 
 		$url      = isset( $_POST['url'] ) ? esc_url_raw( wp_unslash( (string) $_POST['url'] ) ) : '';
@@ -150,7 +150,7 @@ final class Actions {
 
 		// Only pages saved in settings can be tested, so this endpoint cannot be used to test arbitrary sites.
 		if ( ! in_array( $url, (array) Settings::value( 'urls' ), true ) || ! in_array( $strategy, array( 'mobile', 'desktop' ), true ) ) {
-			wp_send_json_error( array( 'message' => __( 'That page is not in your monitored list.', 'iworksie-speed-monitor' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'That page is not in your monitored list.', 'cokama-speed-monitor' ) ), 400 );
 		}
 
 		$runner = new Runner();

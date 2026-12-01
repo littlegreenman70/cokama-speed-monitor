@@ -2,10 +2,10 @@
 /**
  * CSV export helpers.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Support;
+namespace Cokama\SpeedMonitor\Support;
 
 /**
  * Builds CSV lines without touching the filesystem.

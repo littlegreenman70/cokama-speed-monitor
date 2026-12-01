@@ -2,10 +2,10 @@
 /**
  * Turns a PageSpeed Insights v5 response into the small row we store.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Psi;
+namespace Cokama\SpeedMonitor\Psi;
 
 /**
  * Pure parser (no WordPress calls apart from sanitising), easy to unit test.

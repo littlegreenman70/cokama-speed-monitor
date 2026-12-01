@@ -2,43 +2,43 @@
 /**
  * PHPUnit bootstrap.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-$iwiesp_root = dirname( __DIR__ );
+$cokama_sm_root = dirname( __DIR__ );
 
-require_once $iwiesp_root . '/vendor/autoload.php';
+require_once $cokama_sm_root . '/vendor/autoload.php';
 
-$iwiesp_prefixed = $iwiesp_root . '/vendor-prefixed/autoload.php';
-if ( is_readable( $iwiesp_prefixed ) ) {
-	require_once $iwiesp_prefixed;
+$cokama_sm_prefixed = $cokama_sm_root . '/vendor-prefixed/autoload.php';
+if ( is_readable( $cokama_sm_prefixed ) ) {
+	require_once $cokama_sm_prefixed;
 }
 
-$iwiesp_suite = getenv( 'IWIESP_TESTSUITE' );
-if ( ! $iwiesp_suite ) {
-	$iwiesp_suite = 'unit';
+$cokama_sm_suite = getenv( 'COKAMA_SM_TESTSUITE' );
+if ( ! $cokama_sm_suite ) {
+	$cokama_sm_suite = 'unit';
 }
 
-if ( 'integration' === $iwiesp_suite ) {
-	$iwiesp_wp_tests = getenv( 'WP_TESTS_DIR' );
-	if ( ! $iwiesp_wp_tests ) {
-		$iwiesp_wp_tests = $iwiesp_root . '/tests/wordpress/wordpress-tests-lib';
+if ( 'integration' === $cokama_sm_suite ) {
+	$cokama_sm_wp_tests = getenv( 'WP_TESTS_DIR' );
+	if ( ! $cokama_sm_wp_tests ) {
+		$cokama_sm_wp_tests = $cokama_sm_root . '/tests/wordpress/wordpress-tests-lib';
 	}
-	if ( ! is_readable( $iwiesp_wp_tests . '/includes/functions.php' ) ) {
-		fwrite( STDERR, "WP test suite not found at {$iwiesp_wp_tests}. Run bin/install-wp-tests.sh first.\n" );
+	if ( ! is_readable( $cokama_sm_wp_tests . '/includes/functions.php' ) ) {
+		fwrite( STDERR, "WP test suite not found at {$cokama_sm_wp_tests}. Run bin/install-wp-tests.sh first.\n" );
 		exit( 1 );
 	}
-	require_once $iwiesp_wp_tests . '/includes/functions.php';
+	require_once $cokama_sm_wp_tests . '/includes/functions.php';
 
 	tests_add_filter(
 		'muplugins_loaded',
-		static function () use ( $iwiesp_root ) {
-			$plugin = $iwiesp_root . '/iworksie-speed-monitor.php';
+		static function () use ( $cokama_sm_root ) {
+			$plugin = $cokama_sm_root . '/cokama-speed-monitor.php';
 			if ( is_readable( $plugin ) ) {
 				require $plugin;
 			}
-			$ex1 = dirname( $iwiesp_root ) . '/iworks-tools-core/examples/iworksie-example-one/iworksie-example-one.php';
-			$ex2 = dirname( $iwiesp_root ) . '/iworks-tools-core/examples/iworksie-example-two/iworksie-example-two.php';
+			$ex1 = dirname( $cokama_sm_root ) . '/cokama-tools-core/examples/cokama-example-one/cokama-example-one.php';
+			$ex2 = dirname( $cokama_sm_root ) . '/cokama-tools-core/examples/cokama-example-two/cokama-example-two.php';
 			if ( is_readable( $ex1 ) ) {
 				require $ex1;
 			}
@@ -48,5 +48,5 @@ if ( 'integration' === $iwiesp_suite ) {
 		}
 	);
 
-	require_once $iwiesp_wp_tests . '/includes/bootstrap.php';
+	require_once $cokama_sm_wp_tests . '/includes/bootstrap.php';
 }

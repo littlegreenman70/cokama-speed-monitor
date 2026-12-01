@@ -29,5 +29,6 @@
 - Settings accept the site's www / non-www twin and scheme-less addresses, then save them back on the Site Address host so the list stays canonical.
 - Version set to 1.2.19 across header, constant, Stable tag, pot and changelog for this release pass.
 
+| 2026-12-01 | Rename to Cokama Speed Monitor 1.2.20 (`cokama-speed-monitor`). | wordpress.org pending review: iWorks.ie overlaps another publisher. |
 | 2026-11-29 | Pass `site_page_url` and `service_line` into tools-core 1.2.0 footer. | Links each plugin screen to its live iworks.ie /wp-tools/ page with UTM. |
 | 2026-11-30 | Stay on 1.2.19 after phpcs array-arrow fix | Whitespace only; Plugin Check already clean; no functional change. |

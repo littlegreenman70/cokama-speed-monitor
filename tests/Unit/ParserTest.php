@@ -2,16 +2,16 @@
 /**
  * PSI response parsing.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Unit;
+namespace Cokama\SpeedMonitor\Tests\Unit;
 
-use IWorksIE\SpeedMonitor\Psi\Advice;
-use IWorksIE\SpeedMonitor\Psi\Parser;
+use Cokama\SpeedMonitor\Psi\Advice;
+use Cokama\SpeedMonitor\Psi\Parser;
 
 /**
- * @covers \IWorksIE\SpeedMonitor\Psi\Parser
+ * @covers \Cokama\SpeedMonitor\Psi\Parser
  */
 final class ParserTest extends UnitTestCase {
 

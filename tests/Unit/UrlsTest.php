@@ -2,15 +2,15 @@
 /**
  * Monitored URL validation.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Unit;
+namespace Cokama\SpeedMonitor\Tests\Unit;
 
-use IWorksIE\SpeedMonitor\Support\Urls;
+use Cokama\SpeedMonitor\Support\Urls;
 
 /**
- * @covers \IWorksIE\SpeedMonitor\Support\Urls
+ * @covers \Cokama\SpeedMonitor\Support\Urls
  */
 final class UrlsTest extends UnitTestCase {
 

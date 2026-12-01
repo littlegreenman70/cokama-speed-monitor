@@ -2,14 +2,14 @@
 /**
  * Runs one test and stores the result.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor;
+namespace Cokama\SpeedMonitor;
 
-use IWorksIE\SpeedMonitor\Psi\Client;
-use IWorksIE\SpeedMonitor\Psi\Parser;
-use IWorksIE\SpeedMonitor\Storage\Results;
+use Cokama\SpeedMonitor\Psi\Client;
+use Cokama\SpeedMonitor\Psi\Parser;
+use Cokama\SpeedMonitor\Storage\Results;
 
 /**
  * Test one URL on one device.
@@ -56,18 +56,18 @@ final class Runner {
 				$base,
 				array(
 					'status'        => 'error',
-					'error_message' => '' !== $response['error'] ? $response['error'] : __( 'Google PageSpeed Insights returned no result.', 'iworksie-speed-monitor' ),
+					'error_message' => '' !== $response['error'] ? $response['error'] : __( 'Google PageSpeed Insights returned no result.', 'cokama-speed-monitor' ),
 				)
 			);
 		} elseif ( null === $parsed['score'] ) {
 			// Lighthouse ran but could not score the page (e.g. the page timed out or returned an error page).
-			$message = '' !== $parsed['runtime_error'] ? $parsed['runtime_error'] : __( 'Lighthouse could not score this page.', 'iworksie-speed-monitor' );
+			$message = '' !== $parsed['runtime_error'] ? $parsed['runtime_error'] : __( 'Lighthouse could not score this page.', 'cokama-speed-monitor' );
 			$row     = array_merge(
 				$base,
 				array(
 					'status'        => 'error',
 					/* translators: %s: Lighthouse error message */
-					'error_message' => sprintf( __( 'Google could not test the page: %s', 'iworksie-speed-monitor' ), $message ),
+					'error_message' => sprintf( __( 'Google could not test the page: %s', 'cokama-speed-monitor' ), $message ),
 				)
 			);
 			$retry   = false;
@@ -84,7 +84,7 @@ final class Runner {
 		 *
 		 * @param array<string,mixed> $row Stored row.
 		 */
-		do_action( 'iwiesp_test_completed', $row );
+		do_action( 'cokama_sm_test_completed', $row );
 
 		return $row;
 	}

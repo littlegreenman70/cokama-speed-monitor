@@ -2,15 +2,15 @@
 /**
  * Sparkline geometry.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Unit;
+namespace Cokama\SpeedMonitor\Tests\Unit;
 
-use IWorksIE\SpeedMonitor\Support\Sparkline;
+use Cokama\SpeedMonitor\Support\Sparkline;
 
 /**
- * @covers \IWorksIE\SpeedMonitor\Support\Sparkline
+ * @covers \Cokama\SpeedMonitor\Support\Sparkline
  */
 final class SparklineTest extends UnitTestCase {
 
@@ -24,6 +24,6 @@ final class SparklineTest extends UnitTestCase {
 		$svg = Sparkline::svg( array( 40, 95 ), 'Trend' );
 		$this->assertStringContainsString( 'role="img"', $svg );
 		$this->assertStringContainsString( 'aria-label="Trend"', $svg );
-		$this->assertStringContainsString( 'iwiesp-spark--good', $svg );
+		$this->assertStringContainsString( 'cokama-sm-spark--good', $svg );
 	}
 }

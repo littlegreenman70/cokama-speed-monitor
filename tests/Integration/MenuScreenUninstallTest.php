@@ -2,27 +2,27 @@
 /**
  * Menu, admin screens render, and uninstall.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Integration;
+namespace Cokama\SpeedMonitor\Tests\Integration;
 
-use IWorksIE\SpeedMonitor\Admin\Screens;
-use IWorksIE\SpeedMonitor\Plugin;
-use IWorksIE\SpeedMonitor\Settings;
-use IWorksIE\SpeedMonitor\Storage\Results;
+use Cokama\SpeedMonitor\Admin\Screens;
+use Cokama\SpeedMonitor\Plugin;
+use Cokama\SpeedMonitor\Settings;
+use Cokama\SpeedMonitor\Storage\Results;
 
 /**
  * Menu + screens + uninstall.
  */
 final class MenuScreenUninstallTest extends IntegrationTestCase {
 
-	public function test_submenu_under_iworks_tools() {
+	public function test_submenu_under_cokama_tools() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		do_action( 'admin_menu' );
 		global $submenu;
-		$this->assertArrayHasKey( 'iworks-tools', $submenu );
-		$this->assertContains( 'iworksie-speed-monitor', array_column( $submenu['iworks-tools'], 2 ) );
+		$this->assertArrayHasKey( 'cokama-tools', $submenu );
+		$this->assertContains( 'cokama-speed-monitor', array_column( $submenu['cokama-tools'], 2 ) );
 	}
 
 	/**
@@ -45,7 +45,7 @@ final class MenuScreenUninstallTest extends IntegrationTestCase {
 	public function test_overview_empty_state() {
 		$html = $this->render_tab( 'overview' );
 		$this->assertStringContainsString( 'Run your first speed test', $html );
-		$this->assertStringContainsString( 'data-iwiesp-run', $html );
+		$this->assertStringContainsString( 'data-cokama-sm-run', $html );
 		$this->assertStringContainsString( 'Only the page address is sent to Google', $html );
 	}
 
@@ -55,7 +55,7 @@ final class MenuScreenUninstallTest extends IntegrationTestCase {
 		$this->responses[] = array( 200, $this->fixture( 'psi-mobile.json', 80 ) );
 		$this->responses[] = array( 200, $this->fixture( 'psi-mobile.json', 62 ) );
 		$this->responses[] = array( 200, $this->fixture( 'psi-desktop-nofield.json' ) );
-		$runner            = new \IWorksIE\SpeedMonitor\Runner();
+		$runner            = new \Cokama\SpeedMonitor\Runner();
 		$runner->run( $url, 'mobile', 'manual' );
 		$runner->run( $url, 'mobile', 'scheduled' );
 		$runner->run( $url, 'desktop', 'manual' );
@@ -67,8 +67,8 @@ final class MenuScreenUninstallTest extends IntegrationTestCase {
 		$this->assertStringContainsString( 'Down 18 since the previous test', $html );
 		$this->assertStringContainsString( 'Not enough real-visitor data yet', $html );
 		$this->assertStringContainsString( 'Files are holding up the first paint', $html );
-		$this->assertStringContainsString( 'iwiesp-spark', $html );
-		$this->assertStringContainsString( 'iWorks can fix them for you', $html );
+		$this->assertStringContainsString( 'cokama-sm-spark', $html );
+		$this->assertStringContainsString( 'iWorks Ireland can fix them for you', $html );
 	}
 
 	public function test_history_and_settings_render() {
@@ -83,11 +83,11 @@ final class MenuScreenUninstallTest extends IntegrationTestCase {
 		$html = $this->render_tab( 'history' );
 		$this->assertStringContainsString( 'Failed', $html );
 		$this->assertStringContainsString( '&lt;b&gt;the page&lt;/b&gt;', $html );
-		$this->assertStringContainsString( 'iwiesp_export_csv', $html );
+		$this->assertStringContainsString( 'cokama_sm_export_csv', $html );
 
 		Settings::save_api_key( 'AIzaSyD-abcdefghijklmnopqrstuvwxyz_0123' );
 		$html = $this->render_tab( 'settings' );
-		$this->assertStringContainsString( 'name="iwiesp[urls]"', $html );
+		$this->assertStringContainsString( 'name="cokama_sm[urls]"', $html );
 		$this->assertStringNotContainsString( 'abcdefghijklmnopqrstuvwxyz', $html, 'Saved key must never be printed' );
 		$this->assertStringContainsString( '••••••••0123', $html );
 	}
@@ -95,9 +95,9 @@ final class MenuScreenUninstallTest extends IntegrationTestCase {
 	public function test_uninstall_removes_everything() {
 		Settings::save( Settings::defaults() );
 		Settings::save_api_key( 'AIzaSyD-abcdefghijklmnopqrstuvwxyz_0123' );
-		update_option( 'iwiesp_queue', array( 'items' => array( 1 ) ), false );
-		set_transient( 'iwiesp_notice_1', array( 'message' => 'x' ), 60 );
-		wp_schedule_event( time() + 100, 'daily', 'iwiesp_scheduled_run' );
+		update_option( 'cokama_sm_queue', array( 'items' => array( 1 ) ), false );
+		set_transient( 'cokama_sm_notice_1', array( 'message' => 'x' ), 60 );
+		wp_schedule_event( time() + 100, 'daily', 'cokama_sm_scheduled_run' );
 		Results::insert(
 			array(
 				'url'      => home_url( '/' ),
@@ -114,10 +114,10 @@ final class MenuScreenUninstallTest extends IntegrationTestCase {
 		global $wpdb;
 		$this->assertFalse( get_option( Settings::OPTION ) );
 		$this->assertFalse( get_option( Settings::KEY_OPTION ) );
-		$this->assertFalse( get_option( 'iwiesp_queue' ) );
-		$this->assertFalse( get_option( 'iwiesp_db_version' ) );
-		$this->assertFalse( get_transient( 'iwiesp_notice_1' ) );
-		$this->assertFalse( wp_next_scheduled( 'iwiesp_scheduled_run' ) );
+		$this->assertFalse( get_option( 'cokama_sm_queue' ) );
+		$this->assertFalse( get_option( 'cokama_sm_db_version' ) );
+		$this->assertFalse( get_transient( 'cokama_sm_notice_1' ) );
+		$this->assertFalse( wp_next_scheduled( 'cokama_sm_scheduled_run' ) );
 		$wpdb->suppress_errors( true );
 		$exists = $wpdb->get_results( 'DESCRIBE ' . Results::table() );
 		$wpdb->suppress_errors( false );

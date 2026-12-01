@@ -2,15 +2,15 @@
 /**
  * Metric ratings and formatting.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Unit;
+namespace Cokama\SpeedMonitor\Tests\Unit;
 
-use IWorksIE\SpeedMonitor\Support\Metrics;
+use Cokama\SpeedMonitor\Support\Metrics;
 
 /**
- * @covers \IWorksIE\SpeedMonitor\Support\Metrics
+ * @covers \Cokama\SpeedMonitor\Support\Metrics
  */
 final class MetricsTest extends UnitTestCase {
 

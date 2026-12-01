@@ -1,10 +1,10 @@
-=== iWorks.ie Speed Monitor ===
+=== Cokama Speed Monitor ===
 Contributors: littlegreenman
 Tags: pagespeed, core web vitals, performance, speed test, monitoring
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.19
+Stable tag: 1.2.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Track your site's speed over time with scheduled tests, history, drop alerts and
 
 == Description ==
 
-iWorks.ie Speed Monitor tests your most important pages on a schedule and keeps the history, so you can see when your site got slower and why. It uses Google PageSpeed Insights, called directly from your own server.
+Cokama Speed Monitor tests your most important pages on a schedule and keeps the history, so you can see when your site got slower and why. It uses Google PageSpeed Insights, called directly from your own server.
 
 **Real visitors and lab tests, clearly labelled.** Every number says where it comes from:
 
@@ -42,20 +42,20 @@ This plugin connects to the **Google PageSpeed Insights API** (`https://www.goog
 * **What is sent:** the address of the page being tested, the device type (mobile or desktop), your site's language (so results come back in it), and your Google API key if you added one. No visitor data, user data or site content is sent.
 * **Who runs it:** Google LLC. [Google APIs Terms of Service](https://developers.google.com/terms) and [Google Privacy Policy](https://policies.google.com/privacy).
 
-The plugin does not send any data to iWorks or any other party, and does not track you.
+The plugin does not send any data to iWorks Ireland or any other party, and does not track you.
 
 == Installation ==
 
-1. Upload the `iworksie-speed-monitor` folder to `/wp-content/plugins/`, or install the zip via Plugins → Add New.
+1. Upload the `cokama-speed-monitor` folder to `/wp-content/plugins/`, or install the zip via Plugins → Add New.
 2. Activate the plugin.
-3. Open **iWorks Tools → Speed Monitor** and click **Test now**.
+3. Open **Cokama Tools → Speed Monitor** and click **Test now**.
 4. In the **Settings** tab, choose your pages, turn on scheduled tests and alerts, and add your Google API key (the Settings tab walks you through getting one).
 
 == Frequently Asked Questions ==
 
 = Do I need a Google API key? =
 
-Yes. Google says the API can be used without a key, but in practice keyless tests are usually refused, so nothing gets measured. The Settings tab has step-by-step instructions: in the Google Cloud console, enable the PageSpeed Insights API (APIs & Services > Library), create an API key (APIs & Services > Credentials > Create credentials > API key) and paste it into Speed Monitor. Do not give the key a website (HTTP referrer) restriction: tests are sent from your server, not a browser. You can also define `IWIESP_PSI_API_KEY` in `wp-config.php`.
+Yes. Google says the API can be used without a key, but in practice keyless tests are usually refused, so nothing gets measured. The Settings tab has step-by-step instructions: in the Google Cloud console, enable the PageSpeed Insights API (APIs & Services > Library), create an API key (APIs & Services > Credentials > Create credentials > API key) and paste it into Speed Monitor. Do not give the key a website (HTTP referrer) restriction: tests are sent from your server, not a browser. You can also define `COKAMA_SM_PSI_API_KEY` in `wp-config.php`.
 
 = Why are there two sets of numbers? =
 
@@ -98,6 +98,9 @@ Everything it created: the history table, its settings, your saved API key, and 
 
 == Changelog ==
 
+= 1.2.20 =
+* Renamed to Cokama Speed Monitor. Improved file path handling and output escaping.
+
 = 1.2.19 =
 * Footer links to the free plugin pages on iworks.ie.
 
@@ -109,4 +112,4 @@ Everything it created: the history table, its settings, your saved API key, and 
 * Use singular/plural forms for the finished-with-failures message.
 * First release.
 
-More free plugins and help from iWorks: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/

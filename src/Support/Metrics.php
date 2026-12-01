@@ -2,10 +2,10 @@
 /**
  * Metric thresholds, ratings and formatting.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Support;
+namespace Cokama\SpeedMonitor\Support;
 
 /**
  * Google's published thresholds for Core Web Vitals and Lighthouse metrics.
@@ -36,13 +36,13 @@ final class Metrics {
 	 */
 	public static function names() {
 		return array(
-			'lcp'  => __( 'Largest Contentful Paint', 'iworksie-speed-monitor' ),
-			'inp'  => __( 'Interaction to Next Paint', 'iworksie-speed-monitor' ),
-			'cls'  => __( 'Cumulative Layout Shift', 'iworksie-speed-monitor' ),
-			'fcp'  => __( 'First Contentful Paint', 'iworksie-speed-monitor' ),
-			'ttfb' => __( 'Time to First Byte', 'iworksie-speed-monitor' ),
-			'tbt'  => __( 'Total Blocking Time', 'iworksie-speed-monitor' ),
-			'si'   => __( 'Speed Index', 'iworksie-speed-monitor' ),
+			'lcp'  => __( 'Largest Contentful Paint', 'cokama-speed-monitor' ),
+			'inp'  => __( 'Interaction to Next Paint', 'cokama-speed-monitor' ),
+			'cls'  => __( 'Cumulative Layout Shift', 'cokama-speed-monitor' ),
+			'fcp'  => __( 'First Contentful Paint', 'cokama-speed-monitor' ),
+			'ttfb' => __( 'Time to First Byte', 'cokama-speed-monitor' ),
+			'tbt'  => __( 'Total Blocking Time', 'cokama-speed-monitor' ),
+			'si'   => __( 'Speed Index', 'cokama-speed-monitor' ),
 		);
 	}
 
@@ -53,13 +53,13 @@ final class Metrics {
 	 */
 	public static function explanations() {
 		return array(
-			'lcp'  => __( 'How long until the main content (usually the biggest image or heading) appears.', 'iworksie-speed-monitor' ),
-			'inp'  => __( 'How quickly the page reacts when someone taps or clicks.', 'iworksie-speed-monitor' ),
-			'cls'  => __( 'How much the page jumps around while loading. Lower is better.', 'iworksie-speed-monitor' ),
-			'fcp'  => __( 'How long until anything at all appears on screen.', 'iworksie-speed-monitor' ),
-			'ttfb' => __( 'How long your server takes to start sending the page.', 'iworksie-speed-monitor' ),
-			'tbt'  => __( 'How long scripts keep the page too busy to respond while it loads.', 'iworksie-speed-monitor' ),
-			'si'   => __( 'How quickly the visible part of the page fills in.', 'iworksie-speed-monitor' ),
+			'lcp'  => __( 'How long until the main content (usually the biggest image or heading) appears.', 'cokama-speed-monitor' ),
+			'inp'  => __( 'How quickly the page reacts when someone taps or clicks.', 'cokama-speed-monitor' ),
+			'cls'  => __( 'How much the page jumps around while loading. Lower is better.', 'cokama-speed-monitor' ),
+			'fcp'  => __( 'How long until anything at all appears on screen.', 'cokama-speed-monitor' ),
+			'ttfb' => __( 'How long your server takes to start sending the page.', 'cokama-speed-monitor' ),
+			'tbt'  => __( 'How long scripts keep the page too busy to respond while it loads.', 'cokama-speed-monitor' ),
+			'si'   => __( 'How quickly the visible part of the page fills in.', 'cokama-speed-monitor' ),
 		);
 	}
 
@@ -94,11 +94,11 @@ final class Metrics {
 	public static function rating_label( $rating ) {
 		switch ( $rating ) {
 			case 'good':
-				return __( 'Good', 'iworksie-speed-monitor' );
+				return __( 'Good', 'cokama-speed-monitor' );
 			case 'recommended':
-				return __( 'Needs improvement', 'iworksie-speed-monitor' );
+				return __( 'Needs improvement', 'cokama-speed-monitor' );
 			case 'critical':
-				return __( 'Poor', 'iworksie-speed-monitor' );
+				return __( 'Poor', 'cokama-speed-monitor' );
 		}
 		return '';
 	}
@@ -142,9 +142,9 @@ final class Metrics {
 		$value = (float) $value;
 		if ( $value >= 1000 ) {
 			/* translators: %s: number of seconds, e.g. 2.4 */
-			return sprintf( __( '%s s', 'iworksie-speed-monitor' ), number_format_i18n( $value / 1000, 1 ) );
+			return sprintf( __( '%s s', 'cokama-speed-monitor' ), number_format_i18n( $value / 1000, 1 ) );
 		}
 		/* translators: %s: number of milliseconds */
-		return sprintf( __( '%s ms', 'iworksie-speed-monitor' ), number_format_i18n( round( $value ) ) );
+		return sprintf( __( '%s ms', 'cokama-speed-monitor' ), number_format_i18n( round( $value ) ) );
 	}
 }

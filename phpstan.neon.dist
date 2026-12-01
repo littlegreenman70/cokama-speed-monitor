@@ -5,7 +5,7 @@ parameters:
 	level: 6
 	treatPhpDocTypesAsCertain: false
 	paths:
-		- iworksie-speed-monitor.php
+		- cokama-speed-monitor.php
 		- uninstall.php
 		- src
 	bootstrapFiles:

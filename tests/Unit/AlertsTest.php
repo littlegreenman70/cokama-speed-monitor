@@ -2,15 +2,15 @@
 /**
  * Alert decisions.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Unit;
+namespace Cokama\SpeedMonitor\Tests\Unit;
 
-use IWorksIE\SpeedMonitor\Alerts;
+use Cokama\SpeedMonitor\Alerts;
 
 /**
- * @covers \IWorksIE\SpeedMonitor\Alerts
+ * @covers \Cokama\SpeedMonitor\Alerts
  */
 final class AlertsTest extends UnitTestCase {
 

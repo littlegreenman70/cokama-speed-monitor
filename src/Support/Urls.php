@@ -2,10 +2,10 @@
 /**
  * URL validation for monitored pages.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Support;
+namespace Cokama\SpeedMonitor\Support;
 
 /**
  * Only this site's own pages can be monitored.

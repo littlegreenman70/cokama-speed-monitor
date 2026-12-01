@@ -1,10 +1,10 @@
 /**
- * iWorks.ie Speed Monitor admin: runs manual tests one request at a time.
+ * Cokama Speed Monitor admin: runs manual tests one request at a time.
  */
 (function () {
 	'use strict';
 
-	var cfg = window.iwiespAdmin;
+	var cfg = window.cokama_smAdmin;
 	if (!cfg) {
 		return;
 	}
@@ -19,7 +19,7 @@
 
 	function plural(singular, pluralForm, count) {
 		if (window.wp && wp.i18n && typeof wp.i18n._n === 'function') {
-			return wp.i18n.sprintf(wp.i18n._n(singular, pluralForm, count, 'iworksie-speed-monitor'), count);
+			return wp.i18n.sprintf(wp.i18n._n(singular, pluralForm, count, 'cokama-speed-monitor'), count);
 		}
 		return format(count === 1 ? singular : pluralForm, [count]);
 	}
@@ -35,10 +35,10 @@
 
 	function setProgress(pct, message) {
 		if (window.iwtCoreUi && typeof window.iwtCoreUi.setProgress === 'function') {
-			window.iwtCoreUi.setProgress('iwiesp-progress', pct, message);
+			window.iwtCoreUi.setProgress('cokama-sm-progress', pct, message);
 			return;
 		}
-		var el = document.getElementById('iwiesp-progress');
+		var el = document.getElementById('cokama-sm-progress');
 		if (!el) {
 			return;
 		}
@@ -59,14 +59,14 @@
 	var ticker = null;
 
 	function elapsedEl() {
-		var root = document.getElementById('iwiesp-progress');
+		var root = document.getElementById('cokama-sm-progress');
 		if (!root) {
 			return null;
 		}
-		var el = root.querySelector('.iwiesp-elapsed');
+		var el = root.querySelector('.cokama-sm-elapsed');
 		if (!el) {
 			el = document.createElement('p');
-			el.className = 'iwiesp-elapsed';
+			el.className = 'cokama-sm-elapsed';
 			el.setAttribute('aria-hidden', 'true');
 			root.appendChild(el);
 		}
@@ -101,7 +101,7 @@
 	}
 
 	function addError(text) {
-		var box = document.querySelector('[data-iwiesp-errors]');
+		var box = document.querySelector('[data-cokama-sm-errors]');
 		if (!box) {
 			return;
 		}
@@ -115,7 +115,7 @@
 
 	function runOne(test) {
 		var body = new window.FormData();
-		body.append('action', 'iwiesp_run_test');
+		body.append('action', 'cokama_sm_run_test');
 		body.append('nonce', cfg.nonce);
 		body.append('url', test.url);
 		body.append('strategy', test.strategy);
@@ -142,13 +142,13 @@
 			b.disabled = true;
 			b.setAttribute('aria-busy', 'true');
 		});
-		var progress = document.getElementById('iwiesp-progress');
+		var progress = document.getElementById('cokama-sm-progress');
 		if (progress) {
 			progress.classList.remove('is-idle');
 			progress.classList.add('is-running');
 			progress.hidden = false;
 		}
-		var box = document.querySelector('[data-iwiesp-errors]');
+		var box = document.querySelector('[data-cokama-sm-errors]');
 		if (box) {
 			box.textContent = '';
 		}
@@ -195,19 +195,19 @@
 	}
 
 	document.addEventListener('DOMContentLoaded', function () {
-		var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-iwiesp-run]'));
+		var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-cokama-sm-run]'));
 		buttons.forEach(function (btn) {
 			btn.addEventListener('click', function () {
 				runAll(buttons);
 			});
 		});
 
-		var progress = document.getElementById('iwiesp-progress');
+		var progress = document.getElementById('cokama-sm-progress');
 		if (progress) {
 			progress.hidden = true;
 		}
 
-		Array.prototype.slice.call(document.querySelectorAll('form[data-iwiesp-confirm]')).forEach(function (form) {
+		Array.prototype.slice.call(document.querySelectorAll('form[data-cokama-sm-confirm]')).forEach(function (form) {
 			form.addEventListener('submit', function (e) {
 				// eslint-disable-next-line no-alert
 				if (!window.confirm(cfg.strings.confirmClear)) {

@@ -2,10 +2,10 @@
 /**
  * Base for unit tests: Brain Monkey with common WordPress stubs.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Unit;
+namespace Cokama\SpeedMonitor\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;

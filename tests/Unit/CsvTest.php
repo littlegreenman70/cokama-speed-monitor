@@ -2,15 +2,15 @@
 /**
  * CSV export escaping.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Unit;
+namespace Cokama\SpeedMonitor\Tests\Unit;
 
-use IWorksIE\SpeedMonitor\Support\Csv;
+use Cokama\SpeedMonitor\Support\Csv;
 
 /**
- * @covers \IWorksIE\SpeedMonitor\Support\Csv
+ * @covers \Cokama\SpeedMonitor\Support\Csv
  */
 final class CsvTest extends UnitTestCase {
 

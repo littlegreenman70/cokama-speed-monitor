@@ -2,10 +2,10 @@
 /**
  * Tiny inline SVG trend line (no chart library, no external requests).
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Support;
+namespace Cokama\SpeedMonitor\Support;
 
 /**
  * Renders a 0–100 score series as an accessible SVG.
@@ -66,13 +66,13 @@ final class Sparkline {
 		$guides = '';
 		foreach ( array( 90, 50 ) as $level ) {
 			$guide   = self::points( array( $level, $level ), $width, $height );
-			$guides .= '<line class="iwiesp-spark__guide" x1="0" x2="' . esc_attr( (string) $width ) . '" y1="' . esc_attr( (string) $guide[0][1] ) . '" y2="' . esc_attr( (string) $guide[0][1] ) . '" />';
+			$guides .= '<line class="cokama-sm-spark__guide" x1="0" x2="' . esc_attr( (string) $width ) . '" y1="' . esc_attr( (string) $guide[0][1] ) . '" y2="' . esc_attr( (string) $guide[0][1] ) . '" />';
 		}
 
-		return '<svg class="iwiesp-spark iwiesp-spark--' . esc_attr( $band ) . '" width="' . esc_attr( (string) $width ) . '" height="' . esc_attr( (string) $height ) . '" viewBox="0 0 ' . esc_attr( $width . ' ' . $height ) . '" role="img" aria-label="' . esc_attr( $label ) . '" focusable="false">'
+		return '<svg class="cokama-sm-spark cokama-sm-spark--' . esc_attr( $band ) . '" width="' . esc_attr( (string) $width ) . '" height="' . esc_attr( (string) $height ) . '" viewBox="0 0 ' . esc_attr( $width . ' ' . $height ) . '" role="img" aria-label="' . esc_attr( $label ) . '" focusable="false">'
 			. $guides
-			. '<polyline class="iwiesp-spark__line" fill="none" points="' . esc_attr( implode( ' ', $coords ) ) . '" />'
-			. '<circle class="iwiesp-spark__dot" r="3" cx="' . esc_attr( (string) $last[0] ) . '" cy="' . esc_attr( (string) $last[1] ) . '" />'
+			. '<polyline class="cokama-sm-spark__line" fill="none" points="' . esc_attr( implode( ' ', $coords ) ) . '" />'
+			. '<circle class="cokama-sm-spark__dot" r="3" cx="' . esc_attr( (string) $last[0] ) . '" cy="' . esc_attr( (string) $last[1] ) . '" />'
 			. '</svg>';
 	}
 }

@@ -2,15 +2,15 @@
 /**
  * Runner, queue and alerts end to end with a fake API.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Integration;
+namespace Cokama\SpeedMonitor\Tests\Integration;
 
-use IWorksIE\SpeedMonitor\Runner;
-use IWorksIE\SpeedMonitor\Scheduler;
-use IWorksIE\SpeedMonitor\Settings;
-use IWorksIE\SpeedMonitor\Storage\Results;
+use Cokama\SpeedMonitor\Runner;
+use Cokama\SpeedMonitor\Scheduler;
+use Cokama\SpeedMonitor\Settings;
+use Cokama\SpeedMonitor\Storage\Results;
 
 /**
  * Scheduled runs.

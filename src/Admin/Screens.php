@@ -2,22 +2,22 @@
 /**
  * Admin screens: Overview, History, Settings.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Admin;
+namespace Cokama\SpeedMonitor\Admin;
 
-use IWorksIE\SpeedMonitor\Plugin;
-use IWorksIE\SpeedMonitor\Psi\Advice;
-use IWorksIE\SpeedMonitor\Scheduler;
-use IWorksIE\SpeedMonitor\Settings;
-use IWorksIE\SpeedMonitor\Storage\Results;
-use IWorksIE\SpeedMonitor\Support\Metrics;
-use IWorksIE\SpeedMonitor\Support\Sparkline;
-use IWorksIE\SpeedMonitor\Support\Urls;
-use IWorksIE\SpeedMonitor\Vendor\IWorksIE\Core\Checks\Result;
-use IWorksIE\SpeedMonitor\Vendor\IWorksIE\Core\Core;
-use IWorksIE\SpeedMonitor\Vendor\IWorksIE\Core\UI;
+use Cokama\SpeedMonitor\Plugin;
+use Cokama\SpeedMonitor\Psi\Advice;
+use Cokama\SpeedMonitor\Scheduler;
+use Cokama\SpeedMonitor\Settings;
+use Cokama\SpeedMonitor\Storage\Results;
+use Cokama\SpeedMonitor\Support\Metrics;
+use Cokama\SpeedMonitor\Support\Sparkline;
+use Cokama\SpeedMonitor\Support\Urls;
+use Cokama\SpeedMonitor\Vendor\Cokama\Core\Checks\Result;
+use Cokama\SpeedMonitor\Vendor\Cokama\Core\Core;
+use Cokama\SpeedMonitor\Vendor\Cokama\Core\UI;
 
 /**
  * Renders the plugin page. All output is escaped.
@@ -45,13 +45,13 @@ final class Screens {
 	 */
 	public function render() {
 		if ( ! current_user_can( Plugin::CAPABILITY ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'iworksie-speed-monitor' ) );
+			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'cokama-speed-monitor' ) );
 		}
 
 		$tabs = array(
-			'overview' => __( 'Overview', 'iworksie-speed-monitor' ),
-			'history'  => __( 'History', 'iworksie-speed-monitor' ),
-			'settings' => __( 'Settings', 'iworksie-speed-monitor' ),
+			'overview' => __( 'Overview', 'cokama-speed-monitor' ),
+			'history'  => __( 'History', 'cokama-speed-monitor' ),
+			'settings' => __( 'Settings', 'cokama-speed-monitor' ),
 		);
 
 		$this->core->page()->render(
@@ -64,7 +64,7 @@ final class Screens {
 			function ( $active ) {
 				$notice = Actions::take_flash();
 				if ( null !== $notice ) {
-					echo UI::notice( $notice['type'], $notice['message'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- UI::notice escapes.
+					echo wp_kses( UI::notice( $notice['type'], $notice['message'] ), UI::allowed_html() );
 				}
 				switch ( $active ) {
 					case 'history':
@@ -88,7 +88,7 @@ final class Screens {
 	 * @return string
 	 */
 	private static function device_label( $strategy ) {
-		return 'desktop' === $strategy ? __( 'Desktop', 'iworksie-speed-monitor' ) : __( 'Mobile', 'iworksie-speed-monitor' );
+		return 'desktop' === $strategy ? __( 'Desktop', 'cokama-speed-monitor' ) : __( 'Mobile', 'cokama-speed-monitor' );
 	}
 
 	/**
@@ -103,7 +103,7 @@ final class Screens {
 			return '';
 		}
 		/* translators: %s: human time difference, e.g. "3 hours" */
-		return sprintf( __( '%s ago', 'iworksie-speed-monitor' ), human_time_diff( $ts, time() ) );
+		return sprintf( __( '%s ago', 'cokama-speed-monitor' ), human_time_diff( $ts, time() ) );
 	}
 
 	/**
@@ -142,12 +142,12 @@ final class Screens {
 	 */
 	private static function score_ring( $score, $size = 'normal' ) {
 		if ( null === $score ) {
-			return '<div class="iwiesp-score iwiesp-score--none iwiesp-score--' . esc_attr( $size ) . '"><span class="iwiesp-score__value">—</span></div>';
+			return '<div class="cokama-sm-score cokama-sm-score--none cokama-sm-score--' . esc_attr( $size ) . '"><span class="cokama-sm-score__value">—</span></div>';
 		}
 		$band = Metrics::score_band( (int) $score );
-		return '<div class="iwiesp-score iwiesp-score--' . esc_attr( $band ) . ' iwiesp-score--' . esc_attr( $size ) . '" style="--iwiesp-score:' . esc_attr( (string) (int) $score ) . '">'
-			. '<span class="iwiesp-score__value">' . esc_html( (string) (int) $score ) . '</span>'
-			. '<span class="screen-reader-text">' . esc_html__( 'out of 100', 'iworksie-speed-monitor' ) . '</span></div>';
+		return '<div class="cokama-sm-score cokama-sm-score--' . esc_attr( $band ) . ' cokama-sm-score--' . esc_attr( $size ) . '" style="--cokama-sm-score:' . esc_attr( (string) (int) $score ) . '">'
+			. '<span class="cokama-sm-score__value">' . esc_html( (string) (int) $score ) . '</span>'
+			. '<span class="screen-reader-text">' . esc_html__( 'out of 100', 'cokama-speed-monitor' ) . '</span></div>';
 	}
 
 	/**
@@ -160,48 +160,48 @@ final class Screens {
 		$has_any    = Results::count() > 0;
 		$has_key    = '' !== Settings::api_key();
 		$tests      = count( (array) $settings['urls'] ) * count( (array) $settings['strategies'] );
-		$disclosure = __( 'Tests run on Google\'s servers using PageSpeed Insights. Only the page address is sent to Google; nothing else leaves your site.', 'iworksie-speed-monitor' );
+		$disclosure = __( 'Tests run on Google\'s servers using PageSpeed Insights. Only the page address is sent to Google; nothing else leaves your site.', 'cokama-speed-monitor' );
 
 		if ( ! $has_key ) {
-			echo '<div class="notice notice-warning inline iwiesp-key-notice"><p>';
-			echo '<strong>' . esc_html__( 'Add a Google API key before you test.', 'iworksie-speed-monitor' ) . '</strong> ';
-			echo esc_html__( 'Without one, Google usually refuses the tests and they fail.', 'iworksie-speed-monitor' ) . ' ';
-			echo '<a href="' . esc_url( Plugin::page_url( 'settings' ) . '#iwiesp-api-key' ) . '">' . esc_html__( 'Add API key (step-by-step)', 'iworksie-speed-monitor' ) . '</a>';
+			echo '<div class="notice notice-warning inline cokama-sm-key-notice"><p>';
+			echo '<strong>' . esc_html__( 'Add a Google API key before you test.', 'cokama-speed-monitor' ) . '</strong> ';
+			echo esc_html__( 'Without one, Google usually refuses the tests and they fail.', 'cokama-speed-monitor' ) . ' ';
+			echo '<a href="' . esc_url( Plugin::page_url( 'settings' ) . '#cokama-sm-api-key' ) . '">' . esc_html__( 'Add API key (step-by-step)', 'cokama-speed-monitor' ) . '</a>';
 			echo '</p></div>';
 		}
 
 		if ( ! $has_any ) {
 			echo '<div class="iwt-empty">';
 			echo '<div class="iwt-empty__icon" aria-hidden="true"><span class="dashicons dashicons-performance"></span></div>';
-			echo '<h2 class="iwt-empty__title">' . esc_html__( 'Run your first speed test', 'iworksie-speed-monitor' ) . '</h2>';
+			echo '<h2 class="iwt-empty__title">' . esc_html__( 'Run your first speed test', 'cokama-speed-monitor' ) . '</h2>';
 			echo '<p class="iwt-empty__body">' . esc_html(
 				sprintf(
 					/* translators: %d: number of tests */
-					_n( 'This runs %d test. Each one takes 15 to 60 seconds.', 'This runs %d tests. Each one takes 15 to 60 seconds.', $tests, 'iworksie-speed-monitor' ),
+					_n( 'This runs %d test. Each one takes 15 to 60 seconds.', 'This runs %d tests. Each one takes 15 to 60 seconds.', $tests, 'cokama-speed-monitor' ),
 					$tests
 				)
 			) . '</p>';
 			echo '<p class="iwt-empty__body">' . esc_html( $disclosure ) . '</p>';
-			echo '<p class="iwt-empty__action"><button type="button" class="button button-primary button-hero" data-iwiesp-run>' . esc_html__( 'Test now', 'iworksie-speed-monitor' ) . '</button></p>';
+			echo '<p class="iwt-empty__action"><button type="button" class="button button-primary button-hero" data-cokama-sm-run>' . esc_html__( 'Test now', 'cokama-speed-monitor' ) . '</button></p>';
 			echo '</div>';
-			echo UI::progress( 'iwiesp-progress' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- UI::progress escapes.
-			echo '<div class="iwiesp-errors" data-iwiesp-errors aria-live="polite"></div>';
+			echo wp_kses( UI::progress( 'cokama-sm-progress' ), UI::allowed_html() );
+			echo '<div class="cokama-sm-errors" data-cokama-sm-errors aria-live="polite"></div>';
 			return;
 		}
 
-		echo '<div class="iwt-toolbar iwiesp-toolbar">';
-		echo '<button type="button" class="button button-primary" data-iwiesp-run>' . esc_html__( 'Test now', 'iworksie-speed-monitor' ) . '</button>';
-		echo '<p class="iwiesp-schedule">' . esc_html( $this->schedule_text( $settings ) ) . ' ';
-		echo '<a href="' . esc_url( Plugin::page_url( 'settings' ) ) . '">' . esc_html__( 'Change', 'iworksie-speed-monitor' ) . '</a></p>';
+		echo '<div class="iwt-toolbar cokama-sm-toolbar">';
+		echo '<button type="button" class="button button-primary" data-cokama-sm-run>' . esc_html__( 'Test now', 'cokama-speed-monitor' ) . '</button>';
+		echo '<p class="cokama-sm-schedule">' . esc_html( $this->schedule_text( $settings ) ) . ' ';
+		echo '<a href="' . esc_url( Plugin::page_url( 'settings' ) ) . '">' . esc_html__( 'Change', 'cokama-speed-monitor' ) . '</a></p>';
 		echo '</div>';
-		echo UI::progress( 'iwiesp-progress' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- UI::progress escapes.
-		echo '<div class="iwiesp-errors" data-iwiesp-errors aria-live="polite"></div>';
+		echo wp_kses( UI::progress( 'cokama-sm-progress' ), UI::allowed_html() );
+		echo '<div class="cokama-sm-errors" data-cokama-sm-errors aria-live="polite"></div>';
 
 		foreach ( (array) $settings['urls'] as $url ) {
 			$this->render_page_section( (string) $url, (array) $settings['strategies'] );
 		}
 
-		echo '<p class="iwiesp-disclosure">' . esc_html( $disclosure ) . '</p>';
+		echo '<p class="cokama-sm-disclosure">' . esc_html( $disclosure ) . '</p>';
 	}
 
 	/**
@@ -212,22 +212,22 @@ final class Screens {
 	 */
 	private function schedule_text( array $settings ) {
 		if ( empty( $settings['enabled'] ) ) {
-			return __( 'Scheduled tests are off.', 'iworksie-speed-monitor' );
+			return __( 'Scheduled tests are off.', 'cokama-speed-monitor' );
 		}
 		$remaining = Scheduler::remaining();
 		if ( $remaining > 0 ) {
 			return sprintf(
 				/* translators: %d: number of tests left */
-				_n( 'Scheduled run in progress: %d test left.', 'Scheduled run in progress: %d tests left.', $remaining, 'iworksie-speed-monitor' ),
+				_n( 'Scheduled run in progress: %d test left.', 'Scheduled run in progress: %d tests left.', $remaining, 'cokama-speed-monitor' ),
 				$remaining
 			);
 		}
-		$freq = 'daily' === $settings['frequency'] ? __( 'Tests run daily.', 'iworksie-speed-monitor' ) : __( 'Tests run weekly.', 'iworksie-speed-monitor' );
+		$freq = 'daily' === $settings['frequency'] ? __( 'Tests run daily.', 'cokama-speed-monitor' ) : __( 'Tests run weekly.', 'cokama-speed-monitor' );
 		$next = Scheduler::next_run();
 		if ( $next > 0 ) {
 			$freq .= ' ' . sprintf(
 				/* translators: %s: date and time of next run */
-				__( 'Next run: %s.', 'iworksie-speed-monitor' ),
+				__( 'Next run: %s.', 'cokama-speed-monitor' ),
 				wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $next )
 			);
 		}
@@ -247,13 +247,13 @@ final class Screens {
 			$latest[ $strategy ] = Results::latest( $url, $strategy );
 		}
 
-		echo '<section class="iwiesp-page">';
-		echo '<header class="iwiesp-page__header">';
-		echo '<h2 class="iwiesp-page__title">' . esc_html( Urls::label( $url ) ) . '</h2>';
-		echo '<a class="iwiesp-page__url" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $url ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'iworksie-speed-monitor' ) . '</span></a>';
+		echo '<section class="cokama-sm-page">';
+		echo '<header class="cokama-sm-page__header">';
+		echo '<h2 class="cokama-sm-page__title">' . esc_html( Urls::label( $url ) ) . '</h2>';
+		echo '<a class="cokama-sm-page__url" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $url ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'cokama-speed-monitor' ) . '</span></a>';
 		echo '</header>';
 
-		echo '<div class="iwiesp-devices">';
+		echo '<div class="cokama-sm-devices">';
 		foreach ( $strategies as $strategy ) {
 			$this->render_device( $url, $strategy, $latest[ $strategy ] );
 		}
@@ -269,11 +269,11 @@ final class Screens {
 		}
 		$code_fix = false;
 		if ( null !== $source ) {
-			echo '<div class="iwiesp-fixes">';
-			echo '<h3 class="iwiesp-fixes__title">' . esc_html(
+			echo '<div class="cokama-sm-fixes">';
+			echo '<h3 class="cokama-sm-fixes__title">' . esc_html(
 				sprintf(
 					/* translators: %s: device name */
-					__( 'Top fixes (from the %s test)', 'iworksie-speed-monitor' ),
+					__( 'Top fixes (from the %s test)', 'cokama-speed-monitor' ),
 					strtolower( self::device_label( (string) $source['strategy'] ) )
 				)
 			) . '</h3>';
@@ -293,12 +293,12 @@ final class Screens {
 						'fix' => $advice['fix'],
 					)
 				);
-				echo UI::result_card( $result ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- UI::result_card escapes.
+				echo wp_kses( UI::result_card( $result ), UI::allowed_html() );
 			}
 			if ( $code_fix ) {
-				$cta = 'https://www.iworks.ie/?utm_source=wp-plugin&utm_medium=iworksie-speed-monitor&utm_campaign=fixes';
-				echo '<p class="iwiesp-cta">' . esc_html__( 'Some of these usually need changes to the theme or plugins.', 'iworksie-speed-monitor' ) . ' ';
-				echo '<a href="' . esc_url( $cta ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'iWorks can fix them for you →', 'iworksie-speed-monitor' ) . '</a></p>';
+				$cta = 'https://www.iworks.ie/?utm_source=wp-plugin&utm_medium=cokama-speed-monitor&utm_campaign=fixes';
+				echo '<p class="cokama-sm-cta">' . esc_html__( 'Some of these usually need changes to the theme or plugins.', 'cokama-speed-monitor' ) . ' ';
+				echo '<a href="' . esc_url( $cta ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'iWorks Ireland can fix them for you →', 'cokama-speed-monitor' ) . '</a></p>';
 			}
 			echo '</div>';
 		}
@@ -318,22 +318,22 @@ final class Screens {
 		$bytes = isset( $opportunity['savings_bytes'] ) ? (int) $opportunity['savings_bytes'] : 0;
 		if ( $ms >= 50 ) {
 			/* translators: %s: time, e.g. "1.2 s" */
-			$parts[] = sprintf( __( 'Google estimates fixing this could save about %s.', 'iworksie-speed-monitor' ), Metrics::format( 'lcp', (float) $ms ) );
+			$parts[] = sprintf( __( 'Google estimates fixing this could save about %s.', 'cokama-speed-monitor' ), Metrics::format( 'lcp', (float) $ms ) );
 		} elseif ( $bytes >= 10240 ) {
 			/* translators: %s: size, e.g. "340 KB" */
-			$parts[] = sprintf( __( 'Google estimates fixing this could save about %s of downloads.', 'iworksie-speed-monitor' ), size_format( $bytes ) );
+			$parts[] = sprintf( __( 'Google estimates fixing this could save about %s of downloads.', 'cokama-speed-monitor' ), size_format( $bytes ) );
 		} elseif ( ! empty( $opportunity['display'] ) ) {
 			$parts[] = (string) $opportunity['display'];
 		}
 		switch ( $who ) {
 			case 'hosting':
-				$parts[] = __( 'Usually fixed in caching or hosting settings.', 'iworksie-speed-monitor' );
+				$parts[] = __( 'Usually fixed in caching or hosting settings.', 'cokama-speed-monitor' );
 				break;
 			case 'content':
-				$parts[] = __( 'Usually fixed in your content or media library.', 'iworksie-speed-monitor' );
+				$parts[] = __( 'Usually fixed in your content or media library.', 'cokama-speed-monitor' );
 				break;
 			default:
-				$parts[] = __( 'Usually fixed in the theme or plugins.', 'iworksie-speed-monitor' );
+				$parts[] = __( 'Usually fixed in the theme or plugins.', 'cokama-speed-monitor' );
 				break;
 		}
 		return implode( ' ', $parts );
@@ -350,14 +350,14 @@ final class Screens {
 	private function render_device( $url, $strategy, $row ) {
 		$last = Results::last_attempt( $url, $strategy );
 
-		echo '<div class="iwiesp-device">';
-		echo '<h3 class="iwiesp-device__title"><span class="dashicons ' . esc_attr( 'desktop' === $strategy ? 'dashicons-desktop' : 'dashicons-smartphone' ) . '" aria-hidden="true"></span> ' . esc_html( self::device_label( $strategy ) ) . '</h3>';
+		echo '<div class="cokama-sm-device">';
+		echo '<h3 class="cokama-sm-device__title"><span class="dashicons ' . esc_attr( 'desktop' === $strategy ? 'dashicons-desktop' : 'dashicons-smartphone' ) . '" aria-hidden="true"></span> ' . esc_html( self::device_label( $strategy ) ) . '</h3>';
 
 		if ( null !== $last && 'error' === $last['status'] && ( null === $row || (int) $last['id'] > (int) $row['id'] ) ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html(
 				sprintf(
 					/* translators: 1: time ago, 2: error message */
-					__( 'Last test failed (%1$s): %2$s', 'iworksie-speed-monitor' ),
+					__( 'Last test failed (%1$s): %2$s', 'cokama-speed-monitor' ),
 					self::ago( (string) $last['tested_at'] ),
 					(string) $last['error_message']
 				)
@@ -365,7 +365,7 @@ final class Screens {
 		}
 
 		if ( null === $row ) {
-			echo '<p class="iwiesp-muted">' . esc_html__( 'Not tested yet.', 'iworksie-speed-monitor' ) . '</p>';
+			echo '<p class="cokama-sm-muted">' . esc_html__( 'Not tested yet.', 'cokama-speed-monitor' ) . '</p>';
 			echo '</div>';
 			return;
 		}
@@ -377,30 +377,30 @@ final class Screens {
 		}
 		$previous = Results::latest( $url, $strategy, (int) $row['id'] );
 
-		echo '<div class="iwiesp-device__top">';
-		echo self::score_ring( $row['score'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in score_ring().
-		echo '<div class="iwiesp-device__meta">';
-		echo '<p class="iwiesp-device__label">' . esc_html__( 'Performance score (lab)', 'iworksie-speed-monitor' ) . '</p>';
+		echo '<div class="cokama-sm-device__top">';
+		echo wp_kses( self::score_ring( $row['score'] ), UI::allowed_html() );
+		echo '<div class="cokama-sm-device__meta">';
+		echo '<p class="cokama-sm-device__label">' . esc_html__( 'Performance score (lab)', 'cokama-speed-monitor' ) . '</p>';
 		if ( null !== $previous && null !== $previous['score'] && null !== $row['score'] ) {
 			$diff = (int) $row['score'] - (int) $previous['score'];
 			if ( 0 === $diff ) {
-				$change = __( 'No change since the previous test', 'iworksie-speed-monitor' );
+				$change = __( 'No change since the previous test', 'cokama-speed-monitor' );
 				$class  = 'same';
 			} elseif ( $diff > 0 ) {
 				/* translators: %d: points */
-				$change = sprintf( __( 'Up %d since the previous test', 'iworksie-speed-monitor' ), $diff );
+				$change = sprintf( __( 'Up %d since the previous test', 'cokama-speed-monitor' ), $diff );
 				$class  = 'up';
 			} else {
 				/* translators: %d: points */
-				$change = sprintf( __( 'Down %d since the previous test', 'iworksie-speed-monitor' ), abs( $diff ) );
+				$change = sprintf( __( 'Down %d since the previous test', 'cokama-speed-monitor' ), abs( $diff ) );
 				$class  = 'down';
 			}
-			echo '<p class="iwiesp-change iwiesp-change--' . esc_attr( $class ) . '">' . esc_html( $change ) . '</p>';
+			echo '<p class="cokama-sm-change cokama-sm-change--' . esc_attr( $class ) . '">' . esc_html( $change ) . '</p>';
 		}
-		echo '<p class="iwiesp-muted" title="' . esc_attr( self::local_time( (string) $row['tested_at'] ) ) . '">' . esc_html(
+		echo '<p class="cokama-sm-muted" title="' . esc_attr( self::local_time( (string) $row['tested_at'] ) ) . '">' . esc_html(
 			sprintf(
 				/* translators: %s: time ago */
-				__( 'Tested %s', 'iworksie-speed-monitor' ),
+				__( 'Tested %s', 'cokama-speed-monitor' ),
 				self::ago( (string) $row['tested_at'] )
 			)
 		) . '</p>';
@@ -408,7 +408,7 @@ final class Screens {
 			$scores,
 			sprintf(
 				/* translators: 1: number of tests, 2: lowest score, 3: highest score, 4: latest score */
-				__( 'Score trend over the last %1$d tests: lowest %2$d, highest %3$d, latest %4$d.', 'iworksie-speed-monitor' ),
+				__( 'Score trend over the last %1$d tests: lowest %2$d, highest %3$d, latest %4$d.', 'cokama-speed-monitor' ),
 				count( $scores ),
 				empty( $scores ) ? 0 : min( $scores ),
 				empty( $scores ) ? 0 : max( $scores ),
@@ -416,29 +416,29 @@ final class Screens {
 			)
 		);
 		if ( '' !== $spark ) {
-			echo $spark; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Sparkline escapes every attribute.
+			echo wp_kses( $spark, UI::allowed_html() );
 		}
 		echo '</div></div>';
 
 		// Real visitors.
-		$who = 'desktop' === $strategy ? __( 'desktop visitors', 'iworksie-speed-monitor' ) : __( 'phone visitors', 'iworksie-speed-monitor' );
-		echo '<div class="iwiesp-block iwiesp-block--field">';
-		echo '<h4 class="iwiesp-block__title">' . esc_html__( 'Real visitors', 'iworksie-speed-monitor' ) . ' <span class="iwiesp-tag iwiesp-tag--field">' . esc_html__( 'Field data', 'iworksie-speed-monitor' ) . '</span></h4>';
+		$who = 'desktop' === $strategy ? __( 'desktop visitors', 'cokama-speed-monitor' ) : __( 'phone visitors', 'cokama-speed-monitor' );
+		echo '<div class="cokama-sm-block cokama-sm-block--field">';
+		echo '<h4 class="cokama-sm-block__title">' . esc_html__( 'Real visitors', 'cokama-speed-monitor' ) . ' <span class="cokama-sm-tag cokama-sm-tag--field">' . esc_html__( 'Field data', 'cokama-speed-monitor' ) . '</span></h4>';
 		if ( '' === (string) $row['field_scope'] ) {
-			echo '<p class="iwiesp-muted">' . esc_html(
+			echo '<p class="cokama-sm-muted">' . esc_html(
 				sprintf(
 					/* translators: %s: "phone visitors" or "desktop visitors" */
-					__( 'Not enough real-visitor data yet. Google only reports this when enough Chrome users (%s) visit the site; until then, use the lab test below.', 'iworksie-speed-monitor' ),
+					__( 'Not enough real-visitor data yet. Google only reports this when enough Chrome users (%s) visit the site; until then, use the lab test below.', 'cokama-speed-monitor' ),
 					$who
 				)
 			) . '</p>';
 		} else {
 			$scope = 'url' === $row['field_scope']
 				/* translators: %s: "phone visitors" or "desktop visitors" */
-				? sprintf( __( 'This page, %s, last 28 days (Chrome UX Report, 75th percentile).', 'iworksie-speed-monitor' ), $who )
+				? sprintf( __( 'This page, %s, last 28 days (Chrome UX Report, 75th percentile).', 'cokama-speed-monitor' ), $who )
 				/* translators: %s: "phone visitors" or "desktop visitors" */
-				: sprintf( __( 'Whole site (not enough data for this page alone), %s, last 28 days (Chrome UX Report, 75th percentile).', 'iworksie-speed-monitor' ), $who );
-			echo '<p class="iwiesp-muted iwiesp-block__scope">' . esc_html( $scope ) . '</p>';
+				: sprintf( __( 'Whole site (not enough data for this page alone), %s, last 28 days (Chrome UX Report, 75th percentile).', 'cokama-speed-monitor' ), $who );
+			echo '<p class="cokama-sm-muted cokama-sm-block__scope">' . esc_html( $scope ) . '</p>';
 			$this->metric_list(
 				array(
 					'lcp'  => $row['field_lcp'],
@@ -451,12 +451,12 @@ final class Screens {
 		echo '</div>';
 
 		// Lab.
-		echo '<div class="iwiesp-block iwiesp-block--lab">';
-		echo '<h4 class="iwiesp-block__title">' . esc_html__( 'Lab test', 'iworksie-speed-monitor' ) . ' <span class="iwiesp-tag iwiesp-tag--lab">' . esc_html__( 'Simulated', 'iworksie-speed-monitor' ) . '</span></h4>';
-		echo '<p class="iwiesp-muted iwiesp-block__scope">' . esc_html(
+		echo '<div class="cokama-sm-block cokama-sm-block--lab">';
+		echo '<h4 class="cokama-sm-block__title">' . esc_html__( 'Lab test', 'cokama-speed-monitor' ) . ' <span class="cokama-sm-tag cokama-sm-tag--lab">' . esc_html__( 'Simulated', 'cokama-speed-monitor' ) . '</span></h4>';
+		echo '<p class="cokama-sm-muted cokama-sm-block__scope">' . esc_html(
 			'desktop' === $strategy
-				? __( 'One simulated visit on a desktop connection, from this test. Useful for spotting changes; can vary a few points between runs.', 'iworksie-speed-monitor' )
-				: __( 'One simulated visit on a mid-range phone with a slow mobile connection, from this test. Useful for spotting changes; can vary a few points between runs.', 'iworksie-speed-monitor' )
+				? __( 'One simulated visit on a desktop connection, from this test. Useful for spotting changes; can vary a few points between runs.', 'cokama-speed-monitor' )
+				: __( 'One simulated visit on a mid-range phone with a slow mobile connection, from this test. Useful for spotting changes; can vary a few points between runs.', 'cokama-speed-monitor' )
 		) . '</p>';
 		$this->metric_list(
 			array(
@@ -481,15 +481,15 @@ final class Screens {
 	private function metric_list( array $values ) {
 		$names = Metrics::names();
 		$help  = Metrics::explanations();
-		echo '<dl class="iwiesp-metrics">';
+		echo '<dl class="cokama-sm-metrics">';
 		foreach ( $values as $metric => $value ) {
 			if ( null === $value ) {
 				continue;
 			}
-			echo '<div class="iwiesp-metric">';
+			echo '<div class="cokama-sm-metric">';
 			echo '<dt title="' . esc_attr( $help[ $metric ] ) . '">' . esc_html( $names[ $metric ] ) . '</dt>';
-			echo '<dd><span class="iwiesp-metric__value">' . esc_html( Metrics::format( $metric, $value ) ) . '</span> ';
-			echo self::rating_badge( Metrics::rate( $metric, $value ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in rating_badge().
+			echo '<dd><span class="cokama-sm-metric__value">' . esc_html( Metrics::format( $metric, $value ) ) . '</span> ';
+			echo wp_kses( self::rating_badge( Metrics::rate( $metric, $value ) ), UI::allowed_html() );
 			echo '</dd></div>';
 		}
 		echo '</dl>';
@@ -503,8 +503,8 @@ final class Screens {
 	private function render_history() {
 		$settings = Settings::get();
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only filters.
-		$filter_url = isset( $_GET['iwiesp_url'] ) ? esc_url_raw( wp_unslash( (string) $_GET['iwiesp_url'] ) ) : '';
-		$filter_dev = isset( $_GET['iwiesp_device'] ) ? sanitize_key( wp_unslash( (string) $_GET['iwiesp_device'] ) ) : '';
+		$filter_url = isset( $_GET['cokama_sm_url'] ) ? esc_url_raw( wp_unslash( (string) $_GET['cokama_sm_url'] ) ) : '';
+		$filter_dev = isset( $_GET['cokama_sm_device'] ) ? sanitize_key( wp_unslash( (string) $_GET['cokama_sm_device'] ) ) : '';
 		$paged      = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
 		// phpcs:enable
 		if ( ! in_array( $filter_dev, array( 'mobile', 'desktop' ), true ) ) {
@@ -514,38 +514,38 @@ final class Screens {
 		$data  = Results::history( $filter_url, $filter_dev, self::PER_PAGE, $paged );
 		$total = Results::count();
 
-		echo '<form method="get" class="iwiesp-filters">';
+		echo '<form method="get" class="cokama-sm-filters">';
 		echo '<input type="hidden" name="page" value="' . esc_attr( Plugin::SLUG ) . '" />';
 		echo '<input type="hidden" name="tab" value="history" />';
-		echo '<label for="iwiesp-filter-url">' . esc_html__( 'Page', 'iworksie-speed-monitor' ) . '</label> ';
-		echo '<select id="iwiesp-filter-url" name="iwiesp_url"><option value="">' . esc_html__( 'All pages', 'iworksie-speed-monitor' ) . '</option>';
+		echo '<label for="cokama-sm-filter-url">' . esc_html__( 'Page', 'cokama-speed-monitor' ) . '</label> ';
+		echo '<select id="cokama-sm-filter-url" name="cokama_sm_url"><option value="">' . esc_html__( 'All pages', 'cokama-speed-monitor' ) . '</option>';
 		foreach ( (array) $settings['urls'] as $url ) {
 			echo '<option value="' . esc_attr( (string) $url ) . '"' . selected( $filter_url, $url, false ) . '>' . esc_html( Urls::label( (string) $url ) ) . '</option>';
 		}
 		echo '</select> ';
-		echo '<label for="iwiesp-filter-device">' . esc_html__( 'Device', 'iworksie-speed-monitor' ) . '</label> ';
-		echo '<select id="iwiesp-filter-device" name="iwiesp_device">';
-		echo '<option value="">' . esc_html__( 'All devices', 'iworksie-speed-monitor' ) . '</option>';
-		echo '<option value="mobile"' . selected( $filter_dev, 'mobile', false ) . '>' . esc_html__( 'Mobile', 'iworksie-speed-monitor' ) . '</option>';
-		echo '<option value="desktop"' . selected( $filter_dev, 'desktop', false ) . '>' . esc_html__( 'Desktop', 'iworksie-speed-monitor' ) . '</option>';
+		echo '<label for="cokama-sm-filter-device">' . esc_html__( 'Device', 'cokama-speed-monitor' ) . '</label> ';
+		echo '<select id="cokama-sm-filter-device" name="cokama_sm_device">';
+		echo '<option value="">' . esc_html__( 'All devices', 'cokama-speed-monitor' ) . '</option>';
+		echo '<option value="mobile"' . selected( $filter_dev, 'mobile', false ) . '>' . esc_html__( 'Mobile', 'cokama-speed-monitor' ) . '</option>';
+		echo '<option value="desktop"' . selected( $filter_dev, 'desktop', false ) . '>' . esc_html__( 'Desktop', 'cokama-speed-monitor' ) . '</option>';
 		echo '</select> ';
-		submit_button( __( 'Filter', 'iworksie-speed-monitor' ), 'secondary', '', false );
+		submit_button( __( 'Filter', 'cokama-speed-monitor' ), 'secondary', '', false );
 		echo '</form>';
 
-		echo '<div class="iwiesp-table-wrap"><table class="widefat striped iwiesp-history">';
+		echo '<div class="cokama-sm-table-wrap"><table class="widefat striped cokama-sm-history">';
 		echo '<thead><tr>';
 		$columns = array(
-			__( 'Tested', 'iworksie-speed-monitor' ),
-			__( 'Page', 'iworksie-speed-monitor' ),
-			__( 'Device', 'iworksie-speed-monitor' ),
-			__( 'Score', 'iworksie-speed-monitor' ),
-			__( 'LCP (lab)', 'iworksie-speed-monitor' ),
-			__( 'TBT (lab)', 'iworksie-speed-monitor' ),
-			__( 'CLS (lab)', 'iworksie-speed-monitor' ),
-			__( 'LCP (real visitors)', 'iworksie-speed-monitor' ),
-			__( 'INP (real visitors)', 'iworksie-speed-monitor' ),
-			__( 'CLS (real visitors)', 'iworksie-speed-monitor' ),
-			__( 'Run by', 'iworksie-speed-monitor' ),
+			__( 'Tested', 'cokama-speed-monitor' ),
+			__( 'Page', 'cokama-speed-monitor' ),
+			__( 'Device', 'cokama-speed-monitor' ),
+			__( 'Score', 'cokama-speed-monitor' ),
+			__( 'LCP (lab)', 'cokama-speed-monitor' ),
+			__( 'TBT (lab)', 'cokama-speed-monitor' ),
+			__( 'CLS (lab)', 'cokama-speed-monitor' ),
+			__( 'LCP (real visitors)', 'cokama-speed-monitor' ),
+			__( 'INP (real visitors)', 'cokama-speed-monitor' ),
+			__( 'CLS (real visitors)', 'cokama-speed-monitor' ),
+			__( 'Run by', 'cokama-speed-monitor' ),
 		);
 		foreach ( $columns as $column ) {
 			echo '<th scope="col">' . esc_html( $column ) . '</th>';
@@ -553,7 +553,7 @@ final class Screens {
 		echo '</tr></thead><tbody>';
 
 		if ( empty( $data['rows'] ) ) {
-			echo '<tr><td colspan="' . esc_attr( (string) count( $columns ) ) . '">' . esc_html__( 'No tests yet.', 'iworksie-speed-monitor' ) . '</td></tr>';
+			echo '<tr><td colspan="' . esc_attr( (string) count( $columns ) ) . '">' . esc_html__( 'No tests yet.', 'cokama-speed-monitor' ) . '</td></tr>';
 		}
 		foreach ( $data['rows'] as $row ) {
 			echo '<tr>';
@@ -561,10 +561,10 @@ final class Screens {
 			echo '<td><span title="' . esc_attr( (string) $row['url'] ) . '">' . esc_html( Urls::label( (string) $row['url'] ) ) . '</span></td>';
 			echo '<td>' . esc_html( self::device_label( (string) $row['strategy'] ) ) . '</td>';
 			if ( 'ok' !== $row['status'] ) {
-				echo '<td colspan="7" class="iwiesp-history__error"><span class="iwt-badge iwt-badge--critical">' . esc_html__( 'Failed', 'iworksie-speed-monitor' ) . '</span> ' . esc_html( (string) $row['error_message'] ) . '</td>';
+				echo '<td colspan="7" class="cokama-sm-history__error"><span class="iwt-badge iwt-badge--critical">' . esc_html__( 'Failed', 'cokama-speed-monitor' ) . '</span> ' . esc_html( (string) $row['error_message'] ) . '</td>';
 			} else {
 				$band = Metrics::score_band( $row['score'] );
-				echo '<td><span class="iwiesp-score-pill iwiesp-score-pill--' . esc_attr( $band ) . '">' . esc_html( null === $row['score'] ? '—' : (string) $row['score'] ) . '</span></td>';
+				echo '<td><span class="cokama-sm-score-pill cokama-sm-score-pill--' . esc_attr( $band ) . '">' . esc_html( null === $row['score'] ? '—' : (string) $row['score'] ) . '</span></td>';
 				foreach ( array(
 					'lab_lcp'   => 'lcp',
 					'lab_tbt'   => 'tbt',
@@ -575,10 +575,10 @@ final class Screens {
 				) as $column => $metric ) {
 					$value  = $row[ $column ];
 					$rating = Metrics::rate( $metric, $value );
-					echo '<td class="iwiesp-cell' . ( '' !== $rating ? ' iwiesp-cell--' . esc_attr( $rating ) : '' ) . '">' . esc_html( Metrics::format( $metric, $value ) ) . '</td>';
+					echo '<td class="cokama-sm-cell' . ( '' !== $rating ? ' cokama-sm-cell--' . esc_attr( $rating ) : '' ) . '">' . esc_html( Metrics::format( $metric, $value ) ) . '</td>';
 				}
 			}
-			echo '<td>' . esc_html( 'scheduled' === $row['source'] ? __( 'Schedule', 'iworksie-speed-monitor' ) : __( 'Manual', 'iworksie-speed-monitor' ) ) . '</td>';
+			echo '<td>' . esc_html( 'scheduled' === $row['source'] ? __( 'Schedule', 'cokama-speed-monitor' ) : __( 'Manual', 'cokama-speed-monitor' ) ) . '</td>';
 			echo '</tr>';
 		}
 		echo '</tbody></table></div>';
@@ -591,8 +591,8 @@ final class Screens {
 					'format'    => '',
 					'current'   => $paged,
 					'total'     => $pages,
-					'prev_text' => __( '‹ Newer', 'iworksie-speed-monitor' ),
-					'next_text' => __( 'Older ›', 'iworksie-speed-monitor' ),
+					'prev_text' => __( '‹ Newer', 'cokama-speed-monitor' ),
+					'next_text' => __( 'Older ›', 'cokama-speed-monitor' ),
 				)
 			);
 			if ( is_string( $links ) ) {
@@ -600,23 +600,23 @@ final class Screens {
 			}
 		}
 
-		echo '<div class="iwiesp-history-actions">';
+		echo '<div class="cokama-sm-history-actions">';
 		if ( $total > 0 ) {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
-			echo '<input type="hidden" name="action" value="iwiesp_export_csv" />';
-			wp_nonce_field( 'iwiesp_export_csv' );
-			submit_button( __( 'Download CSV', 'iworksie-speed-monitor' ), 'secondary', 'submit', false );
+			echo '<input type="hidden" name="action" value="cokama_sm_export_csv" />';
+			wp_nonce_field( 'cokama_sm_export_csv' );
+			submit_button( __( 'Download CSV', 'cokama-speed-monitor' ), 'secondary', 'submit', false );
 			echo '</form>';
-			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-iwiesp-confirm>';
-			echo '<input type="hidden" name="action" value="iwiesp_clear_history" />';
-			wp_nonce_field( 'iwiesp_clear_history' );
-			submit_button( __( 'Delete all history', 'iworksie-speed-monitor' ), 'delete', 'submit', false );
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-cokama-sm-confirm>';
+			echo '<input type="hidden" name="action" value="cokama_sm_clear_history" />';
+			wp_nonce_field( 'cokama_sm_clear_history' );
+			submit_button( __( 'Delete all history', 'cokama-speed-monitor' ), 'delete', 'submit', false );
 			echo '</form>';
 		}
-		echo '<p class="iwiesp-muted">' . esc_html(
+		echo '<p class="cokama-sm-muted">' . esc_html(
 			sprintf(
 				/* translators: 1: number of stored tests, 2: number of days kept */
-				_n( '%1$d test stored. Tests older than %2$d days are removed automatically.', '%1$d tests stored. Tests older than %2$d days are removed automatically.', $total, 'iworksie-speed-monitor' ),
+				_n( '%1$d test stored. Tests older than %2$d days are removed automatically.', '%1$d tests stored. Tests older than %2$d days are removed automatically.', $total, 'cokama-speed-monitor' ),
 				$total,
 				(int) $settings['retention_days']
 			)
@@ -633,7 +633,7 @@ final class Screens {
 	 */
 	private static function new_tab_link( $url, $text ) {
 		return '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $text )
-			. '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'iworksie-speed-monitor' ) . '</span></a>';
+			. '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'cokama-speed-monitor' ) . '</span></a>';
 	}
 
 	/**
@@ -646,38 +646,38 @@ final class Screens {
 	 * @return void
 	 */
 	private static function render_key_steps( $open ) {
-		echo '<details class="iwiesp-key-steps"' . ( $open ? ' open' : '' ) . '>';
-		echo '<summary>' . esc_html__( 'How to get a Google API key, step by step', 'iworksie-speed-monitor' ) . '</summary>';
+		echo '<details class="cokama-sm-key-steps"' . ( $open ? ' open' : '' ) . '>';
+		echo '<summary>' . esc_html__( 'How to get a Google API key, step by step', 'cokama-speed-monitor' ) . '</summary>';
 		echo '<ol>';
 
 		echo wp_kses_post(
 			'<li>' . sprintf(
 			/* translators: %s: link to the Google Cloud console */
-				esc_html__( 'Open the %s and sign in with your Google account.', 'iworksie-speed-monitor' ),
-				self::new_tab_link( 'https://console.cloud.google.com/', __( 'Google Cloud console', 'iworksie-speed-monitor' ) )
+				esc_html__( 'Open the %s and sign in with your Google account.', 'cokama-speed-monitor' ),
+				self::new_tab_link( 'https://console.cloud.google.com/', __( 'Google Cloud console', 'cokama-speed-monitor' ) )
 			) . '</li>'
 		);
 
-		echo '<li>' . esc_html__( 'Choose a project in the project picker at the top of the page, or create a new one from the same picker.', 'iworksie-speed-monitor' ) . '</li>';
+		echo '<li>' . esc_html__( 'Choose a project in the project picker at the top of the page, or create a new one from the same picker.', 'cokama-speed-monitor' ) . '</li>';
 
-		echo '<li>' . esc_html__( 'Turn on the API: go to APIs & Services, then Library. Search for "PageSpeed Insights API", open it and click Enable.', 'iworksie-speed-monitor' ) . '</li>';
+		echo '<li>' . esc_html__( 'Turn on the API: go to APIs & Services, then Library. Search for "PageSpeed Insights API", open it and click Enable.', 'cokama-speed-monitor' ) . '</li>';
 
 		echo wp_kses_post(
 			'<li>' . sprintf(
 			/* translators: %s: link to the Credentials page */
-				esc_html__( 'Create the key: go to APIs & Services, then %s. Click Create credentials and choose API key. Google shows the new key; copy it. (You can see it again later with Show key on the same page.)', 'iworksie-speed-monitor' ),
-				self::new_tab_link( 'https://console.cloud.google.com/apis/credentials', __( 'Credentials', 'iworksie-speed-monitor' ) )
+				esc_html__( 'Create the key: go to APIs & Services, then %s. Click Create credentials and choose API key. Google shows the new key; copy it. (You can see it again later with Show key on the same page.)', 'cokama-speed-monitor' ),
+				self::new_tab_link( 'https://console.cloud.google.com/apis/credentials', __( 'Credentials', 'cokama-speed-monitor' ) )
 			) . '</li>'
 		);
 
-		echo '<li>' . esc_html__( 'Recommended: limit the key to this one API. On the Credentials page, click the key\'s name. In the API restrictions section choose Restrict key, select PageSpeed Insights API and save.', 'iworksie-speed-monitor' ) . '</li>';
+		echo '<li>' . esc_html__( 'Recommended: limit the key to this one API. On the Credentials page, click the key\'s name. In the API restrictions section choose Restrict key, select PageSpeed Insights API and save.', 'cokama-speed-monitor' ) . '</li>';
 
-		echo '<li>' . esc_html__( 'Do not add a website (HTTP referrer) restriction to the key. Speed Monitor calls Google from your web server, not from a browser, so no website address is sent and Google will refuse the request. Only add an IP address restriction if you know your server\'s outgoing IP address.', 'iworksie-speed-monitor' ) . '</li>';
+		echo '<li>' . esc_html__( 'Do not add a website (HTTP referrer) restriction to the key. Speed Monitor calls Google from your web server, not from a browser, so no website address is sent and Google will refuse the request. Only add an IP address restriction if you know your server\'s outgoing IP address.', 'cokama-speed-monitor' ) . '</li>';
 
-		echo '<li>' . esc_html__( 'Paste the key into the API key box below, click Save settings, then click Test now on the Overview tab. If a test still fails, the message under that page shows the reason Google gave.', 'iworksie-speed-monitor' ) . '</li>';
+		echo '<li>' . esc_html__( 'Paste the key into the API key box below, click Save settings, then click Test now on the Overview tab. If a test still fails, the message under that page shows the reason Google gave.', 'cokama-speed-monitor' ) . '</li>';
 
 		echo '</ol>';
-		echo '<p class="description"><strong>' . esc_html__( 'Is it free?', 'iworksie-speed-monitor' ) . '</strong> ' . esc_html__( 'Google\'s PageSpeed Insights documentation lists no price for this API. Speed Monitor uses very little of it: a scheduled run tests at most 10 pages on mobile and desktop (20 tests), no more than once a day, plus any tests you start yourself.', 'iworksie-speed-monitor' ) . '</p>';
+		echo '<p class="description"><strong>' . esc_html__( 'Is it free?', 'cokama-speed-monitor' ) . '</strong> ' . esc_html__( 'Google\'s PageSpeed Insights documentation lists no price for this API. Speed Monitor uses very little of it: a scheduled run tests at most 10 pages on mobile and desktop (20 tests), no more than once a day, plus any tests you start yourself.', 'cokama-speed-monitor' ) . '</p>';
 		echo '</details>';
 	}
 
@@ -691,96 +691,96 @@ final class Screens {
 		$key        = Settings::api_key();
 		$from_const = Settings::api_key_from_constant();
 
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="iwiesp-settings">';
-		echo '<input type="hidden" name="action" value="iwiesp_save_settings" />';
-		wp_nonce_field( 'iwiesp_save_settings' );
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="cokama-sm-settings">';
+		echo '<input type="hidden" name="action" value="cokama_sm_save_settings" />';
+		wp_nonce_field( 'cokama_sm_save_settings' );
 
-		echo '<h2>' . esc_html__( 'Pages to monitor', 'iworksie-speed-monitor' ) . '</h2>';
+		echo '<h2>' . esc_html__( 'Pages to monitor', 'cokama-speed-monitor' ) . '</h2>';
 		echo '<table class="form-table" role="presentation"><tbody>';
 
-		echo '<tr><th scope="row"><label for="iwiesp-urls">' . esc_html__( 'Pages', 'iworksie-speed-monitor' ) . '</label></th><td>';
-		echo '<textarea id="iwiesp-urls" name="iwiesp[urls]" rows="5" class="large-text code" aria-describedby="iwiesp-urls-help">' . esc_textarea( implode( "\n", (array) $s['urls'] ) ) . '</textarea>';
-		echo '<p class="description" id="iwiesp-urls-help">' . esc_html(
+		echo '<tr><th scope="row"><label for="cokama-sm-urls">' . esc_html__( 'Pages', 'cokama-speed-monitor' ) . '</label></th><td>';
+		echo '<textarea id="cokama-sm-urls" name="cokama_sm[urls]" rows="5" class="large-text code" aria-describedby="cokama-sm-urls-help">' . esc_textarea( implode( "\n", (array) $s['urls'] ) ) . '</textarea>';
+		echo '<p class="description" id="cokama-sm-urls-help">' . esc_html(
 			sprintf(
 				/* translators: %d: max number of pages */
-				__( 'One address per line, up to %d. Only pages on this site. You can also write a path such as /contact/, or this site\'s www / non-www twin. Saved addresses always use your Site Address host. Pick your most important pages: home, a popular post, a product or contact page.', 'iworksie-speed-monitor' ),
+				__( 'One address per line, up to %d. Only pages on this site. You can also write a path such as /contact/, or this site\'s www / non-www twin. Saved addresses always use your Site Address host. Pick your most important pages: home, a popular post, a product or contact page.', 'cokama-speed-monitor' ),
 				Settings::MAX_URLS
 			)
 		) . '</p>';
 		echo '</td></tr>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Devices', 'iworksie-speed-monitor' ) . '</th><td><fieldset><legend class="screen-reader-text">' . esc_html__( 'Devices', 'iworksie-speed-monitor' ) . '</legend>';
+		echo '<tr><th scope="row">' . esc_html__( 'Devices', 'cokama-speed-monitor' ) . '</th><td><fieldset><legend class="screen-reader-text">' . esc_html__( 'Devices', 'cokama-speed-monitor' ) . '</legend>';
 		foreach ( array( 'mobile', 'desktop' ) as $strategy ) {
-			echo '<label><input type="checkbox" name="iwiesp[strategies][]" value="' . esc_attr( $strategy ) . '"' . checked( in_array( $strategy, (array) $s['strategies'], true ), true, false ) . ' /> ' . esc_html( self::device_label( $strategy ) ) . '</label><br />';
+			echo '<label><input type="checkbox" name="cokama_sm[strategies][]" value="' . esc_attr( $strategy ) . '"' . checked( in_array( $strategy, (array) $s['strategies'], true ), true, false ) . ' /> ' . esc_html( self::device_label( $strategy ) ) . '</label><br />';
 		}
-		echo '<p class="description">' . esc_html__( 'Google ranks pages on their mobile speed, so keep Mobile on.', 'iworksie-speed-monitor' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Google ranks pages on their mobile speed, so keep Mobile on.', 'cokama-speed-monitor' ) . '</p>';
 		echo '</fieldset></td></tr>';
 		echo '</tbody></table>';
 
-		echo '<h2>' . esc_html__( 'Schedule', 'iworksie-speed-monitor' ) . '</h2>';
+		echo '<h2>' . esc_html__( 'Schedule', 'cokama-speed-monitor' ) . '</h2>';
 		echo '<table class="form-table" role="presentation"><tbody>';
-		echo '<tr><th scope="row">' . esc_html__( 'Scheduled tests', 'iworksie-speed-monitor' ) . '</th><td>';
-		echo '<label><input type="checkbox" name="iwiesp[enabled]" value="1"' . checked( ! empty( $s['enabled'] ), true, false ) . ' /> ' . esc_html__( 'Test my pages automatically', 'iworksie-speed-monitor' ) . '</label>';
-		echo '<p class="description">' . esc_html__( 'Runs one test at a time in the background (one page every 30 seconds or so), starting around 3am site time. Uses WordPress cron, which needs some site traffic or a real server cron job to run on time.', 'iworksie-speed-monitor' ) . '</p>';
+		echo '<tr><th scope="row">' . esc_html__( 'Scheduled tests', 'cokama-speed-monitor' ) . '</th><td>';
+		echo '<label><input type="checkbox" name="cokama_sm[enabled]" value="1"' . checked( ! empty( $s['enabled'] ), true, false ) . ' /> ' . esc_html__( 'Test my pages automatically', 'cokama-speed-monitor' ) . '</label>';
+		echo '<p class="description">' . esc_html__( 'Runs one test at a time in the background (one page every 30 seconds or so), starting around 3am site time. Uses WordPress cron, which needs some site traffic or a real server cron job to run on time.', 'cokama-speed-monitor' ) . '</p>';
 		echo '</td></tr>';
-		echo '<tr><th scope="row"><label for="iwiesp-frequency">' . esc_html__( 'How often', 'iworksie-speed-monitor' ) . '</label></th><td>';
-		echo '<select id="iwiesp-frequency" name="iwiesp[frequency]">';
-		echo '<option value="daily"' . selected( $s['frequency'], 'daily', false ) . '>' . esc_html__( 'Daily', 'iworksie-speed-monitor' ) . '</option>';
-		echo '<option value="weekly"' . selected( $s['frequency'], 'weekly', false ) . '>' . esc_html__( 'Weekly', 'iworksie-speed-monitor' ) . '</option>';
+		echo '<tr><th scope="row"><label for="cokama-sm-frequency">' . esc_html__( 'How often', 'cokama-speed-monitor' ) . '</label></th><td>';
+		echo '<select id="cokama-sm-frequency" name="cokama_sm[frequency]">';
+		echo '<option value="daily"' . selected( $s['frequency'], 'daily', false ) . '>' . esc_html__( 'Daily', 'cokama-speed-monitor' ) . '</option>';
+		echo '<option value="weekly"' . selected( $s['frequency'], 'weekly', false ) . '>' . esc_html__( 'Weekly', 'cokama-speed-monitor' ) . '</option>';
 		echo '</select></td></tr>';
-		echo '<tr><th scope="row"><label for="iwiesp-retention">' . esc_html__( 'Keep history for', 'iworksie-speed-monitor' ) . '</label></th><td>';
-		echo '<input type="number" id="iwiesp-retention" name="iwiesp[retention_days]" min="30" max="1095" step="1" class="small-text" value="' . esc_attr( (string) $s['retention_days'] ) . '" /> ' . esc_html__( 'days', 'iworksie-speed-monitor' );
+		echo '<tr><th scope="row"><label for="cokama-sm-retention">' . esc_html__( 'Keep history for', 'cokama-speed-monitor' ) . '</label></th><td>';
+		echo '<input type="number" id="cokama-sm-retention" name="cokama_sm[retention_days]" min="30" max="1095" step="1" class="small-text" value="' . esc_attr( (string) $s['retention_days'] ) . '" /> ' . esc_html__( 'days', 'cokama-speed-monitor' );
 		echo '</td></tr>';
 		echo '</tbody></table>';
 
-		echo '<h2>' . esc_html__( 'Alerts', 'iworksie-speed-monitor' ) . '</h2>';
+		echo '<h2>' . esc_html__( 'Alerts', 'cokama-speed-monitor' ) . '</h2>';
 		echo '<table class="form-table" role="presentation"><tbody>';
-		echo '<tr><th scope="row">' . esc_html__( 'Email alerts', 'iworksie-speed-monitor' ) . '</th><td>';
-		echo '<label><input type="checkbox" name="iwiesp[alerts_enabled]" value="1"' . checked( ! empty( $s['alerts_enabled'] ), true, false ) . ' /> ' . esc_html__( 'Email me when a scheduled test shows a speed drop', 'iworksie-speed-monitor' ) . '</label>';
-		echo '<p class="description">' . esc_html__( 'One email per run at most, listing every page that dropped.', 'iworksie-speed-monitor' ) . '</p>';
+		echo '<tr><th scope="row">' . esc_html__( 'Email alerts', 'cokama-speed-monitor' ) . '</th><td>';
+		echo '<label><input type="checkbox" name="cokama_sm[alerts_enabled]" value="1"' . checked( ! empty( $s['alerts_enabled'] ), true, false ) . ' /> ' . esc_html__( 'Email me when a scheduled test shows a speed drop', 'cokama-speed-monitor' ) . '</label>';
+		echo '<p class="description">' . esc_html__( 'One email per run at most, listing every page that dropped.', 'cokama-speed-monitor' ) . '</p>';
 		echo '</td></tr>';
-		echo '<tr><th scope="row"><label for="iwiesp-email">' . esc_html__( 'Send alerts to', 'iworksie-speed-monitor' ) . '</label></th><td>';
-		echo '<input type="email" id="iwiesp-email" name="iwiesp[alert_email]" class="regular-text" value="' . esc_attr( (string) $s['alert_email'] ) . '" />';
+		echo '<tr><th scope="row"><label for="cokama-sm-email">' . esc_html__( 'Send alerts to', 'cokama-speed-monitor' ) . '</label></th><td>';
+		echo '<input type="email" id="cokama-sm-email" name="cokama_sm[alert_email]" class="regular-text" value="' . esc_attr( (string) $s['alert_email'] ) . '" />';
 		echo '</td></tr>';
-		echo '<tr><th scope="row"><label for="iwiesp-drop">' . esc_html__( 'Alert when the score drops by', 'iworksie-speed-monitor' ) . '</label></th><td>';
-		echo '<input type="number" id="iwiesp-drop" name="iwiesp[alert_drop]" min="1" max="100" class="small-text" value="' . esc_attr( (string) $s['alert_drop'] ) . '" /> ' . esc_html__( 'points or more since the previous test', 'iworksie-speed-monitor' );
-		echo '<p class="description">' . esc_html__( 'Lab scores naturally move a few points between runs, so 10 is a sensible minimum.', 'iworksie-speed-monitor' ) . '</p>';
+		echo '<tr><th scope="row"><label for="cokama-sm-drop">' . esc_html__( 'Alert when the score drops by', 'cokama-speed-monitor' ) . '</label></th><td>';
+		echo '<input type="number" id="cokama-sm-drop" name="cokama_sm[alert_drop]" min="1" max="100" class="small-text" value="' . esc_attr( (string) $s['alert_drop'] ) . '" /> ' . esc_html__( 'points or more since the previous test', 'cokama-speed-monitor' );
+		echo '<p class="description">' . esc_html__( 'Lab scores naturally move a few points between runs, so 10 is a sensible minimum.', 'cokama-speed-monitor' ) . '</p>';
 		echo '</td></tr>';
-		echo '<tr><th scope="row"><label for="iwiesp-below">' . esc_html__( 'Or falls below', 'iworksie-speed-monitor' ) . '</label></th><td>';
-		echo '<input type="number" id="iwiesp-below" name="iwiesp[alert_below]" min="0" max="100" class="small-text" value="' . esc_attr( (string) $s['alert_below'] ) . '" />';
-		echo '<p class="description">' . esc_html__( 'You are told once when a page crosses below this score, not on every run. Set 0 to turn this off.', 'iworksie-speed-monitor' ) . '</p>';
+		echo '<tr><th scope="row"><label for="cokama-sm-below">' . esc_html__( 'Or falls below', 'cokama-speed-monitor' ) . '</label></th><td>';
+		echo '<input type="number" id="cokama-sm-below" name="cokama_sm[alert_below]" min="0" max="100" class="small-text" value="' . esc_attr( (string) $s['alert_below'] ) . '" />';
+		echo '<p class="description">' . esc_html__( 'You are told once when a page crosses below this score, not on every run. Set 0 to turn this off.', 'cokama-speed-monitor' ) . '</p>';
 		echo '</td></tr>';
 		echo '</tbody></table>';
 
-		echo '<h2 id="iwiesp-api-key">' . esc_html__( 'Google API key (required)', 'iworksie-speed-monitor' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Speed Monitor needs your own Google API key. Without one, Google usually refuses the tests, so in practice nothing gets measured. The steps below show how to create one.', 'iworksie-speed-monitor' ) . '</p>';
+		echo '<h2 id="cokama-sm-api-key">' . esc_html__( 'Google API key (required)', 'cokama-speed-monitor' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Speed Monitor needs your own Google API key. Without one, Google usually refuses the tests, so in practice nothing gets measured. The steps below show how to create one.', 'cokama-speed-monitor' ) . '</p>';
 		self::render_key_steps( '' === $key );
 		echo '<table class="form-table" role="presentation"><tbody>';
-		echo '<tr><th scope="row"><label for="iwiesp-key">' . esc_html__( 'API key', 'iworksie-speed-monitor' ) . '</label></th><td>';
+		echo '<tr><th scope="row"><label for="cokama-sm-key">' . esc_html__( 'API key', 'cokama-speed-monitor' ) . '</label></th><td>';
 		if ( $from_const ) {
 			echo '<p>' . esc_html(
 				sprintf(
 					/* translators: %s: masked key */
-					__( 'Set in wp-config.php (IWIESP_PSI_API_KEY): %s', 'iworksie-speed-monitor' ),
+					__( 'Set in wp-config.php (COKAMA_SM_PSI_API_KEY): %s', 'cokama-speed-monitor' ),
 					Settings::mask_key( $key )
 				)
 			) . '</p>';
 		} else {
-			echo '<input type="password" id="iwiesp-key" name="iwiesp[api_key]" class="regular-text code" autocomplete="off" spellcheck="false" value="" placeholder="' . esc_attr( '' !== $key ? Settings::mask_key( $key ) : '' ) . '" aria-describedby="iwiesp-key-help" />';
+			echo '<input type="password" id="cokama-sm-key" name="cokama_sm[api_key]" class="regular-text code" autocomplete="off" spellcheck="false" value="" placeholder="' . esc_attr( '' !== $key ? Settings::mask_key( $key ) : '' ) . '" aria-describedby="cokama-sm-key-help" />';
 			if ( '' !== $key ) {
-				echo '<p><label><input type="checkbox" name="iwiesp[remove_api_key]" value="1" /> ' . esc_html__( 'Remove the saved key', 'iworksie-speed-monitor' ) . '</label></p>';
+				echo '<p><label><input type="checkbox" name="cokama_sm[remove_api_key]" value="1" /> ' . esc_html__( 'Remove the saved key', 'cokama-speed-monitor' ) . '</label></p>';
 			}
-			echo '<p class="description" id="iwiesp-key-help">';
-			echo esc_html( '' !== $key ? __( 'A key is saved. Leave blank to keep it.', 'iworksie-speed-monitor' ) . ' ' : '' );
-			echo esc_html__( 'Paste your key, then click Save settings. Developers can define IWIESP_PSI_API_KEY in wp-config.php instead.', 'iworksie-speed-monitor' );
+			echo '<p class="description" id="cokama-sm-key-help">';
+			echo esc_html( '' !== $key ? __( 'A key is saved. Leave blank to keep it.', 'cokama-speed-monitor' ) . ' ' : '' );
+			echo esc_html__( 'Paste your key, then click Save settings. Developers can define COKAMA_SM_PSI_API_KEY in wp-config.php instead.', 'cokama-speed-monitor' );
 			echo '</p>';
 		}
 		echo '</td></tr>';
 		echo '</tbody></table>';
 
-		echo '<p class="iwiesp-disclosure">' . esc_html__( 'Privacy: tests call Google PageSpeed Insights directly from your server. Only the page address (and your API key, if set) is sent to Google. No data goes to iWorks or anyone else.', 'iworksie-speed-monitor' ) . '</p>';
+		echo '<p class="cokama-sm-disclosure">' . esc_html__( 'Privacy: tests call Google PageSpeed Insights directly from your server. Only the page address (and your API key, if set) is sent to Google. No data goes to iWorks Ireland or anyone else.', 'cokama-speed-monitor' ) . '</p>';
 
-		submit_button( __( 'Save settings', 'iworksie-speed-monitor' ) );
+		submit_button( __( 'Save settings', 'cokama-speed-monitor' ) );
 		echo '</form>';
 	}
 }

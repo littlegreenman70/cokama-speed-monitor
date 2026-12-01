@@ -2,23 +2,23 @@
 /**
  * Scheduled tests: one URL per cron tick so nothing times out.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor;
+namespace Cokama\SpeedMonitor;
 
-use IWorksIE\SpeedMonitor\Storage\Results;
+use Cokama\SpeedMonitor\Storage\Results;
 
 /**
  * Recurring event fills a queue; a single event works through it one test at a time.
  */
 final class Scheduler {
 
-	const RUN_HOOK     = 'iwiesp_scheduled_run';
-	const QUEUE_HOOK   = 'iwiesp_process_queue';
-	const QUEUE_OPTION = 'iwiesp_queue';
-	const LOCK_OPTION  = 'iwiesp_queue_lock';
-	const LAST_OPTION  = 'iwiesp_last_run';
+	const RUN_HOOK     = 'cokama_sm_scheduled_run';
+	const QUEUE_HOOK   = 'cokama_sm_process_queue';
+	const QUEUE_OPTION = 'cokama_sm_queue';
+	const LOCK_OPTION  = 'cokama_sm_queue_lock';
+	const LAST_OPTION  = 'cokama_sm_last_run';
 	const GAP          = 30;
 	const RETRY_GAP    = 300;
 	const MAX_ATTEMPTS = 2;

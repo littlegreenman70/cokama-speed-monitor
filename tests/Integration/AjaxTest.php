@@ -2,16 +2,16 @@
 /**
  * Manual test endpoint.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Integration;
+namespace Cokama\SpeedMonitor\Tests\Integration;
 
-use IWorksIE\SpeedMonitor\Settings;
+use Cokama\SpeedMonitor\Settings;
 use WP_Ajax_UnitTestCase;
 
 /**
- * Auth and validation for wp_ajax_iwiesp_run_test.
+ * Auth and validation for wp_ajax_cokama_sm_run_test.
  *
  * @group ajax
  */
@@ -24,7 +24,7 @@ final class AjaxTest extends WP_Ajax_UnitTestCase {
 
 	public function set_up() {
 		parent::set_up();
-		\IWorksIE\SpeedMonitor\Installer::install();
+		\Cokama\SpeedMonitor\Installer::install();
 		Settings::save( array_merge( Settings::defaults(), array( 'urls' => array( home_url( '/' ) ) ) ) );
 		$this->body = (string) file_get_contents( dirname( __DIR__ ) . '/fixtures/psi-mobile.json' );
 		add_filter( 'pre_http_request', array( $this, 'fake_http' ), 10, 3 );
@@ -62,7 +62,7 @@ final class AjaxTest extends WP_Ajax_UnitTestCase {
 	 */
 	private function call() {
 		try {
-			$this->_handleAjax( 'iwiesp_run_test' );
+			$this->_handleAjax( 'cokama_sm_run_test' );
 		} catch ( \WPAjaxDieContinueException $e ) {
 			unset( $e );
 		}
@@ -75,12 +75,12 @@ final class AjaxTest extends WP_Ajax_UnitTestCase {
 		$_POST['url']      = home_url( '/' );
 		$_POST['strategy'] = 'mobile';
 		$this->expectException( \WPAjaxDieStopException::class );
-		$this->_handleAjax( 'iwiesp_run_test' );
+		$this->_handleAjax( 'cokama_sm_run_test' );
 	}
 
 	public function test_subscriber_rejected() {
 		$this->_setRole( 'subscriber' );
-		$_POST['nonce']    = wp_create_nonce( 'iwiesp_test' );
+		$_POST['nonce']    = wp_create_nonce( 'cokama_sm_test' );
 		$_POST['url']      = home_url( '/' );
 		$_POST['strategy'] = 'mobile';
 		$response          = $this->call();
@@ -89,7 +89,7 @@ final class AjaxTest extends WP_Ajax_UnitTestCase {
 
 	public function test_url_not_in_settings_rejected() {
 		$this->_setRole( 'administrator' );
-		$_POST['nonce']    = wp_create_nonce( 'iwiesp_test' );
+		$_POST['nonce']    = wp_create_nonce( 'cokama_sm_test' );
 		$_POST['url']      = 'https://someone-else.test/';
 		$_POST['strategy'] = 'mobile';
 		$response          = $this->call();
@@ -99,7 +99,7 @@ final class AjaxTest extends WP_Ajax_UnitTestCase {
 
 	public function test_admin_runs_test() {
 		$this->_setRole( 'administrator' );
-		$_POST['nonce']    = wp_create_nonce( 'iwiesp_test' );
+		$_POST['nonce']    = wp_create_nonce( 'cokama_sm_test' );
 		$_POST['url']      = home_url( '/' );
 		$_POST['strategy'] = 'mobile';
 		$response          = $this->call();

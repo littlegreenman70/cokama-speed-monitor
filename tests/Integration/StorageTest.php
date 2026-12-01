@@ -2,12 +2,12 @@
 /**
  * Results table.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Integration;
+namespace Cokama\SpeedMonitor\Tests\Integration;
 
-use IWorksIE\SpeedMonitor\Storage\Results;
+use Cokama\SpeedMonitor\Storage\Results;
 
 /**
  * Insert, read back, history, prune.

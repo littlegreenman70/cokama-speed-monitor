@@ -2,14 +2,14 @@
 /**
  * Base for integration tests: fakes the PageSpeed Insights API.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Integration;
+namespace Cokama\SpeedMonitor\Tests\Integration;
 
-use IWorksIE\SpeedMonitor\Installer;
-use IWorksIE\SpeedMonitor\Settings;
-use IWorksIE\SpeedMonitor\Storage\Results;
+use Cokama\SpeedMonitor\Installer;
+use Cokama\SpeedMonitor\Settings;
+use Cokama\SpeedMonitor\Storage\Results;
 use WP_UnitTestCase;
 
 /**

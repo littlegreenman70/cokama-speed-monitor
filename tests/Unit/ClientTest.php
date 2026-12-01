@@ -2,15 +2,15 @@
 /**
  * API client helpers.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Unit;
+namespace Cokama\SpeedMonitor\Tests\Unit;
 
-use IWorksIE\SpeedMonitor\Psi\Client;
+use Cokama\SpeedMonitor\Psi\Client;
 
 /**
- * @covers \IWorksIE\SpeedMonitor\Psi\Client
+ * @covers \Cokama\SpeedMonitor\Psi\Client
  */
 final class ClientTest extends UnitTestCase {
 

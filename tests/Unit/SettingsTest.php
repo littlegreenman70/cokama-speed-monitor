@@ -2,16 +2,16 @@
 /**
  * Settings sanitising.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Tests\Unit;
+namespace Cokama\SpeedMonitor\Tests\Unit;
 
 use Brain\Monkey\Functions;
-use IWorksIE\SpeedMonitor\Settings;
+use Cokama\SpeedMonitor\Settings;
 
 /**
- * @covers \IWorksIE\SpeedMonitor\Settings
+ * @covers \Cokama\SpeedMonitor\Settings
  */
 final class SettingsTest extends UnitTestCase {
 

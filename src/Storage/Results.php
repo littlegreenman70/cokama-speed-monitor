@@ -2,10 +2,10 @@
 /**
  * Test results repository (custom table).
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor\Storage;
+namespace Cokama\SpeedMonitor\Storage;
 
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table; results change on every test so caching would only serve stale data.
 
@@ -40,7 +40,7 @@ final class Results {
 	 */
 	public static function table() {
 		global $wpdb;
-		return $wpdb->prefix . 'iwiesp_results';
+		return $wpdb->prefix . 'cokama_sm_results';
 	}
 
 	/**

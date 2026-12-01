@@ -2,12 +2,12 @@
 /**
  * Speed drop alerts.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor;
+namespace Cokama\SpeedMonitor;
 
-use IWorksIE\SpeedMonitor\Support\Urls;
+use Cokama\SpeedMonitor\Support\Urls;
 
 /**
  * Decides when a scheduled result deserves an email, and sends one digest per run.
@@ -62,16 +62,16 @@ final class Alerts {
 		$lines   = array();
 		$lines[] = sprintf(
 			/* translators: %s: site name */
-			__( 'Speed Monitor found a speed drop on %s:', 'iworksie-speed-monitor' ),
+			__( 'Speed Monitor found a speed drop on %s:', 'cokama-speed-monitor' ),
 			wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES )
 		);
 		$lines[] = '';
 		foreach ( $alerts as $alert ) {
-			$device = 'desktop' === $alert['strategy'] ? __( 'desktop', 'iworksie-speed-monitor' ) : __( 'mobile', 'iworksie-speed-monitor' );
+			$device = 'desktop' === $alert['strategy'] ? __( 'desktop', 'cokama-speed-monitor' ) : __( 'mobile', 'cokama-speed-monitor' );
 			if ( 'drop' === $alert['type'] ) {
 				$lines[] = sprintf(
 					/* translators: 1: page URL, 2: device, 3: old score, 4: new score */
-					__( '- %1$s (%2$s): score dropped from %3$d to %4$d', 'iworksie-speed-monitor' ),
+					__( '- %1$s (%2$s): score dropped from %3$d to %4$d', 'cokama-speed-monitor' ),
 					$alert['url'],
 					$device,
 					(int) $alert['previous'],
@@ -80,7 +80,7 @@ final class Alerts {
 			} elseif ( null !== $alert['previous'] ) {
 				$lines[] = sprintf(
 					/* translators: 1: page URL, 2: device, 3: old score, 4: new score, 5: threshold */
-					__( '- %1$s (%2$s): score dropped from %3$d to %4$d, below your alert level of %5$d', 'iworksie-speed-monitor' ),
+					__( '- %1$s (%2$s): score dropped from %3$d to %4$d, below your alert level of %5$d', 'cokama-speed-monitor' ),
 					$alert['url'],
 					$device,
 					(int) $alert['previous'],
@@ -90,7 +90,7 @@ final class Alerts {
 			} else {
 				$lines[] = sprintf(
 					/* translators: 1: page URL, 2: device, 3: score, 4: threshold */
-					__( '- %1$s (%2$s): score is %3$d, below your alert level of %4$d', 'iworksie-speed-monitor' ),
+					__( '- %1$s (%2$s): score is %3$d, below your alert level of %4$d', 'cokama-speed-monitor' ),
 					$alert['url'],
 					$device,
 					(int) $alert['score'],
@@ -99,12 +99,12 @@ final class Alerts {
 			}
 		}
 		$lines[] = '';
-		$lines[] = __( 'Lab scores can move a few points between runs. A drop that shows up on the next test too is worth a look, especially after installing or updating a plugin or theme.', 'iworksie-speed-monitor' );
+		$lines[] = __( 'Lab scores can move a few points between runs. A drop that shows up on the next test too is worth a look, especially after installing or updating a plugin or theme.', 'cokama-speed-monitor' );
 		$lines[] = '';
-		$lines[] = __( 'See the details and suggested fixes:', 'iworksie-speed-monitor' );
-		$lines[] = admin_url( 'admin.php?page=iworksie-speed-monitor' );
+		$lines[] = __( 'See the details and suggested fixes:', 'cokama-speed-monitor' );
+		$lines[] = admin_url( 'admin.php?page=cokama-speed-monitor' );
 		$lines[] = '';
-		$lines[] = __( 'Need help fixing it? iWorks builds and speeds up WordPress sites: https://www.iworks.ie', 'iworksie-speed-monitor' );
+		$lines[] = __( 'Need help fixing it? iWorks builds and speeds up WordPress sites: https://www.iworks.ie', 'cokama-speed-monitor' );
 		return implode( "\n", $lines );
 	}
 
@@ -125,7 +125,7 @@ final class Alerts {
 		}
 		$subject = sprintf(
 			/* translators: 1: site name, 2: number of pages */
-			_n( '[%1$s] Speed drop on %2$d page', '[%1$s] Speed drop on %2$d pages', count( $pages ), 'iworksie-speed-monitor' ),
+			_n( '[%1$s] Speed drop on %2$d page', '[%1$s] Speed drop on %2$d pages', count( $pages ), 'cokama-speed-monitor' ),
 			wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
 			count( $pages )
 		);

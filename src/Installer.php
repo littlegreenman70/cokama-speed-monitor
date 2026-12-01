@@ -2,12 +2,12 @@
 /**
  * Database table install and upgrade.
  *
- * @package IWorksIE\SpeedMonitor
+ * @package Cokama\SpeedMonitor
  */
 
-namespace IWorksIE\SpeedMonitor;
+namespace Cokama\SpeedMonitor;
 
-use IWorksIE\SpeedMonitor\Storage\Results;
+use Cokama\SpeedMonitor\Storage\Results;
 
 /**
  * Creates the results table. Runs on activation and lazily when the schema version changes,
@@ -16,7 +16,7 @@ use IWorksIE\SpeedMonitor\Storage\Results;
 final class Installer {
 
 	const DB_VERSION = '1';
-	const OPTION     = 'iwiesp_db_version';
+	const OPTION     = 'cokama_sm_db_version';
 
 	/**
 	 * Activation hook.
