@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Cokama Speed Monitor
- * Plugin URI:        https://iworks.ie/wp-tools/speed-monitor/
+ * Plugin URI:        https://cokama.com/tools/speed-monitor/
  * Description:       Track your site's speed over time using Google PageSpeed Insights: scheduled tests, history, drop alerts, and plain-English fixes. Real-visitor and lab numbers are clearly labelled.
  * Version:           1.2.20
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks Ireland
- * Author URI:        https://iworks.ie/
+ * Author URI:        https://cokama.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       cokama-speed-monitor

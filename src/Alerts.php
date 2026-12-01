@@ -104,7 +104,7 @@ final class Alerts {
 		$lines[] = __( 'See the details and suggested fixes:', 'cokama-speed-monitor' );
 		$lines[] = admin_url( 'admin.php?page=cokama-speed-monitor' );
 		$lines[] = '';
-		$lines[] = __( 'Need help fixing it? iWorks builds and speeds up WordPress sites: https://www.iworks.ie', 'cokama-speed-monitor' );
+		$lines[] = __( 'Need help fixing it? iWorks builds and speeds up WordPress sites: https://cokama.com/contact-us', 'cokama-speed-monitor' );
 		return implode( "\n", $lines );
 	}
 

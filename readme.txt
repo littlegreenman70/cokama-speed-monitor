@@ -32,7 +32,7 @@ Cokama Speed Monitor tests your most important pages on a schedule and keeps the
 
 Everything is free. Nothing locked, no Pro version, no locked features, no account.
 
-Need a custom plugin, or help making your site faster? iWorks builds them: https://www.iworks.ie
+Need a custom plugin, or help making your site faster? iWorks builds them: https://cokama.com/contact-us
 
 == External services ==
 
@@ -100,9 +100,10 @@ Everything it created: the history table, its settings, your saved API key, and 
 
 = 1.2.20 =
 * Renamed to Cokama Speed Monitor. Improved file path handling and output escaping.
+* Plugin links now point to cokama.com.
 
 = 1.2.19 =
-* Footer links to the free plugin pages on iworks.ie.
+* Footer links to the free plugin pages on cokama.com.
 
 * Settings accept this site's www / non-www twin and scheme-less addresses, then save them on the Site Address host.
 * Google API key is required, with step-by-step instructions on Settings.
@@ -112,4 +113,4 @@ Everything it created: the history table, its settings, your saved API key, and 
 * Use singular/plural forms for the finished-with-failures message.
 * First release.
 
-More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://cokama.com/tools/

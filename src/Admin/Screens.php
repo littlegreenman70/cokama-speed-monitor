@@ -296,7 +296,7 @@ final class Screens {
 				echo wp_kses( UI::result_card( $result ), UI::allowed_html() );
 			}
 			if ( $code_fix ) {
-				$cta = 'https://www.iworks.ie/?utm_source=wp-plugin&utm_medium=cokama-speed-monitor&utm_campaign=fixes';
+				$cta = 'https://cokama.com/contact-us/?utm_source=wp-plugin&utm_medium=cokama-speed-monitor&utm_campaign=fixes';
 				echo '<p class="cokama-sm-cta">' . esc_html__( 'Some of these usually need changes to the theme or plugins.', 'cokama-speed-monitor' ) . ' ';
 				echo '<a href="' . esc_url( $cta ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'iWorks Ireland can fix them for you →', 'cokama-speed-monitor' ) . '</a></p>';
 			}
