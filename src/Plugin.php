@@ -147,13 +147,13 @@ final class Plugin {
 		wp_enqueue_style(
 			'cokama-sm-admin',
 			COKAMA_SM_URL . 'assets/css/admin.css',
-			array( 'cokama-sm-iwt-core' ),
+			array( 'cokama_sm-iwt-core' ),
 			COKAMA_SM_VERSION
 		);
 		wp_enqueue_script(
 			'cokama-sm-admin',
 			COKAMA_SM_URL . 'assets/js/admin.js',
-			array( 'cokama-sm-iwt-core', 'wp-i18n' ),
+			array( 'cokama_sm-iwt-core', 'wp-i18n' ),
 			COKAMA_SM_VERSION,
 			true
 		);
