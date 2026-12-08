@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Cokama Speed Monitor 1.2.20\n"
+"Project-Id-Version: Cokama Speed Monitor 1.2.21\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-speed-monitor\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T10:33:06+00:00\n"
+"POT-Creation-Date: 2026-12-08T12:34:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cokama-speed-monitor\n"
@@ -60,29 +60,29 @@ msgid "Cokama Speed Monitor could not load its shared tools library."
 msgstr ""
 
 #: src/Admin/Actions.php:44
-#: src/Admin/Actions.php:145
+#: src/Admin/Actions.php:150
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: src/Admin/Actions.php:71
+#: src/Admin/Actions.php:72
 msgid "That API key does not look right, so it was not saved. Google API keys are about 39 letters, numbers, dashes and underscores."
 msgstr ""
 
-#: src/Admin/Actions.php:81
+#: src/Admin/Actions.php:82
 msgid "Settings saved."
 msgstr ""
 
 #. translators: 1: max number of pages, 2: list of rejected addresses
-#: src/Admin/Actions.php:86
+#: src/Admin/Actions.php:87
 #, php-format
 msgid "Some addresses were not added. Only pages on this site can be monitored (up to %1$d): %2$s"
 msgstr ""
 
-#: src/Admin/Actions.php:132
+#: src/Admin/Actions.php:137
 msgid "Test history deleted."
 msgstr ""
 
-#: src/Admin/Actions.php:153
+#: src/Admin/Actions.php:158
 msgid "That page is not in your monitored list."
 msgstr ""
 
@@ -103,12 +103,12 @@ msgid "Settings"
 msgstr ""
 
 #: src/Admin/Screens.php:91
-#: src/Admin/Screens.php:530
+#: src/Admin/Screens.php:535
 msgid "Desktop"
 msgstr ""
 
 #: src/Admin/Screens.php:91
-#: src/Admin/Screens.php:529
+#: src/Admin/Screens.php:534
 msgid "Mobile"
 msgstr ""
 
@@ -186,7 +186,7 @@ msgid "Next run: %s."
 msgstr ""
 
 #: src/Admin/Screens.php:253
-#: src/Admin/Screens.php:636
+#: src/Admin/Screens.php:641
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -320,286 +320,286 @@ msgstr ""
 msgid "One simulated visit on a mid-range phone with a slow mobile connection, from this test. Useful for spotting changes; can vary a few points between runs."
 msgstr ""
 
-#: src/Admin/Screens.php:520
-#: src/Admin/Screens.php:539
+#: src/Admin/Screens.php:525
+#: src/Admin/Screens.php:544
 msgid "Page"
 msgstr ""
 
-#: src/Admin/Screens.php:521
+#: src/Admin/Screens.php:526
 msgid "All pages"
 msgstr ""
 
-#: src/Admin/Screens.php:526
-#: src/Admin/Screens.php:540
+#: src/Admin/Screens.php:531
+#: src/Admin/Screens.php:545
 msgid "Device"
 msgstr ""
 
-#: src/Admin/Screens.php:528
+#: src/Admin/Screens.php:533
 msgid "All devices"
 msgstr ""
 
-#: src/Admin/Screens.php:532
+#: src/Admin/Screens.php:537
 msgid "Filter"
 msgstr ""
 
-#: src/Admin/Screens.php:538
+#: src/Admin/Screens.php:543
 msgid "Tested"
 msgstr ""
 
-#: src/Admin/Screens.php:541
+#: src/Admin/Screens.php:546
 msgid "Score"
 msgstr ""
 
-#: src/Admin/Screens.php:542
+#: src/Admin/Screens.php:547
 msgid "LCP (lab)"
 msgstr ""
 
-#: src/Admin/Screens.php:543
+#: src/Admin/Screens.php:548
 msgid "TBT (lab)"
 msgstr ""
 
-#: src/Admin/Screens.php:544
+#: src/Admin/Screens.php:549
 msgid "CLS (lab)"
 msgstr ""
 
-#: src/Admin/Screens.php:545
+#: src/Admin/Screens.php:550
 msgid "LCP (real visitors)"
 msgstr ""
 
-#: src/Admin/Screens.php:546
+#: src/Admin/Screens.php:551
 msgid "INP (real visitors)"
 msgstr ""
 
-#: src/Admin/Screens.php:547
+#: src/Admin/Screens.php:552
 msgid "CLS (real visitors)"
 msgstr ""
 
-#: src/Admin/Screens.php:548
+#: src/Admin/Screens.php:553
 msgid "Run by"
 msgstr ""
 
-#: src/Admin/Screens.php:556
+#: src/Admin/Screens.php:561
 msgid "No tests yet."
 msgstr ""
 
-#: src/Admin/Screens.php:564
+#: src/Admin/Screens.php:569
 msgid "Failed"
 msgstr ""
 
-#: src/Admin/Screens.php:581
-#: src/Admin/Screens.php:720
+#: src/Admin/Screens.php:586
+#: src/Admin/Screens.php:725
 msgid "Schedule"
 msgstr ""
 
-#: src/Admin/Screens.php:581
+#: src/Admin/Screens.php:586
 msgid "Manual"
 msgstr ""
 
-#: src/Admin/Screens.php:594
+#: src/Admin/Screens.php:599
 msgid "‹ Newer"
 msgstr ""
 
-#: src/Admin/Screens.php:595
+#: src/Admin/Screens.php:600
 msgid "Older ›"
 msgstr ""
 
-#: src/Admin/Screens.php:608
+#: src/Admin/Screens.php:613
 msgid "Download CSV"
 msgstr ""
 
-#: src/Admin/Screens.php:613
+#: src/Admin/Screens.php:618
 msgid "Delete all history"
 msgstr ""
 
 #. translators: 1: number of stored tests, 2: number of days kept
-#: src/Admin/Screens.php:619
+#: src/Admin/Screens.php:624
 #, php-format
 msgid "%1$d test stored. Tests older than %2$d days are removed automatically."
 msgid_plural "%1$d tests stored. Tests older than %2$d days are removed automatically."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Screens.php:650
+#: src/Admin/Screens.php:655
 msgid "How to get a Google API key, step by step"
 msgstr ""
 
 #. translators: %s: link to the Google Cloud console
-#: src/Admin/Screens.php:656
+#: src/Admin/Screens.php:661
 #, php-format
 msgid "Open the %s and sign in with your Google account."
 msgstr ""
 
-#: src/Admin/Screens.php:657
+#: src/Admin/Screens.php:662
 msgid "Google Cloud console"
 msgstr ""
 
-#: src/Admin/Screens.php:661
+#: src/Admin/Screens.php:666
 msgid "Choose a project in the project picker at the top of the page, or create a new one from the same picker."
 msgstr ""
 
-#: src/Admin/Screens.php:663
+#: src/Admin/Screens.php:668
 msgid "Turn on the API: go to APIs & Services, then Library. Search for \"PageSpeed Insights API\", open it and click Enable."
 msgstr ""
 
 #. translators: %s: link to the Credentials page
-#: src/Admin/Screens.php:668
+#: src/Admin/Screens.php:673
 #, php-format
 msgid "Create the key: go to APIs & Services, then %s. Click Create credentials and choose API key. Google shows the new key; copy it. (You can see it again later with Show key on the same page.)"
 msgstr ""
 
-#: src/Admin/Screens.php:669
+#: src/Admin/Screens.php:674
 msgid "Credentials"
 msgstr ""
 
-#: src/Admin/Screens.php:673
+#: src/Admin/Screens.php:678
 msgid "Recommended: limit the key to this one API. On the Credentials page, click the key's name. In the API restrictions section choose Restrict key, select PageSpeed Insights API and save."
 msgstr ""
 
-#: src/Admin/Screens.php:675
+#: src/Admin/Screens.php:680
 msgid "Do not add a website (HTTP referrer) restriction to the key. Speed Monitor calls Google from your web server, not from a browser, so no website address is sent and Google will refuse the request. Only add an IP address restriction if you know your server's outgoing IP address."
 msgstr ""
 
-#: src/Admin/Screens.php:677
+#: src/Admin/Screens.php:682
 msgid "Paste the key into the API key box below, click Save settings, then click Test now on the Overview tab. If a test still fails, the message under that page shows the reason Google gave."
 msgstr ""
 
-#: src/Admin/Screens.php:680
+#: src/Admin/Screens.php:685
 msgid "Is it free?"
 msgstr ""
 
-#: src/Admin/Screens.php:680
+#: src/Admin/Screens.php:685
 msgid "Google's PageSpeed Insights documentation lists no price for this API. Speed Monitor uses very little of it: a scheduled run tests at most 10 pages on mobile and desktop (20 tests), no more than once a day, plus any tests you start yourself."
 msgstr ""
 
-#: src/Admin/Screens.php:698
+#: src/Admin/Screens.php:703
 msgid "Pages to monitor"
 msgstr ""
 
-#: src/Admin/Screens.php:701
+#: src/Admin/Screens.php:706
 msgid "Pages"
 msgstr ""
 
 #. translators: %d: max number of pages
-#: src/Admin/Screens.php:706
+#: src/Admin/Screens.php:711
 #, php-format
 msgid "One address per line, up to %d. Only pages on this site. You can also write a path such as /contact/, or this site's www / non-www twin. Saved addresses always use your Site Address host. Pick your most important pages: home, a popular post, a product or contact page."
 msgstr ""
 
-#: src/Admin/Screens.php:712
+#: src/Admin/Screens.php:717
 msgid "Devices"
 msgstr ""
 
-#: src/Admin/Screens.php:716
+#: src/Admin/Screens.php:721
 msgid "Google ranks pages on their mobile speed, so keep Mobile on."
 msgstr ""
 
-#: src/Admin/Screens.php:722
+#: src/Admin/Screens.php:727
 msgid "Scheduled tests"
 msgstr ""
 
-#: src/Admin/Screens.php:723
+#: src/Admin/Screens.php:728
 msgid "Test my pages automatically"
 msgstr ""
 
-#: src/Admin/Screens.php:724
+#: src/Admin/Screens.php:729
 msgid "Runs one test at a time in the background (one page every 30 seconds or so), starting around 3am site time. Uses WordPress cron, which needs some site traffic or a real server cron job to run on time."
 msgstr ""
 
-#: src/Admin/Screens.php:726
+#: src/Admin/Screens.php:731
 msgid "How often"
 msgstr ""
 
-#: src/Admin/Screens.php:728
+#: src/Admin/Screens.php:733
 msgid "Daily"
 msgstr ""
 
-#: src/Admin/Screens.php:729
+#: src/Admin/Screens.php:734
 msgid "Weekly"
 msgstr ""
 
-#: src/Admin/Screens.php:731
+#: src/Admin/Screens.php:736
 msgid "Keep history for"
 msgstr ""
 
-#: src/Admin/Screens.php:732
+#: src/Admin/Screens.php:737
 msgid "days"
 msgstr ""
 
-#: src/Admin/Screens.php:736
+#: src/Admin/Screens.php:741
 msgid "Alerts"
 msgstr ""
 
-#: src/Admin/Screens.php:738
+#: src/Admin/Screens.php:743
 msgid "Email alerts"
 msgstr ""
 
-#: src/Admin/Screens.php:739
+#: src/Admin/Screens.php:744
 msgid "Email me when a scheduled test shows a speed drop"
 msgstr ""
 
-#: src/Admin/Screens.php:740
+#: src/Admin/Screens.php:745
 msgid "One email per run at most, listing every page that dropped."
 msgstr ""
 
-#: src/Admin/Screens.php:742
+#: src/Admin/Screens.php:747
 msgid "Send alerts to"
 msgstr ""
 
-#: src/Admin/Screens.php:745
+#: src/Admin/Screens.php:750
 msgid "Alert when the score drops by"
 msgstr ""
 
-#: src/Admin/Screens.php:746
+#: src/Admin/Screens.php:751
 msgid "points or more since the previous test"
 msgstr ""
 
-#: src/Admin/Screens.php:747
+#: src/Admin/Screens.php:752
 msgid "Lab scores naturally move a few points between runs, so 10 is a sensible minimum."
 msgstr ""
 
-#: src/Admin/Screens.php:749
+#: src/Admin/Screens.php:754
 msgid "Or falls below"
 msgstr ""
 
-#: src/Admin/Screens.php:751
+#: src/Admin/Screens.php:756
 msgid "You are told once when a page crosses below this score, not on every run. Set 0 to turn this off."
 msgstr ""
 
-#: src/Admin/Screens.php:755
+#: src/Admin/Screens.php:760
 msgid "Google API key (required)"
 msgstr ""
 
-#: src/Admin/Screens.php:756
+#: src/Admin/Screens.php:761
 msgid "Speed Monitor needs your own Google API key. Without one, Google usually refuses the tests, so in practice nothing gets measured. The steps below show how to create one."
 msgstr ""
 
-#: src/Admin/Screens.php:759
+#: src/Admin/Screens.php:764
 msgid "API key"
 msgstr ""
 
 #. translators: %s: masked key
-#: src/Admin/Screens.php:764
+#: src/Admin/Screens.php:769
 #, php-format
 msgid "Set in wp-config.php (COKAMA_SM_PSI_API_KEY): %s"
 msgstr ""
 
-#: src/Admin/Screens.php:771
+#: src/Admin/Screens.php:776
 msgid "Remove the saved key"
 msgstr ""
 
-#: src/Admin/Screens.php:774
+#: src/Admin/Screens.php:779
 msgid "A key is saved. Leave blank to keep it."
 msgstr ""
 
-#: src/Admin/Screens.php:775
+#: src/Admin/Screens.php:780
 msgid "Paste your key, then click Save settings. Developers can define COKAMA_SM_PSI_API_KEY in wp-config.php instead."
 msgstr ""
 
-#: src/Admin/Screens.php:781
+#: src/Admin/Screens.php:786
 msgid "Privacy: tests call Google PageSpeed Insights directly from your server. Only the page address (and your API key, if set) is sent to Google. No data goes to iWorks Ireland or anyone else."
 msgstr ""
 
-#: src/Admin/Screens.php:783
+#: src/Admin/Screens.php:788
 msgid "Save settings"
 msgstr ""
 

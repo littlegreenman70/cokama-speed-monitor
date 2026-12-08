@@ -4,7 +4,7 @@ Tags: pagespeed, core web vitals, performance, speed test, monitoring
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.20
+Stable tag: 1.2.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,7 +98,8 @@ Everything it created: the history table, its settings, your saved API key, and 
 
 == Changelog ==
 
-= 1.2.20 =
+= 1.2.21 =
+* Stricter input sanitising and safer database queries. Readme wording.
 * Renamed to Cokama Speed Monitor. Improved file path handling and output escaping.
 * Plugin links now point to cokama.com.
 

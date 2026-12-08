@@ -501,12 +501,16 @@ final class Screens {
 	 * @return void
 	 */
 	private function render_history() {
-		$settings = Settings::get();
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only filters.
-		$filter_url = isset( $_GET['cokama_sm_url'] ) ? esc_url_raw( wp_unslash( (string) $_GET['cokama_sm_url'] ) ) : '';
-		$filter_dev = isset( $_GET['cokama_sm_device'] ) ? sanitize_key( wp_unslash( (string) $_GET['cokama_sm_device'] ) ) : '';
-		$paged      = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
-		// phpcs:enable
+		$settings   = Settings::get();
+		$filter_url = '';
+		$filter_dev = '';
+		$paged      = 1;
+		if ( isset( $_GET['_wpnonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ), 'cokama_sm_history_filter' ) ) {
+			$filter_url = isset( $_GET['cokama_sm_url'] ) ? esc_url_raw( wp_unslash( (string) $_GET['cokama_sm_url'] ) ) : '';
+			$filter_dev = isset( $_GET['cokama_sm_device'] ) ? sanitize_key( wp_unslash( (string) $_GET['cokama_sm_device'] ) ) : '';
+			$paged      = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
+		}
 		if ( ! in_array( $filter_dev, array( 'mobile', 'desktop' ), true ) ) {
 			$filter_dev = '';
 		}
@@ -517,6 +521,7 @@ final class Screens {
 		echo '<form method="get" class="cokama-sm-filters">';
 		echo '<input type="hidden" name="page" value="' . esc_attr( Plugin::SLUG ) . '" />';
 		echo '<input type="hidden" name="tab" value="history" />';
+		wp_nonce_field( 'cokama_sm_history_filter', '_wpnonce', false );
 		echo '<label for="cokama-sm-filter-url">' . esc_html__( 'Page', 'cokama-speed-monitor' ) . '</label> ';
 		echo '<select id="cokama-sm-filter-url" name="cokama_sm_url"><option value="">' . esc_html__( 'All pages', 'cokama-speed-monitor' ) . '</option>';
 		foreach ( (array) $settings['urls'] as $url ) {

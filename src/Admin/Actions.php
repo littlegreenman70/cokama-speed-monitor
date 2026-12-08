@@ -54,8 +54,9 @@ final class Actions {
 		$this->require_cap();
 		check_admin_referer( 'cokama_sm_save_settings' );
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitised field by field in Settings::sanitize().
-		$input = isset( $_POST['cokama_sm'] ) && is_array( $_POST['cokama_sm'] ) ? wp_unslash( $_POST['cokama_sm'] ) : array();
+		$input = isset( $_POST['cokama_sm'] ) && is_array( $_POST['cokama_sm'] )
+			? map_deep( wp_unslash( $_POST['cokama_sm'] ), 'sanitize_text_field' )
+			: array();
 		$clean = Settings::sanitize( (array) $input );
 		Settings::save( $clean['settings'] );
 
@@ -107,16 +108,20 @@ final class Actions {
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="speed-monitor-' . gmdate( 'Y-m-d' ) . '.csv"' );
 
-		echo Csv::line( Csv::headers() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV download, not HTML; cells are neutralised against formula injection.
-		$after = 0;
-		do {
-			$rows    = Results::batch( $after, 500 );
-			$fetched = count( $rows );
-			foreach ( $rows as $row ) {
-				echo Csv::line( Csv::row( $row ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV download, see above.
-				$after = (int) $row['id'];
-			}
-		} while ( 500 === $fetched );
+		$out = fopen( 'php://output', 'w' );
+		if ( false !== $out ) {
+			fwrite( $out, Csv::line( Csv::headers() ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- CSV download to php://output.
+			$after = 0;
+			do {
+				$rows    = Results::batch( $after, 500 );
+				$fetched = count( $rows );
+				foreach ( $rows as $row ) {
+					fwrite( $out, Csv::line( Csv::row( $row ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- CSV download to php://output.
+					$after = (int) $row['id'];
+				}
+			} while ( 500 === $fetched );
+			fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- CSV download to php://output.
+		}
 		exit;
 	}
 
