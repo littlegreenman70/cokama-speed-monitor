@@ -8,7 +8,7 @@ Stable tag: 1.2.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Track your site's speed over time with scheduled tests, history, drop alerts and plain-English fixes. Uses Google PageSpeed Insights.
+Track site speed over time with PageSpeed Insights: schedules, history, drop alerts and plain-English fixes.
 
 == Description ==
 
