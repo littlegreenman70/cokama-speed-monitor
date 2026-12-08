@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T12:34:21+00:00\n"
+"POT-Creation-Date: 2026-12-08T12:52:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cokama-speed-monitor\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: cokama-speed-monitor.php
-msgid "Track your site's speed over time using Google PageSpeed Insights: scheduled tests, history, drop alerts, and plain-English fixes. Real-visitor and lab numbers are clearly labelled."
+msgid "Track site speed over time with PageSpeed Insights: schedules, history, drop alerts and plain-English fixes."
 msgstr ""
 
 #. Author of the plugin

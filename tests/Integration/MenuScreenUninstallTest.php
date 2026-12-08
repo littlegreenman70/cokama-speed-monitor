@@ -33,12 +33,13 @@ final class MenuScreenUninstallTest extends IntegrationTestCase {
 	 */
 	private function render_tab( $tab ) {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
-		$_GET['tab'] = $tab;
-		$screens     = new Screens( Plugin::instance()->core() );
+		$_GET['tab']      = $tab;
+		$_GET['_wpnonce'] = wp_create_nonce( 'cokama_sm_tab' );
+		$screens          = new Screens( Plugin::instance()->core() );
 		ob_start();
 		$screens->render();
 		$html = (string) ob_get_clean();
-		unset( $_GET['tab'] );
+		unset( $_GET['tab'], $_GET['_wpnonce'] );
 		return $html;
 	}
 
