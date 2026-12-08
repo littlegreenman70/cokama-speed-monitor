@@ -1,0 +1,1110 @@
+# Copyright (C) 2026 iWorks Ireland
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cokama Speed Monitor 1.2.21\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-speed-monitor\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-08T12:52:26+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: cokama-speed-monitor\n"
+
+#. Plugin Name of the plugin
+#: cokama-speed-monitor.php
+msgid "Cokama Speed Monitor"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: cokama-speed-monitor.php
+msgid "https://cokama.com/tools/speed-monitor/"
+msgstr ""
+
+#. Description of the plugin
+#: cokama-speed-monitor.php
+msgid "Track site speed over time with PageSpeed Insights: schedules, history, drop alerts and plain-English fixes."
+msgstr ""
+
+#. Author of the plugin
+#: cokama-speed-monitor.php
+msgid "iWorks Ireland"
+msgstr ""
+
+#. Author URI of the plugin
+#: cokama-speed-monitor.php
+msgid "https://cokama.com/"
+msgstr ""
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: cokama-speed-monitor.php:47
+#, php-format
+msgid "Cokama Speed Monitor requires PHP %1$s or higher. This site is running PHP %2$s."
+msgstr ""
+
+#. translators: 1: required WordPress version, 2: current WordPress version
+#: cokama-speed-monitor.php:60
+#, php-format
+msgid "Cokama Speed Monitor requires WordPress %1$s or higher. This site is running WordPress %2$s."
+msgstr ""
+
+#: cokama-speed-monitor.php:71
+msgid "Cokama Speed Monitor is missing its vendor-prefixed library. Run composer install, or install the release zip from wordpress.org."
+msgstr ""
+
+#: cokama-speed-monitor.php:104
+msgid "Cokama Speed Monitor could not load its shared tools library."
+msgstr ""
+
+#: src/Admin/Actions.php:44
+#: src/Admin/Actions.php:150
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: src/Admin/Actions.php:72
+msgid "That API key does not look right, so it was not saved. Google API keys are about 39 letters, numbers, dashes and underscores."
+msgstr ""
+
+#: src/Admin/Actions.php:82
+msgid "Settings saved."
+msgstr ""
+
+#. translators: 1: max number of pages, 2: list of rejected addresses
+#: src/Admin/Actions.php:87
+#, php-format
+msgid "Some addresses were not added. Only pages on this site can be monitored (up to %1$d): %2$s"
+msgstr ""
+
+#: src/Admin/Actions.php:137
+msgid "Test history deleted."
+msgstr ""
+
+#: src/Admin/Actions.php:158
+msgid "That page is not in your monitored list."
+msgstr ""
+
+#: src/Admin/Screens.php:48
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: src/Admin/Screens.php:52
+msgid "Overview"
+msgstr ""
+
+#: src/Admin/Screens.php:53
+msgid "History"
+msgstr ""
+
+#: src/Admin/Screens.php:54
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Screens.php:91
+#: src/Admin/Screens.php:535
+msgid "Desktop"
+msgstr ""
+
+#: src/Admin/Screens.php:91
+#: src/Admin/Screens.php:534
+msgid "Mobile"
+msgstr ""
+
+#. translators: %s: human time difference, e.g. "3 hours"
+#: src/Admin/Screens.php:106
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: src/Admin/Screens.php:150
+msgid "out of 100"
+msgstr ""
+
+#: src/Admin/Screens.php:163
+msgid "Tests run on Google's servers using PageSpeed Insights. Only the page address is sent to Google; nothing else leaves your site."
+msgstr ""
+
+#: src/Admin/Screens.php:167
+msgid "Add a Google API key before you test."
+msgstr ""
+
+#: src/Admin/Screens.php:168
+msgid "Without one, Google usually refuses the tests and they fail."
+msgstr ""
+
+#: src/Admin/Screens.php:169
+msgid "Add API key (step-by-step)"
+msgstr ""
+
+#: src/Admin/Screens.php:176
+msgid "Run your first speed test"
+msgstr ""
+
+#. translators: %d: number of tests
+#: src/Admin/Screens.php:180
+#, php-format
+msgid "This runs %d test. Each one takes 15 to 60 seconds."
+msgid_plural "This runs %d tests. Each one takes 15 to 60 seconds."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Screens.php:185
+#: src/Admin/Screens.php:193
+msgid "Test now"
+msgstr ""
+
+#: src/Admin/Screens.php:195
+msgid "Change"
+msgstr ""
+
+#: src/Admin/Screens.php:215
+msgid "Scheduled tests are off."
+msgstr ""
+
+#. translators: %d: number of tests left
+#: src/Admin/Screens.php:221
+#, php-format
+msgid "Scheduled run in progress: %d test left."
+msgid_plural "Scheduled run in progress: %d tests left."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Screens.php:225
+msgid "Tests run daily."
+msgstr ""
+
+#: src/Admin/Screens.php:225
+msgid "Tests run weekly."
+msgstr ""
+
+#. translators: %s: date and time of next run
+#: src/Admin/Screens.php:230
+#, php-format
+msgid "Next run: %s."
+msgstr ""
+
+#: src/Admin/Screens.php:253
+#: src/Admin/Screens.php:641
+msgid "(opens in a new tab)"
+msgstr ""
+
+#. translators: %s: device name
+#: src/Admin/Screens.php:276
+#, php-format
+msgid "Top fixes (from the %s test)"
+msgstr ""
+
+#: src/Admin/Screens.php:300
+msgid "Some of these usually need changes to the theme or plugins."
+msgstr ""
+
+#: src/Admin/Screens.php:301
+msgid "iWorks Ireland can fix them for you →"
+msgstr ""
+
+#. translators: %s: time, e.g. "1.2 s"
+#: src/Admin/Screens.php:321
+#, php-format
+msgid "Google estimates fixing this could save about %s."
+msgstr ""
+
+#. translators: %s: size, e.g. "340 KB"
+#: src/Admin/Screens.php:324
+#, php-format
+msgid "Google estimates fixing this could save about %s of downloads."
+msgstr ""
+
+#: src/Admin/Screens.php:330
+msgid "Usually fixed in caching or hosting settings."
+msgstr ""
+
+#: src/Admin/Screens.php:333
+msgid "Usually fixed in your content or media library."
+msgstr ""
+
+#: src/Admin/Screens.php:336
+msgid "Usually fixed in the theme or plugins."
+msgstr ""
+
+#. translators: 1: time ago, 2: error message
+#: src/Admin/Screens.php:360
+#, php-format
+msgid "Last test failed (%1$s): %2$s"
+msgstr ""
+
+#: src/Admin/Screens.php:368
+msgid "Not tested yet."
+msgstr ""
+
+#: src/Admin/Screens.php:383
+msgid "Performance score (lab)"
+msgstr ""
+
+#: src/Admin/Screens.php:387
+msgid "No change since the previous test"
+msgstr ""
+
+#. translators: %d: points
+#: src/Admin/Screens.php:391
+#, php-format
+msgid "Up %d since the previous test"
+msgstr ""
+
+#. translators: %d: points
+#: src/Admin/Screens.php:395
+#, php-format
+msgid "Down %d since the previous test"
+msgstr ""
+
+#. translators: %s: time ago
+#: src/Admin/Screens.php:403
+#, php-format
+msgid "Tested %s"
+msgstr ""
+
+#. translators: 1: number of tests, 2: lowest score, 3: highest score, 4: latest score
+#: src/Admin/Screens.php:411
+#, php-format
+msgid "Score trend over the last %1$d tests: lowest %2$d, highest %3$d, latest %4$d."
+msgstr ""
+
+#: src/Admin/Screens.php:424
+msgid "desktop visitors"
+msgstr ""
+
+#: src/Admin/Screens.php:424
+msgid "phone visitors"
+msgstr ""
+
+#: src/Admin/Screens.php:426
+msgid "Real visitors"
+msgstr ""
+
+#: src/Admin/Screens.php:426
+msgid "Field data"
+msgstr ""
+
+#. translators: %s: "phone visitors" or "desktop visitors"
+#: src/Admin/Screens.php:431
+#, php-format
+msgid "Not enough real-visitor data yet. Google only reports this when enough Chrome users (%s) visit the site; until then, use the lab test below."
+msgstr ""
+
+#. translators: %s: "phone visitors" or "desktop visitors"
+#: src/Admin/Screens.php:438
+#, php-format
+msgid "This page, %s, last 28 days (Chrome UX Report, 75th percentile)."
+msgstr ""
+
+#. translators: %s: "phone visitors" or "desktop visitors"
+#: src/Admin/Screens.php:440
+#, php-format
+msgid "Whole site (not enough data for this page alone), %s, last 28 days (Chrome UX Report, 75th percentile)."
+msgstr ""
+
+#: src/Admin/Screens.php:455
+msgid "Lab test"
+msgstr ""
+
+#: src/Admin/Screens.php:455
+msgid "Simulated"
+msgstr ""
+
+#: src/Admin/Screens.php:458
+msgid "One simulated visit on a desktop connection, from this test. Useful for spotting changes; can vary a few points between runs."
+msgstr ""
+
+#: src/Admin/Screens.php:459
+msgid "One simulated visit on a mid-range phone with a slow mobile connection, from this test. Useful for spotting changes; can vary a few points between runs."
+msgstr ""
+
+#: src/Admin/Screens.php:525
+#: src/Admin/Screens.php:544
+msgid "Page"
+msgstr ""
+
+#: src/Admin/Screens.php:526
+msgid "All pages"
+msgstr ""
+
+#: src/Admin/Screens.php:531
+#: src/Admin/Screens.php:545
+msgid "Device"
+msgstr ""
+
+#: src/Admin/Screens.php:533
+msgid "All devices"
+msgstr ""
+
+#: src/Admin/Screens.php:537
+msgid "Filter"
+msgstr ""
+
+#: src/Admin/Screens.php:543
+msgid "Tested"
+msgstr ""
+
+#: src/Admin/Screens.php:546
+msgid "Score"
+msgstr ""
+
+#: src/Admin/Screens.php:547
+msgid "LCP (lab)"
+msgstr ""
+
+#: src/Admin/Screens.php:548
+msgid "TBT (lab)"
+msgstr ""
+
+#: src/Admin/Screens.php:549
+msgid "CLS (lab)"
+msgstr ""
+
+#: src/Admin/Screens.php:550
+msgid "LCP (real visitors)"
+msgstr ""
+
+#: src/Admin/Screens.php:551
+msgid "INP (real visitors)"
+msgstr ""
+
+#: src/Admin/Screens.php:552
+msgid "CLS (real visitors)"
+msgstr ""
+
+#: src/Admin/Screens.php:553
+msgid "Run by"
+msgstr ""
+
+#: src/Admin/Screens.php:561
+msgid "No tests yet."
+msgstr ""
+
+#: src/Admin/Screens.php:569
+msgid "Failed"
+msgstr ""
+
+#: src/Admin/Screens.php:586
+#: src/Admin/Screens.php:725
+msgid "Schedule"
+msgstr ""
+
+#: src/Admin/Screens.php:586
+msgid "Manual"
+msgstr ""
+
+#: src/Admin/Screens.php:599
+msgid "‹ Newer"
+msgstr ""
+
+#: src/Admin/Screens.php:600
+msgid "Older ›"
+msgstr ""
+
+#: src/Admin/Screens.php:613
+msgid "Download CSV"
+msgstr ""
+
+#: src/Admin/Screens.php:618
+msgid "Delete all history"
+msgstr ""
+
+#. translators: 1: number of stored tests, 2: number of days kept
+#: src/Admin/Screens.php:624
+#, php-format
+msgid "%1$d test stored. Tests older than %2$d days are removed automatically."
+msgid_plural "%1$d tests stored. Tests older than %2$d days are removed automatically."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Screens.php:655
+msgid "How to get a Google API key, step by step"
+msgstr ""
+
+#. translators: %s: link to the Google Cloud console
+#: src/Admin/Screens.php:661
+#, php-format
+msgid "Open the %s and sign in with your Google account."
+msgstr ""
+
+#: src/Admin/Screens.php:662
+msgid "Google Cloud console"
+msgstr ""
+
+#: src/Admin/Screens.php:666
+msgid "Choose a project in the project picker at the top of the page, or create a new one from the same picker."
+msgstr ""
+
+#: src/Admin/Screens.php:668
+msgid "Turn on the API: go to APIs & Services, then Library. Search for \"PageSpeed Insights API\", open it and click Enable."
+msgstr ""
+
+#. translators: %s: link to the Credentials page
+#: src/Admin/Screens.php:673
+#, php-format
+msgid "Create the key: go to APIs & Services, then %s. Click Create credentials and choose API key. Google shows the new key; copy it. (You can see it again later with Show key on the same page.)"
+msgstr ""
+
+#: src/Admin/Screens.php:674
+msgid "Credentials"
+msgstr ""
+
+#: src/Admin/Screens.php:678
+msgid "Recommended: limit the key to this one API. On the Credentials page, click the key's name. In the API restrictions section choose Restrict key, select PageSpeed Insights API and save."
+msgstr ""
+
+#: src/Admin/Screens.php:680
+msgid "Do not add a website (HTTP referrer) restriction to the key. Speed Monitor calls Google from your web server, not from a browser, so no website address is sent and Google will refuse the request. Only add an IP address restriction if you know your server's outgoing IP address."
+msgstr ""
+
+#: src/Admin/Screens.php:682
+msgid "Paste the key into the API key box below, click Save settings, then click Test now on the Overview tab. If a test still fails, the message under that page shows the reason Google gave."
+msgstr ""
+
+#: src/Admin/Screens.php:685
+msgid "Is it free?"
+msgstr ""
+
+#: src/Admin/Screens.php:685
+msgid "Google's PageSpeed Insights documentation lists no price for this API. Speed Monitor uses very little of it: a scheduled run tests at most 10 pages on mobile and desktop (20 tests), no more than once a day, plus any tests you start yourself."
+msgstr ""
+
+#: src/Admin/Screens.php:703
+msgid "Pages to monitor"
+msgstr ""
+
+#: src/Admin/Screens.php:706
+msgid "Pages"
+msgstr ""
+
+#. translators: %d: max number of pages
+#: src/Admin/Screens.php:711
+#, php-format
+msgid "One address per line, up to %d. Only pages on this site. You can also write a path such as /contact/, or this site's www / non-www twin. Saved addresses always use your Site Address host. Pick your most important pages: home, a popular post, a product or contact page."
+msgstr ""
+
+#: src/Admin/Screens.php:717
+msgid "Devices"
+msgstr ""
+
+#: src/Admin/Screens.php:721
+msgid "Google ranks pages on their mobile speed, so keep Mobile on."
+msgstr ""
+
+#: src/Admin/Screens.php:727
+msgid "Scheduled tests"
+msgstr ""
+
+#: src/Admin/Screens.php:728
+msgid "Test my pages automatically"
+msgstr ""
+
+#: src/Admin/Screens.php:729
+msgid "Runs one test at a time in the background (one page every 30 seconds or so), starting around 3am site time. Uses WordPress cron, which needs some site traffic or a real server cron job to run on time."
+msgstr ""
+
+#: src/Admin/Screens.php:731
+msgid "How often"
+msgstr ""
+
+#: src/Admin/Screens.php:733
+msgid "Daily"
+msgstr ""
+
+#: src/Admin/Screens.php:734
+msgid "Weekly"
+msgstr ""
+
+#: src/Admin/Screens.php:736
+msgid "Keep history for"
+msgstr ""
+
+#: src/Admin/Screens.php:737
+msgid "days"
+msgstr ""
+
+#: src/Admin/Screens.php:741
+msgid "Alerts"
+msgstr ""
+
+#: src/Admin/Screens.php:743
+msgid "Email alerts"
+msgstr ""
+
+#: src/Admin/Screens.php:744
+msgid "Email me when a scheduled test shows a speed drop"
+msgstr ""
+
+#: src/Admin/Screens.php:745
+msgid "One email per run at most, listing every page that dropped."
+msgstr ""
+
+#: src/Admin/Screens.php:747
+msgid "Send alerts to"
+msgstr ""
+
+#: src/Admin/Screens.php:750
+msgid "Alert when the score drops by"
+msgstr ""
+
+#: src/Admin/Screens.php:751
+msgid "points or more since the previous test"
+msgstr ""
+
+#: src/Admin/Screens.php:752
+msgid "Lab scores naturally move a few points between runs, so 10 is a sensible minimum."
+msgstr ""
+
+#: src/Admin/Screens.php:754
+msgid "Or falls below"
+msgstr ""
+
+#: src/Admin/Screens.php:756
+msgid "You are told once when a page crosses below this score, not on every run. Set 0 to turn this off."
+msgstr ""
+
+#: src/Admin/Screens.php:760
+msgid "Google API key (required)"
+msgstr ""
+
+#: src/Admin/Screens.php:761
+msgid "Speed Monitor needs your own Google API key. Without one, Google usually refuses the tests, so in practice nothing gets measured. The steps below show how to create one."
+msgstr ""
+
+#: src/Admin/Screens.php:764
+msgid "API key"
+msgstr ""
+
+#. translators: %s: masked key
+#: src/Admin/Screens.php:769
+#, php-format
+msgid "Set in wp-config.php (COKAMA_SM_PSI_API_KEY): %s"
+msgstr ""
+
+#: src/Admin/Screens.php:776
+msgid "Remove the saved key"
+msgstr ""
+
+#: src/Admin/Screens.php:779
+msgid "A key is saved. Leave blank to keep it."
+msgstr ""
+
+#: src/Admin/Screens.php:780
+msgid "Paste your key, then click Save settings. Developers can define COKAMA_SM_PSI_API_KEY in wp-config.php instead."
+msgstr ""
+
+#: src/Admin/Screens.php:786
+msgid "Privacy: tests call Google PageSpeed Insights directly from your server. Only the page address (and your API key, if set) is sent to Google. No data goes to iWorks Ireland or anyone else."
+msgstr ""
+
+#: src/Admin/Screens.php:788
+msgid "Save settings"
+msgstr ""
+
+#. translators: %s: site name
+#: src/Alerts.php:65
+#, php-format
+msgid "Speed Monitor found a speed drop on %s:"
+msgstr ""
+
+#: src/Alerts.php:70
+#: src/Plugin.php:185
+msgid "desktop"
+msgstr ""
+
+#: src/Alerts.php:70
+#: src/Plugin.php:184
+msgid "mobile"
+msgstr ""
+
+#. translators: 1: page URL, 2: device, 3: old score, 4: new score
+#: src/Alerts.php:74
+#, php-format
+msgid "- %1$s (%2$s): score dropped from %3$d to %4$d"
+msgstr ""
+
+#. translators: 1: page URL, 2: device, 3: old score, 4: new score, 5: threshold
+#: src/Alerts.php:83
+#, php-format
+msgid "- %1$s (%2$s): score dropped from %3$d to %4$d, below your alert level of %5$d"
+msgstr ""
+
+#. translators: 1: page URL, 2: device, 3: score, 4: threshold
+#: src/Alerts.php:93
+#, php-format
+msgid "- %1$s (%2$s): score is %3$d, below your alert level of %4$d"
+msgstr ""
+
+#: src/Alerts.php:102
+msgid "Lab scores can move a few points between runs. A drop that shows up on the next test too is worth a look, especially after installing or updating a plugin or theme."
+msgstr ""
+
+#: src/Alerts.php:104
+msgid "See the details and suggested fixes:"
+msgstr ""
+
+#: src/Alerts.php:107
+msgid "Need help fixing it? iWorks builds and speeds up WordPress sites: https://cokama.com/contact-us"
+msgstr ""
+
+#. translators: 1: site name, 2: number of pages
+#: src/Alerts.php:128
+#, php-format
+msgid "[%1$s] Speed drop on %2$d page"
+msgid_plural "[%1$s] Speed drop on %2$d pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Plugin.php:79
+#: src/Plugin.php:94
+#: src/Plugin.php:95
+msgid "Speed Monitor"
+msgstr ""
+
+#: src/Plugin.php:84
+msgid "Scheduled speed tests with history, drop alerts and plain-English fixes, using Google PageSpeed Insights."
+msgstr ""
+
+#: src/Plugin.php:86
+msgid "Tracks your speed over time. Real-visitor and lab numbers are always labelled."
+msgstr ""
+
+#: src/Plugin.php:88
+msgid "Want a faster site without the work? iWorks Ireland can make these fixes and keep it fast →"
+msgstr ""
+
+#: src/Plugin.php:132
+msgid "Open"
+msgstr ""
+
+#. translators: 1: current test number, 2: total tests, 3: page path, 4: device
+#: src/Plugin.php:181
+#, php-format
+msgid "Testing %1$d of %2$d: %3$s (%4$s). Each test takes 15–60 seconds…"
+msgstr ""
+
+#. translators: %s: time since the current test started, as minutes:seconds, e.g. 0:12
+#: src/Plugin.php:183
+#, php-format
+msgid "Waiting for Google… %s"
+msgstr ""
+
+#. translators: %d: number of failed tests
+#: src/Plugin.php:187
+#, php-format
+msgid "Finished with %d failed test. Reloading…"
+msgstr ""
+
+#. translators: %d: number of failed tests
+#: src/Plugin.php:189
+#, php-format
+msgid "Finished with %d failed tests. Reloading…"
+msgstr ""
+
+#: src/Plugin.php:190
+msgid "All tests finished. Reloading…"
+msgstr ""
+
+#: src/Plugin.php:191
+msgid "Test failed:"
+msgstr ""
+
+#: src/Plugin.php:192
+msgid "The request failed. Your server may have timed out; try again, or rely on scheduled tests."
+msgstr ""
+
+#: src/Plugin.php:193
+msgid "Delete all stored test history? This cannot be undone."
+msgstr ""
+
+#: src/Psi/Advice.php:85
+msgid "Files are holding up the first paint"
+msgstr ""
+
+#: src/Psi/Advice.php:86
+msgid "The browser has to download some CSS and JavaScript files before it can show anything, so visitors stare at a blank screen."
+msgstr ""
+
+#: src/Psi/Advice.php:87
+msgid "Defer or delay non-essential scripts, inline the small amount of CSS needed for the top of the page, and remove plugins that load files on every page. A good caching or optimisation plugin can do much of this."
+msgstr ""
+
+#: src/Psi/Advice.php:91
+msgid "Too much JavaScript the page does not use"
+msgstr ""
+
+#: src/Psi/Advice.php:92
+msgid "Every script has to be downloaded and processed, even if the page never uses it. This slows loading and makes the page feel sluggish, especially on phones."
+msgstr ""
+
+#: src/Psi/Advice.php:93
+msgid "Find which plugins or theme features add the scripts and only load them on pages that need them. Remove plugins you no longer use, and avoid sliders, page builders or widgets that load large libraries everywhere."
+msgstr ""
+
+#: src/Psi/Advice.php:97
+msgid "Too much CSS the page does not use"
+msgstr ""
+
+#: src/Psi/Advice.php:98
+msgid "Large stylesheets from themes and plugins delay the first paint, even though most of the rules are for other pages."
+msgstr ""
+
+#: src/Psi/Advice.php:99
+msgid "Use an optimisation plugin that removes unused CSS per page, or stop plugins loading their styles on pages where they are not used."
+msgstr ""
+
+#: src/Psi/Advice.php:103
+msgid "CSS or JavaScript files are not minified"
+msgstr ""
+
+#: src/Psi/Advice.php:104
+msgid "Unminified files contain spaces and comments that make them bigger than they need to be."
+msgstr ""
+
+#: src/Psi/Advice.php:105
+msgid "Turn on minification in your caching or optimisation plugin."
+msgstr ""
+
+#: src/Psi/Advice.php:109
+msgid "Images are bigger than they need to be"
+msgstr ""
+
+#: src/Psi/Advice.php:110
+msgid "Large images are the most common reason pages are slow. Visitors download far more data than the screen can show."
+msgstr ""
+
+#: src/Psi/Advice.php:111
+msgid "Resize images before uploading, serve WebP or AVIF, and make sure your theme uses WordPress's responsive image sizes. An image optimisation plugin can convert existing images."
+msgstr ""
+
+#: src/Psi/Advice.php:115
+msgid "Images below the fold load straight away"
+msgstr ""
+
+#: src/Psi/Advice.php:116
+msgid "Images nobody can see yet compete with the content at the top of the page."
+msgstr ""
+
+#: src/Psi/Advice.php:117
+msgid "Make sure images further down the page use lazy loading (WordPress adds it automatically unless a theme or plugin removes it)."
+msgstr ""
+
+#: src/Psi/Advice.php:121
+msgid "Your server is slow to respond"
+msgstr ""
+
+#: src/Psi/Advice.php:122
+msgid "Nothing can start until the server sends the first byte of the page. A slow response delays everything else."
+msgstr ""
+
+#: src/Psi/Advice.php:123
+msgid "Turn on page caching, use a recent PHP version, and check for slow plugins. If it is still slow, your hosting plan may be too small or overloaded."
+msgstr ""
+
+#: src/Psi/Advice.php:127
+msgid "The page redirects before loading"
+msgstr ""
+
+#: src/Psi/Advice.php:128
+msgid "Each redirect adds a full round trip before the page can start loading."
+msgstr ""
+
+#: src/Psi/Advice.php:129
+msgid "Link directly to the final address (for example https and with or without www, matching your WordPress Address setting)."
+msgstr ""
+
+#: src/Psi/Advice.php:133
+msgid "Text files are sent uncompressed"
+msgstr ""
+
+#: src/Psi/Advice.php:134
+msgid "HTML, CSS and JavaScript compress very well. Sending them uncompressed wastes bandwidth."
+msgstr ""
+
+#: src/Psi/Advice.php:135
+msgid "Ask your host to enable gzip or Brotli compression, or enable it in your caching plugin."
+msgstr ""
+
+#: src/Psi/Advice.php:139
+msgid "Browser caching is too short"
+msgstr ""
+
+#: src/Psi/Advice.php:140
+msgid "Returning visitors download the same files again instead of reusing the copy they already have."
+msgstr ""
+
+#: src/Psi/Advice.php:141
+msgid "Set long cache lifetimes for images, CSS, JavaScript and fonts, through your caching plugin or your host."
+msgstr ""
+
+#: src/Psi/Advice.php:145
+msgid "The main image or heading appears late"
+msgstr ""
+
+#: src/Psi/Advice.php:146
+msgid "Largest Contentful Paint is the moment visitors feel the page has loaded. It is one of Google's Core Web Vitals."
+msgstr ""
+
+#: src/Psi/Advice.php:147
+msgid "Do not lazy-load the main (hero) image, give it high priority, make it smaller, and avoid sliders or animations at the top of the page."
+msgstr ""
+
+#: src/Psi/Advice.php:151
+msgid "The page jumps around while loading"
+msgstr ""
+
+#: src/Psi/Advice.php:152
+msgid "Content that moves as it loads makes people tap the wrong thing. Layout shift is one of Google's Core Web Vitals."
+msgstr ""
+
+#: src/Psi/Advice.php:153
+msgid "Give images, videos, embeds and ads a fixed width and height, and avoid banners or cookie notices that push content down after it appears."
+msgstr ""
+
+#: src/Psi/Advice.php:157
+msgid "Text is hidden while web fonts load"
+msgstr ""
+
+#: src/Psi/Advice.php:158
+msgid "Visitors see blank space instead of text until custom fonts arrive."
+msgstr ""
+
+#: src/Psi/Advice.php:159
+msgid "Use font-display: swap, host fonts locally, and load fewer font weights."
+msgstr ""
+
+#: src/Psi/Advice.php:163
+msgid "Third-party scripts are slowing the page"
+msgstr ""
+
+#: src/Psi/Advice.php:164
+msgid "Chat widgets, trackers, embeds and ad scripts run on other companies' servers and can block your page."
+msgstr ""
+
+#: src/Psi/Advice.php:165
+msgid "Remove services you do not use, delay the rest until after the page loads, and replace heavy embeds (like videos) with a lightweight preview."
+msgstr ""
+
+#: src/Psi/Advice.php:169
+msgid "Scripts keep the browser busy"
+msgstr ""
+
+#: src/Psi/Advice.php:170
+msgid "While JavaScript runs, the page cannot respond to taps and clicks. Phones feel this the most."
+msgstr ""
+
+#: src/Psi/Advice.php:171
+msgid "Reduce the number of plugins that add front-end scripts and delay non-essential scripts until the visitor interacts."
+msgstr ""
+
+#: src/Psi/Advice.php:175
+msgid "The page has a very large amount of HTML"
+msgstr ""
+
+#: src/Psi/Advice.php:176
+msgid "Thousands of elements take longer to lay out and make every interaction slower. Page builders often cause this."
+msgstr ""
+
+#: src/Psi/Advice.php:177
+msgid "Simplify the page layout, remove hidden sections, and paginate long lists."
+msgstr ""
+
+#: src/Psi/Advice.php:181
+msgid "The page is very heavy"
+msgstr ""
+
+#: src/Psi/Advice.php:182
+msgid "The total download is large, which is slow and costly on mobile data."
+msgstr ""
+
+#: src/Psi/Advice.php:183
+msgid "Start with the biggest files: usually images, videos, and large scripts."
+msgstr ""
+
+#: src/Psi/Advice.php:187
+msgid "Files load one after another"
+msgstr ""
+
+#: src/Psi/Advice.php:188
+msgid "When one file has to load before the browser discovers the next, the delays add up."
+msgstr ""
+
+#: src/Psi/Advice.php:189
+msgid "Preload key files (such as the main font or hero image), preconnect to important third-party domains, and reduce nested CSS imports."
+msgstr ""
+
+#: src/Psi/Advice.php:193
+msgid "The page is not set up for mobile screens"
+msgstr ""
+
+#: src/Psi/Advice.php:194
+msgid "Without a proper viewport tag, phones add a delay to taps and show a zoomed-out page."
+msgstr ""
+
+#: src/Psi/Advice.php:195
+msgid "Make sure your theme outputs a viewport meta tag. Most modern themes do."
+msgstr ""
+
+#: src/Psi/Advice.php:227
+msgid "Performance issue"
+msgstr ""
+
+#. translators: %s: error message from the HTTP library
+#: src/Psi/Client.php:64
+#, php-format
+msgid "Could not reach Google PageSpeed Insights: %s"
+msgstr ""
+
+#: src/Psi/Client.php:107
+msgid "Google's daily limit for your API key was reached. Tests will continue tomorrow."
+msgstr ""
+
+#: src/Psi/Client.php:108
+msgid "Google is limiting tests without an API key. Speed Monitor needs your own key: go to Settings, where the steps to get one are listed."
+msgstr ""
+
+#: src/Psi/Client.php:113
+msgid "The PageSpeed Insights API is not turned on in the Google Cloud project your key belongs to. In the Google Cloud console, open that project, go to APIs & Services > Library, search for PageSpeed Insights API and click Enable."
+msgstr ""
+
+#: src/Psi/Client.php:115
+msgid "Your API key is restricted to other APIs. In the Google Cloud console, open APIs & Services > Credentials, click the key, and add PageSpeed Insights API under API restrictions."
+msgstr ""
+
+#: src/Psi/Client.php:117
+msgid "Your API key has a website (HTTP referrer) restriction. Tests are sent from your server, not a browser, so Google refuses them. In APIs & Services > Credentials, remove the website restriction from the key."
+msgstr ""
+
+#: src/Psi/Client.php:119
+msgid "Your API key has an IP address restriction that does not include this server. In APIs & Services > Credentials, add this server's outgoing IP address to the key or remove the IP restriction."
+msgstr ""
+
+#: src/Psi/Client.php:121
+msgid "Google says the API key is not valid. Copy it again from APIs & Services > Credentials (Show key) and paste it in Settings."
+msgstr ""
+
+#: src/Psi/Client.php:124
+msgid "Google rejected the API key. Check it in Settings and make sure the PageSpeed Insights API is enabled for it."
+msgstr ""
+
+#: src/Psi/Client.php:127
+msgid "Google refused the request."
+msgstr ""
+
+#. translators: %s: Google's own error message
+#: src/Psi/Client.php:130
+#, php-format
+msgid "Google said: %s"
+msgstr ""
+
+#: src/Psi/Client.php:136
+msgid "Google could not load the page. It must be publicly reachable on the internet (local, staging and password-protected sites cannot be tested)."
+msgstr ""
+
+#. translators: 1: HTTP status code, 2: Google's error message
+#: src/Psi/Client.php:141
+#, php-format
+msgid "Google PageSpeed Insights returned an error (%1$d): %2$s"
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: src/Psi/Client.php:144
+#, php-format
+msgid "Google PageSpeed Insights returned an unexpected response (HTTP %d). Try again later."
+msgstr ""
+
+#: src/Runner.php:59
+msgid "Google PageSpeed Insights returned no result."
+msgstr ""
+
+#: src/Runner.php:64
+msgid "Lighthouse could not score this page."
+msgstr ""
+
+#. translators: %s: Lighthouse error message
+#: src/Runner.php:70
+#, php-format
+msgid "Google could not test the page: %s"
+msgstr ""
+
+#: src/Support/Metrics.php:39
+msgid "Largest Contentful Paint"
+msgstr ""
+
+#: src/Support/Metrics.php:40
+msgid "Interaction to Next Paint"
+msgstr ""
+
+#: src/Support/Metrics.php:41
+msgid "Cumulative Layout Shift"
+msgstr ""
+
+#: src/Support/Metrics.php:42
+msgid "First Contentful Paint"
+msgstr ""
+
+#: src/Support/Metrics.php:43
+msgid "Time to First Byte"
+msgstr ""
+
+#: src/Support/Metrics.php:44
+msgid "Total Blocking Time"
+msgstr ""
+
+#: src/Support/Metrics.php:45
+msgid "Speed Index"
+msgstr ""
+
+#: src/Support/Metrics.php:56
+msgid "How long until the main content (usually the biggest image or heading) appears."
+msgstr ""
+
+#: src/Support/Metrics.php:57
+msgid "How quickly the page reacts when someone taps or clicks."
+msgstr ""
+
+#: src/Support/Metrics.php:58
+msgid "How much the page jumps around while loading. Lower is better."
+msgstr ""
+
+#: src/Support/Metrics.php:59
+msgid "How long until anything at all appears on screen."
+msgstr ""
+
+#: src/Support/Metrics.php:60
+msgid "How long your server takes to start sending the page."
+msgstr ""
+
+#: src/Support/Metrics.php:61
+msgid "How long scripts keep the page too busy to respond while it loads."
+msgstr ""
+
+#: src/Support/Metrics.php:62
+msgid "How quickly the visible part of the page fills in."
+msgstr ""
+
+#: src/Support/Metrics.php:97
+msgid "Good"
+msgstr ""
+
+#: src/Support/Metrics.php:99
+msgid "Needs improvement"
+msgstr ""
+
+#: src/Support/Metrics.php:101
+msgid "Poor"
+msgstr ""
+
+#. translators: %s: number of seconds, e.g. 2.4
+#: src/Support/Metrics.php:145
+#, php-format
+msgid "%s s"
+msgstr ""
+
+#. translators: %s: number of milliseconds
+#: src/Support/Metrics.php:148
+#, php-format
+msgid "%s ms"
+msgstr ""
