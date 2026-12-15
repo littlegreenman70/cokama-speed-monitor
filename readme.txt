@@ -122,4 +122,4 @@ Yes. Translations can be improved on translate.wordpress.org.
 * Use singular/plural forms for the finished-with-failures message.
 * First release.
 
-More free plugins and help from iWorks Ireland: https://cokama.com/tools/
+More free plugins and help from iWorks Ireland: https://cokama.com/plugins/

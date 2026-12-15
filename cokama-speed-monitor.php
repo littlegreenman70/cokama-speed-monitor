@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Cokama Speed Monitor
- * Plugin URI:        https://cokama.com/tools/speed-monitor/
+ * Plugin URI:        https://cokama.com/plugins/speed-monitor/
  * Description:       Track site speed over time with PageSpeed Insights: schedules, history, drop alerts and plain-English fixes.
  * Version:           1.2.22
  * Requires at least: 6.5
