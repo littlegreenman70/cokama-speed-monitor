@@ -157,7 +157,7 @@ final class Plugin {
 			COKAMA_SM_VERSION,
 			true
 		);
-		wp_set_script_translations( 'cokama-sm-admin', 'cokama-speed-monitor' );
+		wp_set_script_translations( 'cokama-sm-admin', 'cokama-speed-monitor', COKAMA_SM_PATH . 'languages' );
 
 		$tests = array();
 		foreach ( (array) Settings::value( 'urls' ) as $url ) {

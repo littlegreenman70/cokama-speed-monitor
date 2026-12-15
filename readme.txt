@@ -89,6 +89,10 @@ No. Only pages on your own site can be added.
 
 Everything it created: the history table, its settings, your saved API key, and its scheduled events.
 
+= Can I help translate it? =
+
+Yes. Translations can be improved on translate.wordpress.org.
+
 == Screenshots ==
 
 1. Overview of each page and device (empty until a PageSpeed test has run).
@@ -99,6 +103,7 @@ Everything it created: the history table, its settings, your saved API key, and 
 == Changelog ==
 
 = 1.2.21 =
+* Translation ready, with German, French, Spanish, Italian and Dutch included.
 * Stricter input sanitising and safer database queries. Readme wording.
 * Renamed to Cokama Speed Monitor. Improved file path handling and output escaping.
 * Plugin links now point to cokama.com.

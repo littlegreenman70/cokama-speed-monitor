@@ -9,6 +9,10 @@
 		return;
 	}
 
+	function __(text, domain) {
+		return window.wp && window.wp.i18n ? window.wp.i18n.__(text, domain) : text;
+	}
+
 	function format(str, args) {
 		var i = 0;
 		return String(str).replace(/%(\d+)\$[sd]|%[sd]/g, function (m, n) {
@@ -93,7 +97,7 @@
 			if (el) {
 				var whole = Math.floor(secs);
 				var clock = Math.floor(whole / 60) + ':' + ('0' + (whole % 60)).slice(-2);
-				el.textContent = format(cfg.strings.elapsed || 'Waiting for Google… %s', [clock]);
+				el.textContent = format(cfg.strings.elapsed || __('Waiting for Google… %s', 'cokama-speed-monitor'), [clock]);
 			}
 		}
 		tick();
@@ -167,8 +171,8 @@
 					100,
 					failed
 						? plural(
-							cfg.strings.doneErrorsSingular || 'Finished with %d failed test. Reloading…',
-							cfg.strings.doneErrorsPlural || 'Finished with %d failed tests. Reloading…',
+							cfg.strings.doneErrorsSingular || __('Finished with %d failed test. Reloading…', 'cokama-speed-monitor'),
+							cfg.strings.doneErrorsPlural || __('Finished with %d failed tests. Reloading…', 'cokama-speed-monitor'),
 							failed
 						)
 						: cfg.strings.done
