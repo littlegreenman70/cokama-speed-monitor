@@ -4,7 +4,7 @@ Tags: pagespeed, core web vitals, performance, speed test, monitoring
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.21
+Stable tag: 1.2.22
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,9 @@ Yes. Translations can be improved on translate.wordpress.org.
 4. Settings continued, including the API key field.
 
 == Changelog ==
+
+= 1.2.22 =
+* Version 1.2.22.
 
 = 1.2.21 =
 * Translation ready, with German, French, Spanish, Italian and Dutch included.
