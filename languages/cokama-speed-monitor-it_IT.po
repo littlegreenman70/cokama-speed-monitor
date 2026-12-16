@@ -1,0 +1,1788 @@
+# Draft translation, needs a native speaker review
+# Copyright (C) 2026 iWorks Ireland
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cokama Speed Monitor 1.2.22\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-speed-monitor\n"
+"POT-Creation-Date: 2026-12-15T18:05:57+00:00\n"
+"PO-Revision-Date: 2026-12-15 18:00+0000\n"
+"Last-Translator: Cokama draft\n"
+"Language-Team: Italian\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: cokama-speed-monitor\n"
+"X-Generator: Cokama draft\n"
+
+#. Plugin Name of the plugin
+#: cokama-speed-monitor.php
+msgid "Cokama Speed Monitor"
+msgstr "Cokama Speed Monitor"
+
+#. Plugin URI of the plugin
+#: cokama-speed-monitor.php
+msgid "https://cokama.com/tools/speed-monitor/"
+msgstr "https://cokama.com/tools/speed-monitor/"
+
+#. Description of the plugin
+#: cokama-speed-monitor.php
+msgid ""
+"Track site speed over time with PageSpeed Insights: schedules, history, drop"
+" alerts and plain-English fixes."
+msgstr ""
+"Traccia la velocità del sito nel tempo con PageSpeed Insights: orari, "
+"storia, avvisi di caduta e correzioni in inglese."
+
+#. Author of the plugin
+#: cokama-speed-monitor.php
+msgid "iWorks Ireland"
+msgstr "iWorks Ireland"
+
+#. Author URI of the plugin
+#: cokama-speed-monitor.php
+msgid "https://cokama.com/"
+msgstr "https://cokama.com/"
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: cokama-speed-monitor.php:47
+#, php-format
+msgid ""
+"Cokama Speed Monitor requires PHP %1$s or higher. This site is running PHP "
+"%2$s."
+msgstr ""
+"Cokama Speed Monitor richiede PHP %1$s o superiore. Questo sito è in "
+"esecuzione PHP %2$s."
+
+#. translators: 1: required WordPress version, 2: current WordPress version
+#: cokama-speed-monitor.php:60
+#, php-format
+msgid ""
+"Cokama Speed Monitor requires WordPress %1$s or higher. This site is running"
+" WordPress %2$s."
+msgstr ""
+"Cokama Speed Monitor richiede WordPress %1$s o superiore. Questo sito è in "
+"esecuzione WordPress %2$s."
+
+#: cokama-speed-monitor.php:71
+msgid ""
+"Cokama Speed Monitor is missing its vendor-prefixed library. Run composer "
+"install, or install the release zip from wordpress.org."
+msgstr ""
+"Cokama Speed Monitor manca la sua libreria prefissata dal fornitore. "
+"Eseguire l'installazione del compositore, o installare la zip di rilascio da"
+" wordpress.org."
+
+#: cokama-speed-monitor.php:104
+msgid "Cokama Speed Monitor could not load its shared tools library."
+msgstr ""
+"Cokama Speed Monitor non poteva caricare la sua libreria di strumenti "
+"condivisi."
+
+#: src/Admin/Actions.php:44 src/Admin/Actions.php:150
+msgid "Sorry, you are not allowed to do that."
+msgstr "Scusa, non puoi farlo."
+
+#: src/Admin/Actions.php:72
+msgid ""
+"That API key does not look right, so it was not saved. Google API keys are "
+"about 39 letters, numbers, dashes and underscores."
+msgstr ""
+"Quella chiave API non sembra giusta, quindi non è stata salvata. Le chiavi "
+"Google API sono di circa 39 lettere, numeri, trattini e underscore."
+
+#: src/Admin/Actions.php:82
+msgid "Settings saved."
+msgstr "Impostazioni salvate."
+
+#. translators: 1: max number of pages, 2: list of rejected addresses
+#: src/Admin/Actions.php:87
+#, php-format
+msgid ""
+"Some addresses were not added. Only pages on this site can be monitored (up "
+"to %1$d): %2$s"
+msgstr ""
+"Alcuni indirizzi non sono stati aggiunti. Solo le pagine di questo sito "
+"possono essere monitorate (fino a %1$d): %2$s"
+
+#: src/Admin/Actions.php:137
+msgid "Test history deleted."
+msgstr "La cronologia dei test è cancellata."
+
+#: src/Admin/Actions.php:158
+msgid "That page is not in your monitored list."
+msgstr "Quella pagina non è nella tua lista monitorata."
+
+#: src/Admin/Screens.php:48
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:104
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Mi dispiace, non hai l'autorizzazione per accedere a questa pagina."
+
+#: src/Admin/Screens.php:52
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:52
+msgid "Overview"
+msgstr "Panoramica"
+
+#: src/Admin/Screens.php:53
+msgid "History"
+msgstr "Cronologia"
+
+#: src/Admin/Screens.php:54
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: src/Admin/Screens.php:91 src/Admin/Screens.php:535
+msgid "Desktop"
+msgstr "Desktop"
+
+#: src/Admin/Screens.php:91 src/Admin/Screens.php:534
+msgid "Mobile"
+msgstr "Mobile"
+
+#. translators: %s: human time difference, e.g. "3 hours"
+#: src/Admin/Screens.php:106
+#, php-format
+msgid "%s ago"
+msgstr "%s fa"
+
+#: src/Admin/Screens.php:150
+msgid "out of 100"
+msgstr "su 100"
+
+#: src/Admin/Screens.php:163
+msgid ""
+"Tests run on Google's servers using PageSpeed Insights. Only the page "
+"address is sent to Google; nothing else leaves your site."
+msgstr ""
+"I test vengono eseguiti sui server Google's utilizzando PageSpeed Insights. "
+"Solo l'indirizzo della pagina viene inviato a Google; nient'altro lascia il "
+"tuo sito."
+
+#: src/Admin/Screens.php:167
+msgid "Add a Google API key before you test."
+msgstr "Aggiungi una chiave Google API prima di testare."
+
+#: src/Admin/Screens.php:168
+msgid "Without one, Google usually refuses the tests and they fail."
+msgstr "Senza uno, Google di solito rifiuta i test e falliscono."
+
+#: src/Admin/Screens.php:169
+msgid "Add API key (step-by-step)"
+msgstr "Aggiungi il tasto API (step-by-step)"
+
+#: src/Admin/Screens.php:176
+msgid "Run your first speed test"
+msgstr "Eseguire il primo test di velocità"
+
+#. translators: %d: number of tests
+#: src/Admin/Screens.php:180
+#, php-format
+msgid "This runs %d test. Each one takes 15 to 60 seconds."
+msgid_plural "This runs %d tests. Each one takes 15 to 60 seconds."
+msgstr[0] "Questo esegue il test %d. Ognuno richiede 15 a 60 secondi."
+msgstr[1] "Questo esegue test %d. Ognuno richiede 15 a 60 secondi."
+
+#: src/Admin/Screens.php:185 src/Admin/Screens.php:193
+msgid "Test now"
+msgstr "Prova ora"
+
+#: src/Admin/Screens.php:195
+msgid "Change"
+msgstr "Cambiamento"
+
+#: src/Admin/Screens.php:215
+msgid "Scheduled tests are off."
+msgstr "I test programmati sono spenti."
+
+#. translators: %d: number of tests left
+#: src/Admin/Screens.php:221
+#, php-format
+msgid "Scheduled run in progress: %d test left."
+msgid_plural "Scheduled run in progress: %d tests left."
+msgstr[0] "Eseguita programmata in corso: test %d sinistro."
+msgstr[1] "Eseguita programmata in corso: i test %d sono rimasti."
+
+#: src/Admin/Screens.php:225
+msgid "Tests run daily."
+msgstr "I test funzionano ogni giorno."
+
+#: src/Admin/Screens.php:225
+msgid "Tests run weekly."
+msgstr "I test vengono eseguiti settimanalmente."
+
+#. translators: %s: date and time of next run
+#: src/Admin/Screens.php:230
+#, php-format
+msgid "Next run: %s."
+msgstr "Prossima corsa: %s."
+
+#: src/Admin/Screens.php:253 src/Admin/Screens.php:641
+msgid "(opens in a new tab)"
+msgstr "(apre in una nuova scheda)"
+
+#. translators: %s: device name
+#: src/Admin/Screens.php:276
+#, php-format
+msgid "Top fixes (from the %s test)"
+msgstr "Correzioni superiori (dalla prova %s)"
+
+#: src/Admin/Screens.php:300
+msgid "Some of these usually need changes to the theme or plugins."
+msgstr ""
+"Alcuni di questi di solito hanno bisogno di modifiche al tema o plugin."
+
+#: src/Admin/Screens.php:301
+msgid "iWorks Ireland can fix them for you →"
+msgstr "iWorks Ireland può risolverli per voi →"
+
+#. translators: %s: time, e.g. "1.2 s"
+#: src/Admin/Screens.php:321
+#, php-format
+msgid "Google estimates fixing this could save about %s."
+msgstr "Google stima che fissare questo potrebbe risparmiare circa %s."
+
+#. translators: %s: size, e.g. "340 KB"
+#: src/Admin/Screens.php:324
+#, php-format
+msgid "Google estimates fixing this could save about %s of downloads."
+msgstr ""
+"Google stima che il fissaggio di questo potrebbe salvare circa %s di "
+"download."
+
+#: src/Admin/Screens.php:330
+msgid "Usually fixed in caching or hosting settings."
+msgstr "Di solito fissato in cache o impostazioni di hosting."
+
+#: src/Admin/Screens.php:333
+msgid "Usually fixed in your content or media library."
+msgstr "Solitamente fissato nella tua libreria di contenuti o media."
+
+#: src/Admin/Screens.php:336
+msgid "Usually fixed in the theme or plugins."
+msgstr "Di solito fissato nel tema o plugin."
+
+#. translators: 1: time ago, 2: error message
+#: src/Admin/Screens.php:360
+#, php-format
+msgid "Last test failed (%1$s): %2$s"
+msgstr "Ultimo test fallito (%1$s): %2$s"
+
+#: src/Admin/Screens.php:368
+msgid "Not tested yet."
+msgstr "Non ancora testato."
+
+#: src/Admin/Screens.php:383
+msgid "Performance score (lab)"
+msgstr "Punteggio di prestazione (lab)"
+
+#: src/Admin/Screens.php:387
+msgid "No change since the previous test"
+msgstr "Nessun cambiamento dal test precedente"
+
+#. translators: %d: points
+#: src/Admin/Screens.php:391
+#, php-format
+msgid "Up %d since the previous test"
+msgstr "Fino a %d dal test precedente"
+
+#. translators: %d: points
+#: src/Admin/Screens.php:395
+#, php-format
+msgid "Down %d since the previous test"
+msgstr "Down %d dal test precedente"
+
+#. translators: %s: time ago
+#: src/Admin/Screens.php:403
+#, php-format
+msgid "Tested %s"
+msgstr "Testato %s"
+
+#. translators: 1: number of tests, 2: lowest score, 3: highest score, 4:
+#. latest score
+#: src/Admin/Screens.php:411
+#, php-format
+msgid ""
+"Score trend over the last %1$d tests: lowest %2$d, highest %3$d, latest "
+"%4$d."
+msgstr ""
+"Evoluzione dei punteggi rispetto agli ultimi test %1$d: %2$d più basso, %3$d"
+" più alto, %4$d più recente."
+
+#: src/Admin/Screens.php:424
+msgid "desktop visitors"
+msgstr "visitatori del desktop"
+
+#: src/Admin/Screens.php:424
+msgid "phone visitors"
+msgstr "telefono visitatori"
+
+#: src/Admin/Screens.php:426
+msgid "Real visitors"
+msgstr "Visitatori reali"
+
+#: src/Admin/Screens.php:426
+msgid "Field data"
+msgstr "Dati del campo"
+
+#. translators: %s: "phone visitors" or "desktop visitors"
+#: src/Admin/Screens.php:431
+#, php-format
+msgid ""
+"Not enough real-visitor data yet. Google only reports this when enough "
+"Chrome users (%s) visit the site; until then, use the lab test below."
+msgstr ""
+"Non bastano i dati del vero visitatore. Google segnala solo questo quando "
+"bastano gli utenti Chrome (%s) visitare il sito; fino ad allora, utilizzare "
+"il test di laboratorio qui sotto."
+
+#. translators: %s: "phone visitors" or "desktop visitors"
+#: src/Admin/Screens.php:438
+#, php-format
+msgid "This page, %s, last 28 days (Chrome UX Report, 75th percentile)."
+msgstr ""
+"Questa pagina, %s, ultimi 28 giorni (Chrome UX Report, 75th percentile)."
+
+#. translators: %s: "phone visitors" or "desktop visitors"
+#: src/Admin/Screens.php:440
+#, php-format
+msgid ""
+"Whole site (not enough data for this page alone), %s, last 28 days (Chrome "
+"UX Report, 75th percentile)."
+msgstr ""
+"Intero sito (non abbastanza dati per questa pagina da solo), %s, ultimi 28 "
+"giorni (Chrome UX Report, 75th percentile)."
+
+#: src/Admin/Screens.php:455
+msgid "Lab test"
+msgstr "Test di laboratorio"
+
+#: src/Admin/Screens.php:455
+msgid "Simulated"
+msgstr "Simulazione"
+
+#: src/Admin/Screens.php:458
+msgid ""
+"One simulated visit on a desktop connection, from this test. Useful for "
+"spotting changes; can vary a few points between runs."
+msgstr ""
+"Una visita simulata su una connessione desktop, da questo test. Utile per "
+"individuare i cambiamenti; può variare alcuni punti tra le piste."
+
+#: src/Admin/Screens.php:459
+msgid ""
+"One simulated visit on a mid-range phone with a slow mobile connection, from"
+" this test. Useful for spotting changes; can vary a few points between runs."
+msgstr ""
+"Una visita simulata su un telefono di fascia media con una connessione "
+"mobile lenta, da questo test. Utile per individuare i cambiamenti; può "
+"variare alcuni punti tra le piste."
+
+#: src/Admin/Screens.php:525 src/Admin/Screens.php:544
+msgid "Page"
+msgstr "Pagina"
+
+#: src/Admin/Screens.php:526
+msgid "All pages"
+msgstr "Tutte le pagine"
+
+#: src/Admin/Screens.php:531 src/Admin/Screens.php:545
+msgid "Device"
+msgstr "Dispositivo"
+
+#: src/Admin/Screens.php:533
+msgid "All devices"
+msgstr "Tutti i dispositivi"
+
+#: src/Admin/Screens.php:537
+msgid "Filter"
+msgstr "Filtro"
+
+#: src/Admin/Screens.php:543
+msgid "Tested"
+msgstr "Testato"
+
+#: src/Admin/Screens.php:546
+msgid "Score"
+msgstr "Punteggio"
+
+#: src/Admin/Screens.php:547
+msgid "LCP (lab)"
+msgstr "LCP (lastra)"
+
+#: src/Admin/Screens.php:548
+msgid "TBT (lab)"
+msgstr "TBT (lab)"
+
+#: src/Admin/Screens.php:549
+msgid "CLS (lab)"
+msgstr "CLS (lastra)"
+
+#: src/Admin/Screens.php:550
+msgid "LCP (real visitors)"
+msgstr "LCP (utentieri reali)"
+
+#: src/Admin/Screens.php:551
+msgid "INP (real visitors)"
+msgstr "INP (utentieri reali)"
+
+#: src/Admin/Screens.php:552
+msgid "CLS (real visitors)"
+msgstr "CLS (utentiche)"
+
+#: src/Admin/Screens.php:553
+msgid "Run by"
+msgstr "Corri!"
+
+#: src/Admin/Screens.php:561
+msgid "No tests yet."
+msgstr "Non ci sono ancora prove."
+
+#: src/Admin/Screens.php:569
+msgid "Failed"
+msgstr "Non e' successo."
+
+#: src/Admin/Screens.php:586 src/Admin/Screens.php:725
+msgid "Schedule"
+msgstr "Programma"
+
+#: src/Admin/Screens.php:586
+msgid "Manual"
+msgstr "Manuale"
+
+#: src/Admin/Screens.php:599
+msgid "‹ Newer"
+msgstr "‹ Più recente"
+
+#: src/Admin/Screens.php:600
+msgid "Older ›"
+msgstr "Più vecchio ›"
+
+#: src/Admin/Screens.php:613
+msgid "Download CSV"
+msgstr "Scarica CSV"
+
+#: src/Admin/Screens.php:618
+msgid "Delete all history"
+msgstr "Cancella tutta la storia"
+
+#. translators: 1: number of stored tests, 2: number of days kept
+#: src/Admin/Screens.php:624
+#, php-format
+msgid ""
+"%1$d test stored. Tests older than %2$d days are removed automatically."
+msgid_plural ""
+"%1$d tests stored. Tests older than %2$d days are removed automatically."
+msgstr[0] ""
+"Test %1$d memorizzato. I test precedenti ai giorni %2$d vengono rimossi "
+"automaticamente."
+msgstr[1] ""
+"Test %1$d memorizzati. I test precedenti ai giorni %2$d vengono rimossi "
+"automaticamente."
+
+#: src/Admin/Screens.php:655
+msgid "How to get a Google API key, step by step"
+msgstr "Come ottenere una chiave Google API, passo dopo passo"
+
+#. translators: %s: link to the Google Cloud console
+#: src/Admin/Screens.php:661
+#, php-format
+msgid "Open the %s and sign in with your Google account."
+msgstr "Aprire l'%s e accedi con il tuo account Google."
+
+#: src/Admin/Screens.php:662
+msgid "Google Cloud console"
+msgstr "Console cloud Google"
+
+#: src/Admin/Screens.php:666
+msgid ""
+"Choose a project in the project picker at the top of the page, or create a "
+"new one from the same picker."
+msgstr ""
+"Scegli un progetto nel raccoglitore di progetto in cima alla pagina, o "
+"crearne uno nuovo dallo stesso raccoglitore."
+
+#: src/Admin/Screens.php:668
+msgid ""
+"Turn on the API: go to APIs & Services, then Library. Search for \"PageSpeed"
+" Insights API\", open it and click Enable."
+msgstr ""
+"Accendere l'API: vai alle API e ai servizi, poi alla Biblioteca. Cerca "
+"\"PageSpeed Insights API\", aprilo e fai clic su Attiva."
+
+#. translators: %s: link to the Credentials page
+#: src/Admin/Screens.php:673
+#, php-format
+msgid ""
+"Create the key: go to APIs & Services, then %s. Click Create credentials and"
+" choose API key. Google shows the new key; copy it. (You can see it again "
+"later with Show key on the same page.)"
+msgstr ""
+"Crea la chiave: vai alle API e ai servizi, quindi %s. Fare clic su Crea "
+"credenziali e scegliere API chiave. Google mostra la nuova chiave; copiala. "
+"(Puoi rivederlo più tardi con Show key sulla stessa pagina.)"
+
+#: src/Admin/Screens.php:674
+msgid "Credentials"
+msgstr "Credenziali"
+
+#: src/Admin/Screens.php:678
+msgid ""
+"Recommended: limit the key to this one API. On the Credentials page, click "
+"the key's name. In the API restrictions section choose Restrict key, select "
+"PageSpeed Insights API and save."
+msgstr ""
+"Consigliato: limitare la chiave a questo API. Nella pagina Credenziali, fare"
+" clic sul nome della chiave. Nella sezione restrizioni API scegliere chiave "
+"restrittiva, selezionare PageSpeed Insights API e salvare."
+
+#: src/Admin/Screens.php:680
+msgid ""
+"Do not add a website (HTTP referrer) restriction to the key. Speed Monitor "
+"calls Google from your web server, not from a browser, so no website address"
+" is sent and Google will refuse the request. Only add an IP address "
+"restriction if you know your server's outgoing IP address."
+msgstr ""
+"Non aggiungere una restrizione del sito web (referrer HTTP) alla chiave. "
+"Speed Monitor chiama Google dal tuo server web, non da un browser, quindi "
+"nessun indirizzo del sito viene inviato e Google rifiuta la richiesta. "
+"Aggiungi solo una restrizione dell'indirizzo IP se conosci l'indirizzo IP in"
+" uscita del server."
+
+#: src/Admin/Screens.php:682
+msgid ""
+"Paste the key into the API key box below, click Save settings, then click "
+"Test now on the Overview tab. If a test still fails, the message under that "
+"page shows the reason Google gave."
+msgstr ""
+"Incollare la chiave nella casella di sotto API, fare clic su Salva "
+"impostazioni, quindi fare clic su Prova ora sulla scheda Panoramica. Se un "
+"test continua a fallire, il messaggio in quella pagina mostra il motivo per "
+"cui Google ha dato."
+
+#: src/Admin/Screens.php:685
+msgid "Is it free?"
+msgstr "E' gratis?"
+
+#: src/Admin/Screens.php:685
+msgid ""
+"Google's PageSpeed Insights documentation lists no price for this API. Speed"
+" Monitor uses very little of it: a scheduled run tests at most 10 pages on "
+"mobile and desktop (20 tests), no more than once a day, plus any tests you "
+"start yourself."
+msgstr ""
+"La documentazione di Google's PageSpeed Insights non elenca alcun prezzo per"
+" questo API. Speed Monitor utilizza pochissimo di esso: un test di "
+"esecuzione programmato al massimo 10 pagine su dispositivi mobili e desktop "
+"(20 test), non più di una volta al giorno, più qualsiasi test si avvia da "
+"soli."
+
+#: src/Admin/Screens.php:703
+msgid "Pages to monitor"
+msgstr "Pagine da monitorare"
+
+#: src/Admin/Screens.php:706
+msgid "Pages"
+msgstr "Pagine"
+
+#. translators: %d: max number of pages
+#: src/Admin/Screens.php:711
+#, php-format
+msgid ""
+"One address per line, up to %d. Only pages on this site. You can also write "
+"a path such as /contact/, or this site's www / non-www twin. Saved addresses"
+" always use your Site Address host. Pick your most important pages: home, a "
+"popular post, a product or contact page."
+msgstr ""
+"Un indirizzo per linea, fino a %d. Solo pagine su questo sito. È inoltre "
+"possibile scrivere un percorso come /contact/, o il sito www / non-www "
+"gemello. Gli indirizzi salvati usano sempre il tuo Indirizzo del sito host. "
+"Scegli le tue pagine più importanti: casa, un post popolare, un prodotto o "
+"una pagina di contatto."
+
+#: src/Admin/Screens.php:717
+msgid "Devices"
+msgstr "Apparecchi"
+
+#: src/Admin/Screens.php:721
+msgid "Google ranks pages on their mobile speed, so keep Mobile on."
+msgstr ""
+"Google posiziona le pagine sulla loro velocità mobile, quindi tieni acceso "
+"Mobile."
+
+#: src/Admin/Screens.php:727
+msgid "Scheduled tests"
+msgstr "Test programmati"
+
+#: src/Admin/Screens.php:728
+msgid "Test my pages automatically"
+msgstr "Testare automaticamente le pagine"
+
+#: src/Admin/Screens.php:729
+msgid ""
+"Runs one test at a time in the background (one page every 30 seconds or so),"
+" starting around 3am site time. Uses WordPress cron, which needs some site "
+"traffic or a real server cron job to run on time."
+msgstr ""
+"Esegue un test alla volta in background (una pagina ogni 30 secondi o giù di"
+" lì), a partire da circa 3 ore del sito. Utilizza WordPress cron, che ha "
+"bisogno di un certo traffico del sito o di un vero server cron lavoro da "
+"eseguire in tempo."
+
+#: src/Admin/Screens.php:731
+msgid "How often"
+msgstr "Quanto spesso"
+
+#: src/Admin/Screens.php:733
+msgid "Daily"
+msgstr "Quotidiano"
+
+#: src/Admin/Screens.php:734
+msgid "Weekly"
+msgstr "Settimanale"
+
+#: src/Admin/Screens.php:736
+msgid "Keep history for"
+msgstr "Mantenere la storia per"
+
+#: src/Admin/Screens.php:737
+msgid "days"
+msgstr "giorni"
+
+#: src/Admin/Screens.php:741
+msgid "Alerts"
+msgstr "Avvisi"
+
+#: src/Admin/Screens.php:743
+msgid "Email alerts"
+msgstr "Avvisi e-mail"
+
+#: src/Admin/Screens.php:744
+msgid "Email me when a scheduled test shows a speed drop"
+msgstr ""
+"Inviami un'email quando un test programmato mostra una caduta di velocità"
+
+#: src/Admin/Screens.php:745
+msgid "One email per run at most, listing every page that dropped."
+msgstr ""
+"Una e-mail per eseguire al massimo, elencando ogni pagina che è caduto."
+
+#: src/Admin/Screens.php:747
+msgid "Send alerts to"
+msgstr "Invia avvisi a"
+
+#: src/Admin/Screens.php:750
+msgid "Alert when the score drops by"
+msgstr "Avvertire quando il punteggio scende"
+
+#: src/Admin/Screens.php:751
+msgid "points or more since the previous test"
+msgstr "punti o più dal test precedente"
+
+#: src/Admin/Screens.php:752
+msgid ""
+"Lab scores naturally move a few points between runs, so 10 is a sensible "
+"minimum."
+msgstr ""
+"I punteggi del laboratorio spostano naturalmente alcuni punti tra le piste, "
+"quindi 10 è un minimo ragionevole."
+
+#: src/Admin/Screens.php:754
+msgid "Or falls below"
+msgstr "O cade sotto"
+
+#: src/Admin/Screens.php:756
+msgid ""
+"You are told once when a page crosses below this score, not on every run. "
+"Set 0 to turn this off."
+msgstr ""
+"Ti viene detto una volta quando una pagina attraversa sotto questo "
+"punteggio, non su ogni corsa. Set 0 per spegnere questo."
+
+#: src/Admin/Screens.php:760
+msgid "Google API key (required)"
+msgstr "Google chiave API (richiesto)"
+
+#: src/Admin/Screens.php:761
+msgid ""
+"Speed Monitor needs your own Google API key. Without one, Google usually "
+"refuses the tests, so in practice nothing gets measured. The steps below "
+"show how to create one."
+msgstr ""
+"Speed Monitor ha bisogno della vostra chiave Google API. Senza uno, Google "
+"di solito rifiuta i test, quindi in pratica nulla viene misurato. I passaggi"
+" sottostanti mostrano come crearne uno."
+
+#: src/Admin/Screens.php:764
+msgid "API key"
+msgstr "Chiave API"
+
+#. translators: %s: masked key
+#: src/Admin/Screens.php:769
+#, php-format
+msgid "Set in wp-config.php (COKAMA_SM_PSI_API_KEY): %s"
+msgstr "Impostato in wp-config.php (COKAMA_SM_PSI_API_KEY): %s"
+
+#: src/Admin/Screens.php:776
+msgid "Remove the saved key"
+msgstr "Rimuovere la chiave salvata"
+
+#: src/Admin/Screens.php:779
+msgid "A key is saved. Leave blank to keep it."
+msgstr "Una chiave è salvata. Lascialo in bianco per tenerlo."
+
+#: src/Admin/Screens.php:780
+msgid ""
+"Paste your key, then click Save settings. Developers can define "
+"COKAMA_SM_PSI_API_KEY in wp-config.php instead."
+msgstr ""
+"Incollare la chiave, quindi fare clic su Salva impostazioni. Gli "
+"sviluppatori possono definire COKAMA_SM_PSI_API_KEY in wp-config.php invece."
+
+#: src/Admin/Screens.php:786
+msgid ""
+"Privacy: tests call Google PageSpeed Insights directly from your server. "
+"Only the page address (and your API key, if set) is sent to Google. No data "
+"goes to iWorks Ireland or anyone else."
+msgstr ""
+"Privacy: i test chiamano Google PageSpeed Insights direttamente dal server. "
+"Solo l'indirizzo della pagina (e il tasto API, se impostato) viene inviato a"
+" Google. Nessun dato va a iWorks Ireland o a chiunque altro."
+
+#: src/Admin/Screens.php:788
+msgid "Save settings"
+msgstr "Salva impostazioni"
+
+#. translators: %s: site name
+#: src/Alerts.php:65
+#, php-format
+msgid "Speed Monitor found a speed drop on %s:"
+msgstr "Speed Monitor ha trovato una caduta di velocità su %s:"
+
+#: src/Alerts.php:70 src/Plugin.php:185
+msgid "desktop"
+msgstr "desktop desktop desktop"
+
+#: src/Alerts.php:70 src/Plugin.php:184
+msgid "mobile"
+msgstr "mobile mobile"
+
+#. translators: 1: page URL, 2: device, 3: old score, 4: new score
+#: src/Alerts.php:74
+#, php-format
+msgid "- %1$s (%2$s): score dropped from %3$d to %4$d"
+msgstr "- %1$s (%2$s): il punteggio è sceso da %3$d a %4$d"
+
+#. translators: 1: page URL, 2: device, 3: old score, 4: new score, 5:
+#. threshold
+#: src/Alerts.php:83
+#, php-format
+msgid ""
+"- %1$s (%2$s): score dropped from %3$d to %4$d, below your alert level of "
+"%5$d"
+msgstr ""
+"- %1$s (%2$s): il punteggio è sceso da %3$d a %4$d, sotto il livello di "
+"allerta di %5$d"
+
+#. translators: 1: page URL, 2: device, 3: score, 4: threshold
+#: src/Alerts.php:93
+#, php-format
+msgid "- %1$s (%2$s): score is %3$d, below your alert level of %4$d"
+msgstr ""
+"- %1$s (%2$s): il punteggio è %3$d, sotto il livello di allerta di %4$d"
+
+#: src/Alerts.php:102
+msgid ""
+"Lab scores can move a few points between runs. A drop that shows up on the "
+"next test too is worth a look, especially after installing or updating a "
+"plugin or theme."
+msgstr ""
+"I punteggi del laboratorio possono spostare alcuni punti tra le piste. Una "
+"goccia che si presenta al prossimo test vale anche un'occhiata, soprattutto "
+"dopo l'installazione o l'aggiornamento di un plugin o un tema."
+
+#: src/Alerts.php:104
+msgid "See the details and suggested fixes:"
+msgstr "Vedi i dettagli e le correzioni suggerite:"
+
+#: src/Alerts.php:107
+msgid ""
+"Need help fixing it? iWorks builds and speeds up WordPress sites: "
+"https://cokama.com/contact-us"
+msgstr ""
+"Hai bisogno di aiuto per sistemarlo? iWorks costruisce e velocizza i siti "
+"WordPress: https://cokama.com/contact-us"
+
+#. translators: 1: site name, 2: number of pages
+#: src/Alerts.php:128
+#, php-format
+msgid "[%1$s] Speed drop on %2$d page"
+msgid_plural "[%1$s] Speed drop on %2$d pages"
+msgstr[0] "[%1$s] Goccia di velocità sulla pagina %2$d"
+msgstr[1] "[%1$s] Goccia di velocità sulle pagine %2$d"
+
+#: src/Plugin.php:79 src/Plugin.php:94 src/Plugin.php:95
+msgid "Speed Monitor"
+msgstr "Monitor di velocità"
+
+#: src/Plugin.php:84
+msgid ""
+"Scheduled speed tests with history, drop alerts and plain-English fixes, "
+"using Google PageSpeed Insights."
+msgstr ""
+"Test di velocità programmati con storia, avvisi di caduta e correzioni in "
+"inglese, utilizzando Google PageSpeed Insights."
+
+#: src/Plugin.php:86
+msgid ""
+"Tracks your speed over time. Real-visitor and lab numbers are always "
+"labelled."
+msgstr ""
+"Traccia la velocità nel tempo. I numeri reali e di laboratorio sono sempre "
+"etichettati."
+
+#: src/Plugin.php:88
+msgid ""
+"Want a faster site without the work? iWorks Ireland can make these fixes and"
+" keep it fast →"
+msgstr ""
+"Vuoi un sito più veloce senza il lavoro? iWorks Ireland può fare queste "
+"correzioni e tenerlo veloce →"
+
+#: src/Plugin.php:132 vendor-prefixed/cokama/tools-core/src/Strings.php:53
+msgid "Open"
+msgstr "Apri"
+
+#. translators: 1: current test number, 2: total tests, 3: page path, 4:
+#. device
+#: src/Plugin.php:181
+#, php-format
+msgid "Testing %1$d of %2$d: %3$s (%4$s). Each test takes 15–60 seconds…"
+msgstr "Test %1$d di %2$d: %3$s (%4$s). Ogni test richiede 15–60 secondi..."
+
+#. translators: %s: time since the current test started, as minutes:seconds,
+#. e.g. 0:12
+#: src/Plugin.php:183 assets/js/admin.js:100
+#, php-format, js-format
+msgid "Waiting for Google… %s"
+msgstr "In attesa di Google... %s"
+
+#. translators: %d: number of failed tests
+#: src/Plugin.php:187 assets/js/admin.js:174
+#, php-format, js-format
+msgid "Finished with %d failed test. Reloading…"
+msgstr "Finito con %d fallito test. Ricaricare..."
+
+#. translators: %d: number of failed tests
+#: src/Plugin.php:189 assets/js/admin.js:175
+#, php-format, js-format
+msgid "Finished with %d failed tests. Reloading…"
+msgstr "Finito con %d guasto test. Ricaricare..."
+
+#: src/Plugin.php:190
+msgid "All tests finished. Reloading…"
+msgstr "Tutti i test sono finiti. Ricaricare..."
+
+#: src/Plugin.php:191
+msgid "Test failed:"
+msgstr "Il test è fallito:"
+
+#: src/Plugin.php:192
+msgid ""
+"The request failed. Your server may have timed out; try again, or rely on "
+"scheduled tests."
+msgstr ""
+"La richiesta è fallita. Il tuo server potrebbe avere tempo libero; "
+"riprovare, o fare affidamento su test programmati."
+
+#: src/Plugin.php:193
+msgid "Delete all stored test history? This cannot be undone."
+msgstr ""
+"Eliminare tutta la cronologia dei test memorizzati? Questo non può essere "
+"annullato."
+
+#: src/Psi/Advice.php:85
+msgid "Files are holding up the first paint"
+msgstr "I file stanno tenendo la prima vernice"
+
+#: src/Psi/Advice.php:86
+msgid ""
+"The browser has to download some CSS and JavaScript files before it can show"
+" anything, so visitors stare at a blank screen."
+msgstr ""
+"Il browser deve scaricare alcuni file CSS e JavaScript prima che possa "
+"mostrare qualcosa, così i visitatori fissano uno schermo vuoto."
+
+#: src/Psi/Advice.php:87
+msgid ""
+"Defer or delay non-essential scripts, inline the small amount of CSS needed "
+"for the top of the page, and remove plugins that load files on every page. A"
+" good caching or optimisation plugin can do much of this."
+msgstr ""
+"Deferire o ritardare gli script non essenziali, inlineare la piccola "
+"quantità di CSS necessaria per la parte superiore della pagina, e rimuovere "
+"i plugin che caricano i file in ogni pagina. Un buon plugin di caching o "
+"ottimizzazione può fare molto di questo."
+
+#: src/Psi/Advice.php:91
+msgid "Too much JavaScript the page does not use"
+msgstr "Troppo JavaScript la pagina non utilizza"
+
+#: src/Psi/Advice.php:92
+msgid ""
+"Every script has to be downloaded and processed, even if the page never uses"
+" it. This slows loading and makes the page feel sluggish, especially on "
+"phones."
+msgstr ""
+"Ogni script deve essere scaricato ed elaborato, anche se la pagina non lo "
+"utilizza mai. Questo rallenta il caricamento e fa sentire la pagina lenta, "
+"soprattutto sui telefoni."
+
+#: src/Psi/Advice.php:93
+msgid ""
+"Find which plugins or theme features add the scripts and only load them on "
+"pages that need them. Remove plugins you no longer use, and avoid sliders, "
+"page builders or widgets that load large libraries everywhere."
+msgstr ""
+"Trova quali plugin o funzioni a tema aggiungono gli script e caricarli solo "
+"su pagine che ne hanno bisogno. Rimuovere i plugin che non si utilizza più, "
+"ed evitare cursori, costruttori di pagina o widget che caricare grandi "
+"librerie ovunque."
+
+#: src/Psi/Advice.php:97
+msgid "Too much CSS the page does not use"
+msgstr "Troppo CSS la pagina non utilizza"
+
+#: src/Psi/Advice.php:98
+msgid ""
+"Large stylesheets from themes and plugins delay the first paint, even though"
+" most of the rules are for other pages."
+msgstr ""
+"Grandi fogli di stile da temi e plugin ritardare la prima vernice, anche se "
+"la maggior parte delle regole sono per altre pagine."
+
+#: src/Psi/Advice.php:99
+msgid ""
+"Use an optimisation plugin that removes unused CSS per page, or stop plugins"
+" loading their styles on pages where they are not used."
+msgstr ""
+"Utilizzare un plugin di ottimizzazione che rimuove CSS inutilizzato per "
+"pagina, o interrompere il caricamento dei plugin sulle pagine in cui non "
+"vengono utilizzati."
+
+#: src/Psi/Advice.php:103
+msgid "CSS or JavaScript files are not minified"
+msgstr "I file CSS o JavaScript non sono coniati"
+
+#: src/Psi/Advice.php:104
+msgid ""
+"Unminified files contain spaces and comments that make them bigger than they"
+" need to be."
+msgstr ""
+"I file non modificati contengono spazi e commenti che li rendono più grandi "
+"di quelli che devono essere."
+
+#: src/Psi/Advice.php:105
+msgid "Turn on minification in your caching or optimisation plugin."
+msgstr ""
+"Accendere la minificazione nel vostro plugin di caching o ottimizzazione."
+
+#: src/Psi/Advice.php:109
+msgid "Images are bigger than they need to be"
+msgstr "Le immagini sono più grandi di quanto debbano essere"
+
+#: src/Psi/Advice.php:110
+msgid ""
+"Large images are the most common reason pages are slow. Visitors download "
+"far more data than the screen can show."
+msgstr ""
+"Le grandi immagini sono le pagine di ragione più comuni sono lente. I "
+"visitatori scaricano molto più dati che lo schermo può mostrare."
+
+#: src/Psi/Advice.php:111
+msgid ""
+"Resize images before uploading, serve WebP or AVIF, and make sure your theme"
+" uses WordPress's responsive image sizes. An image optimisation plugin can "
+"convert existing images."
+msgstr ""
+"Ridimensiona le immagini prima di caricare, servire WebP o AVIF, e "
+"assicurarsi che il tema utilizzi le dimensioni dell'immagine responsive "
+"WordPress's. Un plugin per l'ottimizzazione delle immagini può convertire le"
+" immagini esistenti."
+
+#: src/Psi/Advice.php:115
+msgid "Images below the fold load straight away"
+msgstr "Immagini al di sotto del carico pieghevole subito"
+
+#: src/Psi/Advice.php:116
+msgid ""
+"Images nobody can see yet compete with the content at the top of the page."
+msgstr ""
+"Immagini che nessuno può vedere ancora competere con il contenuto in cima "
+"alla pagina."
+
+#: src/Psi/Advice.php:117
+msgid ""
+"Make sure images further down the page use lazy loading (WordPress adds it "
+"automatically unless a theme or plugin removes it)."
+msgstr ""
+"Assicurarsi che le immagini più avanti nella pagina utilizzino il carico "
+"pigro (WordPress lo aggiunge automaticamente a meno che un tema o un plugin "
+"lo rimuova)."
+
+#: src/Psi/Advice.php:121
+msgid "Your server is slow to respond"
+msgstr "Il tuo server è lento a rispondere"
+
+#: src/Psi/Advice.php:122
+msgid ""
+"Nothing can start until the server sends the first byte of the page. A slow "
+"response delays everything else."
+msgstr ""
+"Nulla può iniziare finché il server non invia il primo byte della pagina. "
+"Una risposta lenta ritarda tutto il resto."
+
+#: src/Psi/Advice.php:123
+msgid ""
+"Turn on page caching, use a recent PHP version, and check for slow plugins. "
+"If it is still slow, your hosting plan may be too small or overloaded."
+msgstr ""
+"Accendere il caching della pagina, utilizzare una recente versione PHP, e "
+"controllare per i plugin lenti. Se è ancora lento, il piano di hosting può "
+"essere troppo piccolo o sovraccaricato."
+
+#: src/Psi/Advice.php:127
+msgid "The page redirects before loading"
+msgstr "La pagina reindirizza prima del caricamento"
+
+#: src/Psi/Advice.php:128
+msgid ""
+"Each redirect adds a full round trip before the page can start loading."
+msgstr ""
+"Ogni redirect aggiunge un giro completo prima che la pagina possa iniziare a"
+" caricare."
+
+#: src/Psi/Advice.php:129
+msgid ""
+"Link directly to the final address (for example https and with or without "
+"www, matching your WordPress Address setting)."
+msgstr ""
+"Collegare direttamente all'indirizzo finale (ad esempio https e con o senza "
+"www, abbinando l'impostazione Indirizzo WordPress)."
+
+#: src/Psi/Advice.php:133
+msgid "Text files are sent uncompressed"
+msgstr "I file di testo vengono inviati non compressi"
+
+#: src/Psi/Advice.php:134
+msgid ""
+"HTML, CSS and JavaScript compress very well. Sending them uncompressed "
+"wastes bandwidth."
+msgstr ""
+"HTML, CSS e JavaScript comprimere molto bene. Mandando loro la larghezza di "
+"banda di rifiuti non compressi."
+
+#: src/Psi/Advice.php:135
+msgid ""
+"Ask your host to enable gzip or Brotli compression, or enable it in your "
+"caching plugin."
+msgstr ""
+"Chiedete al vostro host di attivare la compressione gzip o Brotli, o "
+"abilitarlo nel vostro plugin di caching."
+
+#: src/Psi/Advice.php:139
+msgid "Browser caching is too short"
+msgstr "Il caching del browser è troppo breve"
+
+#: src/Psi/Advice.php:140
+msgid ""
+"Returning visitors download the same files again instead of reusing the copy"
+" they already have."
+msgstr ""
+"Tornando i visitatori scaricare gli stessi file di nuovo invece di "
+"riutilizzare la copia che hanno già."
+
+#: src/Psi/Advice.php:141
+msgid ""
+"Set long cache lifetimes for images, CSS, JavaScript and fonts, through your"
+" caching plugin or your host."
+msgstr ""
+"Impostare lunghe vite di cache per immagini, CSS, JavaScript e font, "
+"attraverso il plugin di cache o il tuo host."
+
+#: src/Psi/Advice.php:145
+msgid "The main image or heading appears late"
+msgstr "L'immagine principale o l'intestazione appare tardiva"
+
+#: src/Psi/Advice.php:146
+msgid ""
+"Largest Contentful Paint is the moment visitors feel the page has loaded. It"
+" is one of Google's Core Web Vitals."
+msgstr ""
+"Più grande vernice contenuto è il momento in cui i visitatori sentono la "
+"pagina è caricata. È uno dei principali vitali web di Google's."
+
+#: src/Psi/Advice.php:147
+msgid ""
+"Do not lazy-load the main (hero) image, give it high priority, make it "
+"smaller, and avoid sliders or animations at the top of the page."
+msgstr ""
+"Non caricare pigri l'immagine principale (eroe), dare la sua alta priorità, "
+"renderla più piccola, ed evitare cursori o animazioni in cima alla pagina."
+
+#: src/Psi/Advice.php:151
+msgid "The page jumps around while loading"
+msgstr "La pagina salta in giro mentre si carica"
+
+#: src/Psi/Advice.php:152
+msgid ""
+"Content that moves as it loads makes people tap the wrong thing. Layout "
+"shift is one of Google's Core Web Vitals."
+msgstr ""
+"Il contenuto che si muove mentre si carica rende le persone toccare la cosa "
+"sbagliata. Layout shift è uno dei Google's Core Web Vitals."
+
+#: src/Psi/Advice.php:153
+msgid ""
+"Give images, videos, embeds and ads a fixed width and height, and avoid "
+"banners or cookie notices that push content down after it appears."
+msgstr ""
+"Dare immagini, video, embeds e annunci una larghezza e altezza fissa, ed "
+"evitare banner o cookie avvisi che spingere il contenuto verso il basso dopo"
+" che appare."
+
+#: src/Psi/Advice.php:157
+msgid "Text is hidden while web fonts load"
+msgstr "Il testo è nascosto mentre il caricamento dei font web"
+
+#: src/Psi/Advice.php:158
+msgid "Visitors see blank space instead of text until custom fonts arrive."
+msgstr ""
+"I visitatori vedono lo spazio vuoto invece di testo fino all'arrivo di "
+"caratteri personalizzati."
+
+#: src/Psi/Advice.php:159
+msgid ""
+"Use font-display: swap, host fonts locally, and load fewer font weights."
+msgstr ""
+"Utilizzare font-display: swap, host fonts locally, e caricare meno pesi "
+"font."
+
+#: src/Psi/Advice.php:163
+msgid "Third-party scripts are slowing the page"
+msgstr "Gli script di terze parti stanno rallentando la pagina"
+
+#: src/Psi/Advice.php:164
+msgid ""
+"Chat widgets, trackers, embeds and ad scripts run on other companies' "
+"servers and can block your page."
+msgstr ""
+"widget di chat, tracker, embeds e script di annunci vengono eseguiti su "
+"altri server delle aziende e possono bloccare la tua pagina."
+
+#: src/Psi/Advice.php:165
+msgid ""
+"Remove services you do not use, delay the rest until after the page loads, "
+"and replace heavy embeds (like videos) with a lightweight preview."
+msgstr ""
+"Rimuovere i servizi che non si utilizza, ritardare il resto fino a dopo che "
+"la pagina carica, e sostituire pesanti embeds (come i video) con "
+"un'anteprima leggera."
+
+#: src/Psi/Advice.php:169
+msgid "Scripts keep the browser busy"
+msgstr "Gli script tengono occupato il browser"
+
+#: src/Psi/Advice.php:170
+msgid ""
+"While JavaScript runs, the page cannot respond to taps and clicks. Phones "
+"feel this the most."
+msgstr ""
+"Durante l'esecuzione di JavaScript, la pagina non può rispondere a rubinetti"
+" e clic. I telefoni lo sentono di più."
+
+#: src/Psi/Advice.php:171
+msgid ""
+"Reduce the number of plugins that add front-end scripts and delay non-"
+"essential scripts until the visitor interacts."
+msgstr ""
+"Ridurre il numero di plugin che aggiungono script di front-end e ritardare "
+"script non essenziali fino a quando il visitatore interagisce."
+
+#: src/Psi/Advice.php:175
+msgid "The page has a very large amount of HTML"
+msgstr "La pagina ha una grande quantità di HTML"
+
+#: src/Psi/Advice.php:176
+msgid ""
+"Thousands of elements take longer to lay out and make every interaction "
+"slower. Page builders often cause this."
+msgstr ""
+"Migliaia di elementi prendono più tempo per sdraiarsi e rendere ogni "
+"interazione più lenta. I costruttori di pagine spesso causano questo."
+
+#: src/Psi/Advice.php:177
+msgid ""
+"Simplify the page layout, remove hidden sections, and paginate long lists."
+msgstr ""
+"Semplificare il layout della pagina, rimuovere le sezioni nascoste e "
+"impaginare le liste lunghe."
+
+#: src/Psi/Advice.php:181
+msgid "The page is very heavy"
+msgstr "La pagina è molto pesante"
+
+#: src/Psi/Advice.php:182
+msgid "The total download is large, which is slow and costly on mobile data."
+msgstr "Il download totale è grande, che è lento e costoso sui dati mobili."
+
+#: src/Psi/Advice.php:183
+msgid ""
+"Start with the biggest files: usually images, videos, and large scripts."
+msgstr ""
+"Inizia con i file più grandi: di solito immagini, video e grandi script."
+
+#: src/Psi/Advice.php:187
+msgid "Files load one after another"
+msgstr "I file caricano uno dopo l'altro"
+
+#: src/Psi/Advice.php:188
+msgid ""
+"When one file has to load before the browser discovers the next, the delays "
+"add up."
+msgstr ""
+"Quando un file deve caricare prima che il browser scopra il prossimo, i "
+"ritardi si aggiungono."
+
+#: src/Psi/Advice.php:189
+msgid ""
+"Preload key files (such as the main font or hero image), preconnect to "
+"important third-party domains, and reduce nested CSS imports."
+msgstr ""
+"Precaricare i file chiave (come il carattere principale o l'immagine "
+"dell'eroe), preconnettersi a importanti domini di terze parti, e ridurre le "
+"importazioni CSS nidificate."
+
+#: src/Psi/Advice.php:193
+msgid "The page is not set up for mobile screens"
+msgstr "La pagina non è impostata per gli schermi mobili"
+
+#: src/Psi/Advice.php:194
+msgid ""
+"Without a proper viewport tag, phones add a delay to taps and show a zoomed-"
+"out page."
+msgstr ""
+"Senza un corretto tag viewport, i telefoni aggiungono un ritardo ai "
+"rubinetti e mostrano una pagina zoomata."
+
+#: src/Psi/Advice.php:195
+msgid ""
+"Make sure your theme outputs a viewport meta tag. Most modern themes do."
+msgstr ""
+"Assicurarsi che il vostro tema emette un meta tag viewport. La maggior parte"
+" dei temi moderni lo fanno."
+
+#: src/Psi/Advice.php:227
+msgid "Performance issue"
+msgstr "Emissione delle prestazioni"
+
+#. translators: %s: error message from the HTTP library
+#: src/Psi/Client.php:64
+#, php-format
+msgid "Could not reach Google PageSpeed Insights: %s"
+msgstr "Non è possibile raggiungere Google PageSpeed Insights: %s"
+
+#: src/Psi/Client.php:107
+msgid ""
+"Google's daily limit for your API key was reached. Tests will continue "
+"tomorrow."
+msgstr ""
+"Google's limite giornaliero per la chiave API è stato raggiunto. I test "
+"continueranno domani."
+
+#: src/Psi/Client.php:108
+msgid ""
+"Google is limiting tests without an API key. Speed Monitor needs your own "
+"key: go to Settings, where the steps to get one are listed."
+msgstr ""
+"Google limita i test senza chiave API. Speed Monitor ha bisogno della "
+"propria chiave: vai su Impostazioni, dove i passaggi per ottenerne uno sono "
+"elencati."
+
+#: src/Psi/Client.php:113
+msgid ""
+"The PageSpeed Insights API is not turned on in the Google Cloud project your"
+" key belongs to. In the Google Cloud console, open that project, go to APIs "
+"& Services > Library, search for PageSpeed Insights API and click Enable."
+msgstr ""
+"Il PageSpeed Insights API non è acceso nel progetto Google Cloud la vostra "
+"chiave appartiene. Nella console cloud Google, apri quel progetto, vai alla "
+"libreria APIs & Services >, cerca le informazioni di PageSpeed API e fai "
+"clic su Attiva."
+
+#: src/Psi/Client.php:115
+msgid ""
+"Your API key is restricted to other APIs. In the Google Cloud console, open "
+"APIs & Services > Credentials, click the key, and add PageSpeed Insights API"
+" under API restrictions."
+msgstr ""
+"La chiave API è limitata ad altre API. Nella console Cloud Google, aprire "
+"API e servizi > Credenziali, fare clic sulla chiave e aggiungere le "
+"restrizioni di PageSpeed Insights API sotto le restrizioni API."
+
+#: src/Psi/Client.php:117
+msgid ""
+"Your API key has a website (HTTP referrer) restriction. Tests are sent from "
+"your server, not a browser, so Google refuses them. In APIs & Services > "
+"Credentials, remove the website restriction from the key."
+msgstr ""
+"La chiave API ha una restrizione del sito web (HTTP referrer). I test "
+"vengono inviati dal server, non da un browser, quindi Google li rifiuta. In "
+"APIs & Services > Credentials, rimuovere la restrizione del sito web dalla "
+"chiave."
+
+#: src/Psi/Client.php:119
+msgid ""
+"Your API key has an IP address restriction that does not include this "
+"server. In APIs & Services > Credentials, add this server's outgoing IP "
+"address to the key or remove the IP restriction."
+msgstr ""
+"La chiave API ha una restrizione dell'indirizzo IP che non include questo "
+"server. In APIs & Services > Credentials, aggiungere l'indirizzo IP in "
+"uscita di questo server alla chiave o rimuovere la restrizione IP."
+
+#: src/Psi/Client.php:121
+msgid ""
+"Google says the API key is not valid. Copy it again from APIs & Services > "
+"Credentials (Show key) and paste it in Settings."
+msgstr ""
+"Google dice che la chiave API non è valida. Copialo di nuovo da APIs & "
+"Services > Credentials (Mostra chiave) e incollalo in Impostazioni."
+
+#: src/Psi/Client.php:124
+msgid ""
+"Google rejected the API key. Check it in Settings and make sure the "
+"PageSpeed Insights API is enabled for it."
+msgstr ""
+"Google ha respinto la chiave API. Controllare in Impostazioni e assicurarsi "
+"che il PageSpeed Insights API sia abilitato per esso."
+
+#: src/Psi/Client.php:127
+msgid "Google refused the request."
+msgstr "Google ha rifiutato la richiesta."
+
+#. translators: %s: Google's own error message
+#: src/Psi/Client.php:130
+#, php-format
+msgid "Google said: %s"
+msgstr "Google ha detto: %s"
+
+#: src/Psi/Client.php:136
+msgid ""
+"Google could not load the page. It must be publicly reachable on the "
+"internet (local, staging and password-protected sites cannot be tested)."
+msgstr ""
+"Google non poteva caricare la pagina. Deve essere pubblicamente "
+"raggiungibile su internet (situazioni locali, locali, locali e protetto da "
+"password non possono essere testati)."
+
+#. translators: 1: HTTP status code, 2: Google's error message
+#: src/Psi/Client.php:141
+#, php-format
+msgid "Google PageSpeed Insights returned an error (%1$d): %2$s"
+msgstr "Google PageSpeed Insights ha restituito un errore (%1$d): %2$s"
+
+#. translators: %d: HTTP status code
+#: src/Psi/Client.php:144
+#, php-format
+msgid ""
+"Google PageSpeed Insights returned an unexpected response (HTTP %d). Try "
+"again later."
+msgstr ""
+"Google PageSpeed Insights ha restituito una risposta inaspettata (HTTP %d). "
+"Riprova più tardi."
+
+#: src/Runner.php:59
+msgid "Google PageSpeed Insights returned no result."
+msgstr "Google PageSpeed Insights non ha restituito alcun risultato."
+
+#: src/Runner.php:64
+msgid "Lighthouse could not score this page."
+msgstr "Lighthouse non ha potuto segnare questa pagina."
+
+#. translators: %s: Lighthouse error message
+#: src/Runner.php:70
+#, php-format
+msgid "Google could not test the page: %s"
+msgstr "Google non poteva testare la pagina: %s"
+
+#: src/Support/Metrics.php:39
+msgid "Largest Contentful Paint"
+msgstr "Vernice più grande con contenuti"
+
+#: src/Support/Metrics.php:40
+msgid "Interaction to Next Paint"
+msgstr "Interazione al prossimo vernice"
+
+#: src/Support/Metrics.php:41
+msgid "Cumulative Layout Shift"
+msgstr "Maiuscole per layout cumulativo"
+
+#: src/Support/Metrics.php:42
+msgid "First Contentful Paint"
+msgstr "Primo Vernice Contenuto"
+
+#: src/Support/Metrics.php:43
+msgid "Time to First Byte"
+msgstr "Tempo di Primo Byte"
+
+#: src/Support/Metrics.php:44
+msgid "Total Blocking Time"
+msgstr "Tempo di blocco totale"
+
+#: src/Support/Metrics.php:45
+msgid "Speed Index"
+msgstr "Indice di velocità"
+
+#: src/Support/Metrics.php:56
+msgid ""
+"How long until the main content (usually the biggest image or heading) "
+"appears."
+msgstr ""
+"Quanto tempo fino a quando il contenuto principale (solitamente l'immagine "
+"più grande o l'intestazione) appare."
+
+#: src/Support/Metrics.php:57
+msgid "How quickly the page reacts when someone taps or clicks."
+msgstr "Quanto rapidamente la pagina reagisce quando qualcuno tocca o clicca."
+
+#: src/Support/Metrics.php:58
+msgid "How much the page jumps around while loading. Lower is better."
+msgstr ""
+"Quanto salta la pagina durante il caricamento. Piu' in basso e' meglio."
+
+#: src/Support/Metrics.php:59
+msgid "How long until anything at all appears on screen."
+msgstr "Quanto tempo fino a quando non appare nulla sullo schermo."
+
+#: src/Support/Metrics.php:60
+msgid "How long your server takes to start sending the page."
+msgstr "Quanto tempo il server richiede per iniziare a inviare la pagina."
+
+#: src/Support/Metrics.php:61
+msgid "How long scripts keep the page too busy to respond while it loads."
+msgstr ""
+"Quanto tempo gli script mantengono la pagina troppo impegnata per rispondere"
+" mentre carica."
+
+#: src/Support/Metrics.php:62
+msgid "How quickly the visible part of the page fills in."
+msgstr "Quanto velocemente si riempie la parte visibile della pagina."
+
+#: src/Support/Metrics.php:97
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:57
+#: vendor-prefixed/assets/js/iwt-core.js:265
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:265
+msgid "Good"
+msgstr "Buono"
+
+#: src/Support/Metrics.php:99
+msgid "Needs improvement"
+msgstr "Miglioramento dei bisogni"
+
+#: src/Support/Metrics.php:101
+msgid "Poor"
+msgstr "Povero"
+
+#. translators: %s: number of seconds, e.g. 2.4
+#: src/Support/Metrics.php:145
+#, php-format
+msgid "%s s"
+msgstr "%s s"
+
+#. translators: %s: number of milliseconds
+#: src/Support/Metrics.php:148
+#, php-format
+msgid "%s ms"
+msgstr "%s DMS"
+
+#: vendor-prefixed/cokama/tools-core/src/Report.php:56
+msgid "Site"
+msgstr "Sito web"
+
+#: vendor-prefixed/cokama/tools-core/src/Report.php:59
+msgid "Date"
+msgstr "Data"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:51
+msgid "Cokama Tools"
+msgstr "Cokama Tools"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:54
+msgid "More free Cokama plugins by iWorks Ireland"
+msgstr "Altri plugin Cokama gratuiti di iWorks Ireland"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:55
+msgid "More free Cokama plugins by iWorks Ireland →"
+msgstr "Altri plugin Cokama gratuiti di iWorks Ireland →"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:56
+msgid "Rate this plugin"
+msgstr "Valuta questo plugin"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:58
+#: vendor-prefixed/assets/js/iwt-core.js:260
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:260
+msgid "Recommended"
+msgstr "Consigliato"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:59
+#: vendor-prefixed/assets/js/iwt-core.js:255
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:255
+msgid "Critical"
+msgstr "Critico"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:60
+#: vendor-prefixed/assets/js/iwt-core.js:271
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:271
+msgid "Info"
+msgstr "Info"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:61
+#: vendor-prefixed/assets/js/iwt-core.js:94
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:94
+msgid "Why it matters"
+msgstr "Perché è importante"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:62
+#: vendor-prefixed/assets/js/iwt-core.js:102
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:102
+msgid "How to fix"
+msgstr "Come risolvere"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:63
+#: vendor-prefixed/assets/js/iwt-core.js:516
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:516
+msgid "Copy"
+msgstr "Copia"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:64
+#: vendor-prefixed/assets/js/iwt-core.js:514
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:514
+msgid "Copied"
+msgstr "Copiato"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:65
+msgid "Copy report"
+msgstr "Copia rapporto"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:66
+msgid "Download report"
+msgstr "Scarica rapporto"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:67
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:109
+#: vendor-prefixed/assets/js/iwt-core.js:396
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:396
+msgid "Run checks"
+msgstr "Esegui controlli"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:68
+#: vendor-prefixed/assets/js/iwt-core.js:362
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:362
+msgid "Running…"
+msgstr "In esecuzione…"
+
+#. translators: 1: current check number, 2: total checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:70
+#: vendor-prefixed/assets/js/iwt-core.js:340
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:340
+msgid "Checking {current} of {total}…"
+msgstr "Controllo {current} di {total}..."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:71
+msgid "Cancel"
+msgstr "Annulla"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:72
+msgid "Resume"
+msgstr "Riprendi"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:73
+msgid "Start"
+msgstr "Avvia"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:74
+msgid "Cancelled"
+msgstr "Annullato"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:75
+msgid "Done"
+msgstr "Fatto"
+
+#. translators: {message}: error message
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:77
+msgid "Check failed: {message}"
+msgstr "Controllo guasto: {message}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:78
+msgid "No Cokama Tools plugins are active yet."
+msgstr "Nessun plugin Cokama Tools sono ancora attivi."
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:80
+msgid "Version {version}"
+msgstr "Versione {version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:81
+msgid "Directory could not be read"
+msgstr "Directory non poteva essere letta"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:82
+msgid "Looks like a backup folder that may not belong in production."
+msgstr ""
+"Sembra una cartella di backup che potrebbe non appartenere alla produzione."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:83
+msgid "Cache directory that can usually be rebuilt."
+msgstr "directory Cache che di solito può essere ricostruita."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:84
+msgid "Version control metadata that should not ship to production."
+msgstr ""
+"I metadati di controllo della versione che non devono spedire alla "
+"produzione."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:85
+msgid "Node.js dependencies folder, usually not needed on production."
+msgstr ""
+"cartella dipendenze Node.js, di solito non necessario sulla produzione."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:86
+msgid "Log file that can grow large and may contain sensitive data."
+msgstr ""
+"File di registro che può crescere grande e può contenere dati sensibili."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:87
+msgid "Archive file that may be leftover from a migration or backup."
+msgstr "Archivio file che possono essere avanzi da una migrazione o backup."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:88
+msgid "Large SQL dump that should not live in the web root."
+msgstr "Grande discarica SQL che non dovrebbe vivere nella radice web."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:89
+msgid "Progress"
+msgstr "Avanzamento"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:90
+msgid "Check results"
+msgstr "Risultati dei controlli"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:91
+msgid "Health summary"
+msgstr "Riepilogo salute"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:92
+msgid "Installed Cokama Tools plugins"
+msgstr "Plugin Cokama Tools installati"
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:94
+msgid "v{version}"
+msgstr "v{version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:95
+msgid "Starting scan…"
+msgstr "Avvio scansione…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:96
+msgid "Scanning…"
+msgstr "Scansione in corso…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:97
+msgid "Scan complete"
+msgstr "Scansione completata"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:98
+msgid "Scan again"
+msgstr "Esegui di nuovo la scansione"
+
+#. translators: {ago}: time since the scan finished
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:100
+msgid "Scan complete, {ago}"
+msgstr "Scansione completa, {ago}"
+
+#. translators: {count}: number of extra items
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:102
+#: vendor-prefixed/assets/js/iwt-core.js:150
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:150
+msgid "and {count} more"
+msgstr "e {count} di più"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:103
+msgid "Invalid nonce."
+msgstr "Nonce non valido."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:105
+msgid "No report data."
+msgstr "Nessun dato di rapporto."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:106
+msgid "Cokama Tools styles could not be loaded; please reinstall the plugin"
+msgstr ""
+"Cokama Tools stili non potrebbero essere caricati; si prega di reinstallare "
+"il plugin"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:107
+msgid "Run your first health check"
+msgstr "Eseguire il primo controllo sanitario"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:108
+msgid "Takes about 10 seconds and changes nothing on your site."
+msgstr "Prende circa 10 secondi e non cambia nulla sul tuo sito."
+
+#. translators: {count}: number of passed checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:111
+#: vendor-prefixed/assets/js/iwt-core.js:164
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:164
+msgid "Passed checks ({count})"
+msgstr "Controlli passivi ({count})"
+
+#. translators: {count}: number of critical checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:113
+#: vendor-prefixed/assets/js/iwt-core.js:161
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:161
+msgid "Critical ({count})"
+msgstr "Critico ({count})"
+
+#. translators: {count}: number of recommended checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:115
+#: vendor-prefixed/assets/js/iwt-core.js:162
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:162
+msgid "Recommended ({count})"
+msgstr "Raccomandato ({count})"
+
+#. translators: {count}: number of info checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:117
+#: vendor-prefixed/assets/js/iwt-core.js:163
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:163
+msgid "Info ({count})"
+msgstr "Informazioni ({count})"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:118
+#: vendor-prefixed/assets/js/iwt-core.js:250
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:250
+msgid "All"
+msgstr "Tutti"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:119
+msgid "A previous scan was interrupted. Resume where it left off?"
+msgstr ""
+"Una precedente scansione è stata interrotta. Riprendi dove e' partito?"
+
+#: vendor-prefixed/assets/js/iwt-core.js:383
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:383
+msgid "Request failed"
+msgstr "Richiesta fallita"
